@@ -1,0 +1,79 @@
+---
+title: Glossary
+weight: 6
+---
+
+Terms are defined as the code uses them. Where a term has a loose everyday meaning, the LeapFlow meaning is narrower.
+
+## Core
+
+| Term | Meaning |
+|---|---|
+| **OODA loop** | Observe → Orient → Decide → Act; the engine's single execution loop. |
+| **Signal** | A typed, normalized observation from any virtual or physical source after gating and deduplication. Only signals may feed the loop or compound into knowledge. |
+| **PCD** | Progressive Context Disclosure: each LLM call receives the smallest sufficient `PromptAssemblyPlan` and upgrades only on observable signals. |
+| **PromptAssemblyPlan** | The per-call decision of which tools, memory, history, reasoning, and risk content to include. |
+| **Stable prefix** | The byte-stable part of the prompt (static system body, tool catalog, frozen summaries) that the provider caches across turns. |
+| **Volatile context** | Per-turn content injected as a separate `_volatile_context: True` system message so it never enters the stable prefix. |
+| **Frozen summary** | A compressed segment marked `_compressed_summary: True` that becomes part of the append-only prefix. |
+| **Commitment** | `UNCOMMITTED` → `COMMITTED` within a task; once committed, disclosure level, tool set, and system prompt hash are enforced until a structural disruption revokes enforcement. |
+| **Skill** | A distilled, reusable procedure learned from practice, matched by trigger and executed as a tool. |
+| **Teach mode** | Recording a demonstration and distilling it into a skill; `/teach ...` namespace. |
+| **Episode** | One recorded attempt (signals, actions, outcome) available for learning and datasets. |
+
+## Recovery and safety
+
+| Term | Meaning |
+|---|---|
+| **FailureEnvelope** | The typed failure record: source, category, recoverability, side-effect state. |
+| **RecoveryDecision / StrategyOutcome** | What the `RecoveryCoordinator` decides and what the applied strategy reported. |
+| **internal_defect** | A LeapFlow bug, classified by exception type; non-recoverable, freezes plugin trust. |
+| **SideEffectState** | `NONE`, `UNKNOWN`, `PARTIAL`, `COMMITTED`; anything but `NONE` blocks replaying actions. |
+| **InteractionRequest** | The actionable next step attached to every halt, refusal, or cancel. |
+| **RiskLevel** | Risk class of an action; plugin management is forced to `HIGH` with no permanent grants. |
+| **ApprovalGate** | The component that asks the user; a grant is bound to exactly what was consented. |
+
+## Plugins
+
+| Term | Meaning |
+|---|---|
+| **Plugin** | Any implementation of an extension Protocol: tools, providers, adapters, sources, transports. |
+| **PluginFiber** | Per-plugin runtime state machine (`PENDING → ACTIVE → DISPOSED`) owning an `EffectScope`. |
+| **EffectScope** | LIFO cleanup collector; resources registered on it are released on dispose. |
+| **Generation** | Monotonic fiber version; caches key on it to survive reloads. |
+| **Progressive Trust** | `DRAFT → CANDIDATE → VERIFIED → PRODUCTION` by consecutive successes; demotion on failures; permanent freeze on internal defect. |
+| **Demand-driven admission** | Registration does not make a tool callable; `tool_describe` activates the exact schema within a turn. |
+| **ScopedRegistry** | Registry wrapper binding fibers to plugins so dispose equals unregister. |
+
+## Hardware
+
+| Term | Meaning |
+|---|---|
+| **HCP** | Hardware Context Protocol: the per-device contract — declarative `context.py`, executable `transport.py` (`open`, `close`, `read`, `write`, `probe`, `halt`). |
+| **LHP** | LeapFlow Hardware Protocol: JSON Lines data plane between host and node (`hardware/lhp/`). |
+| **hc.v1** | The device declaration schema; a human-authored asset under `<profile>/hardware/devices/`. |
+| **Workcell** | A YAML declaration of the devices, frames, and policies that form one manipulation cell. |
+| **Node skill** | A `NodeSkill`: `plan` (pure) → `execute` (under permit). System-1.5. |
+| **Plan digest** | Hash binding an approval to exactly one `SkillPlan`. |
+| **Permit** | Ed25519-signed, single-use, TTL-limited authorization bound to a request or run digest. |
+| **Lease / deadman** | Node-local control session that expires without heartbeat. |
+| **Write mode** | `permit_required` (default), `observe_only`, `trusted_v1` (labelled downgrades). |
+| **Commissioning** | The controlled first write to a device that establishes trust in its declaration. |
+| **LeapCalib** | Calibration framework (`calib.*` skills and `leap-calib` CLI) for cameras, grippers, and workcell frames. |
+| **Frame** | A calibrated coordinate frame or an image frame, per context; `FrameTransport` and `FrameStore` refer to images. |
+| **System-2 / 1.5 / 1** | LLM planning / node skills / firmware servo loops. |
+
+## Processes and surfaces
+
+| Term | Meaning |
+|---|---|
+| **leapd** | The profile-owned daemon hosting per-session engines; shared by multiple clients. |
+| **Session** | A client's own conversation identity, bound to the workspace of its first request. |
+| **LeapBoard** | The session analysis and device board (`leap board`, `/board`). |
+| **Gateway** | The signal boundary for IM and platform integrations; core is platform-neutral. |
+| **BackendEvent** | Raw inbound platform event before normalization and classification. |
+| **ExecutionBackend / BackendEventSource** | Short-lived action execution vs. long-running observation; separate objects. |
+| **Evolution** | Governed change of the plugin set from a validated environment delta; disabled by default. |
+| **LeapSpace** | Optional sandboxed app environment and evaluation harness. |
+
+{{< source "AGENTS.md" "src/leapflow/hardware/" "src/leapflow/plugins/" "src/leapflow/engine/" >}}

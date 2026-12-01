@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# HugoBlox website build and local verification
+/public/
+/resources/
+/node_modules/
+/.tools/
+/.hugo_build.lock
+/hugo_stats.json
+/artifacts/
+.DS_Store

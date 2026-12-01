@@ -1,0 +1,37 @@
+title: LeapFlow
+baseURL: https://wangxingjun778.github.io/leapflow-web/
+defaultContentLanguage: en
+hasCJKLanguage: false
+defaultContentLanguageInSubdir: false
+build:
+  writeStats: true
+enableGitInfo: false
+enableRobotsTXT: true
+enableEmoji: true
+summaryLength: 30
+pagination:
+  pagerSize: 10
+timeout: 600000
+outputs:
+  home: [HTML, RSS, WebAppManifest, headers, redirects, backlinks]
+  page: [HTML]
+  section: [HTML, RSS]
+taxonomies:
+  tag: tags
+  category: categories
+  author: authors
+markup:
+  _merge: deep
+cascade:
+  - _target:
+      path: /docs/**
+    editable: true
+    show_breadcrumb: true
+    show_date: false
+    show_date_updated: false
+security:
+  _merge: deep
+sitemap:
+  _merge: deep
+minify:
+  _merge: deep

@@ -1,0 +1,13 @@
+/* LeapFlow documentation additions to the Sirchmunk HugoBlox skeleton. */
+.hero-block-container h1 { font-size: clamp(2rem, 5vw, 3.8rem) !important; line-height: 1.12 !important; letter-spacing: -.035em; }
+.hero-title-with-logo { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.hero-logo { width: 6rem; height: 6rem; }
+.source-note { margin-top: 2.5rem; border-top: 1px solid #94a3b844; padding: 1rem 0; font-size: .8rem; opacity: .85; }
+.source-note ul { margin: .5rem 0 !important; }
+.source-note code { overflow-wrap: anywhere; }
+.doc-figure { margin: 2rem auto; }
+.doc-figure img { width: 100%; height: auto; border-radius: .75rem; }
+.doc-figure figcaption { text-align: center; font-size: .85rem; margin-top: .75rem; color: #64748b; }
+.dark .doc-figure figcaption { color: #94a3b8; }
+.prose table { display: block; overflow-x: auto; }
+.prose pre { max-width: 100%; }

@@ -1,0 +1,30 @@
+main:
+  - name: Home
+    url: /
+    weight: 10
+  - name: Documentation
+    url: docs/
+    weight: 20
+  - name: Architecture
+    url: docs/architecture/
+    weight: 30
+  - name: Hardware
+    url: docs/hardware/
+    weight: 40
+  - name: Community
+    url: community/
+    weight: 50
+sidebar:
+  - identifier: more
+    name: Resources
+    params:
+      type: separator
+    weight: 1
+  - identifier: source
+    name: Source code ↗
+    url: https://github.com/modelscope/leapflow
+    weight: 2
+  - identifier: issues
+    name: Report an issue ↗
+    url: https://github.com/modelscope/leapflow/issues
+    weight: 3

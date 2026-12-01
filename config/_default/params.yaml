@@ -1,0 +1,63 @@
+hugoblox:
+  schema: '2.0'
+  identity:
+    name: LeapFlow
+    organization: LeapFlow
+    type: organization
+    tagline: Learning and Evolving from Actual Practice
+    description: A signal-driven agent runtime for coding, desktop workflows, collaboration, and governed physical AI. Learn LeapFlow's OODA engine, plugin lifecycle, and hardware fabric.
+  theme:
+    mode: system
+    pack: default
+    colors:
+      primary: teal
+  typography:
+    font: native
+    size: md
+  layout:
+    radius: md
+    spacing: comfortable
+  header:
+    enable: true
+    style: navbar
+    sticky: true
+    align: center
+    search: true
+    theme_toggle: true
+    language_switcher: false
+    cta:
+      enable: true
+      text: GitHub
+      url: https://github.com/modelscope/leapflow
+  footer:
+    style: minimal
+    language_switcher: false
+    text: 'Learning and Evolving from Actual Practice.'
+  copyright:
+    notice: '© {year} LeapFlow. Apache License 2.0.'
+    license:
+      type: custom
+  content:
+    math:
+      enable: false
+    toc:
+      enable: true
+    reading_time:
+      enable: true
+  search:
+    enable: true
+    suggestions: [Quick Start, HCP, LHP, Progressive Trust, Calibration]
+  repository:
+    enable: true
+    url: https://github.com/wangxingjun778/leapflow-web
+    branch: main
+    content_dir: content
+  locale:
+    date_format: 'Jan 2, 2006'
+  comments:
+    enable: false
+  privacy:
+    enable: true
+    anonymize_analytics: true
+  pro:
+    hide_attribution: false

@@ -1,0 +1,4 @@
+<figure class="doc-figure">
+  <img src="{{ (printf "diagrams/%s.svg" (.Get "name")) | relURL }}" alt="{{ .Get "alt" }}" loading="lazy" />
+  <figcaption>{{ .Get "caption" }}</figcaption>
+</figure>

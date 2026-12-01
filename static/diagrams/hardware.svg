@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" role="img" aria-labelledby="title desc">
+<title id="title">Hardware ownership and protocol boundaries</title><desc id="desc">The host approves goals, the LHP fabric carries typed HCP requests, and the node owns skills, leases, local safety and vendor drivers. Device servo loops remain below the network.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="#0f766e"/></marker></defs>
+<rect width="960" height="650" rx="20" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#0f172a">
+<text x="480" y="44" font-size="24" font-weight="700">Goals cross the fabric. Control stays with the device owner.</text>
+<rect x="40" y="75" width="380" height="200" rx="14" fill="#e0f2fe" stroke="#7dd3fc"/>
+<text x="230" y="110" font-size="20" font-weight="600">Host · System-2</text><text x="230" y="145" font-size="16">Task reasoning and approval</text><text x="230" y="178" font-size="15">HCP declaration / live capability catalog</text><text x="230" y="208" font-size="15">Digest-bound signed execution permit</text><text x="230" y="244" font-size="13">No networked high-frequency servo loop</text>
+<rect x="540" y="75" width="380" height="200" rx="14" fill="#ccfbf1" stroke="#5eead4"/>
+<text x="730" y="110" font-size="20" font-weight="600">LHP node · System-1.5</text><text x="730" y="145" font-size="16">Skill plan → run → status / stop</text><text x="730" y="178" font-size="15">Local permit and safety re-check</text><text x="730" y="208" font-size="15">Leases · deadman · frame ownership</text><text x="730" y="244" font-size="13">Vendor SDK loaded only on the owner node</text>
+<text x="480" y="163" font-size="15" font-weight="600">LHP</text><text x="480" y="207" font-size="12">JSON Lines</text><text x="480" y="226" font-size="12">v2 / v1</text>
+<rect x="130" y="325" width="700" height="90" rx="14" fill="#fff" stroke="#94a3b8"/>
+<text x="480" y="357" font-size="19" font-weight="600">HCP · per-device domain contract</text><text x="480" y="385" font-size="15">Channels · units · envelopes · interlocks · provenance</text><text x="480" y="405" font-size="13">open · close · read · write · probe · halt</text>
+<rect x="130" y="465" width="700" height="75" rx="14" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="480" y="496" font-size="19" font-weight="600">Southbound transport and vendor driver</text><text x="480" y="523" font-size="15">CAN / serial / ROS2 / camera SDK / model service</text>
+<rect x="130" y="580" width="700" height="46" rx="12" fill="#0f766e"/>
+<text x="480" y="609" font-size="16" fill="#fff">System-1 · firmware and local servo · physical stop</text>
+</g>
+<g stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M420 183H536"/><path d="M730 275V300H480V321"/><path d="M480 415V461"/><path d="M480 540V576"/></g>
+</svg>

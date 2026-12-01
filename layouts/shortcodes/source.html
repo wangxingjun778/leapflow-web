@@ -1,0 +1,9 @@
+{{- $baseline := site.Data.implementation -}}
+<aside class="source-note" aria-label="Implementation sources">
+  <strong>Implementation evidence</strong> · <code>{{ $baseline.version }}</code>
+  <ul>
+    {{- range .Params }}
+    <li><a href="{{ $baseline.repository }}/blob/{{ $baseline.revision }}/{{ . }}" target="_blank" rel="noopener noreferrer"><code>{{ . }}</code></a></li>
+    {{- end }}
+  </ul>
+</aside>
