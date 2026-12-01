@@ -22,6 +22,9 @@ jobs:
   config:
     if: github.repository_owner != 'HugoBlox'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # to verify Pages is enabled before building
     outputs:
       deploy-host: ${{ steps.check.outputs.host }}
     steps:
@@ -56,6 +59,19 @@ jobs:
         
         echo "host=$HOST" >> $GITHUB_OUTPUT
         echo "Deployment target: $HOST"
+
+    - name: Check GitHub Pages is enabled
+      if: steps.check.outputs.host == 'github-pages'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        # deploy-pages fails with a bare 404 when the repository has never
+        # enabled Pages; surface the cause and the setting to change instead.
+        if ! gh api "repos/${{ github.repository }}/pages" --silent 2>/dev/null; then
+          echo "::error::GitHub Pages is not enabled for ${{ github.repository }}. Open ${{ github.server_url }}/${{ github.repository }}/settings/pages, set Source to 'GitHub Actions', then re-run this workflow."
+          exit 1
+        fi
+        echo "GitHub Pages is enabled."
 
   # Build website using reusable workflow (always runs for CI)
   build:
