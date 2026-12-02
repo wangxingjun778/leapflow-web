@@ -2,69 +2,144 @@
 title: LeapFlow
 type: landing
 design:
-  spacing: '5rem'
+  spacing: '0rem'
 sections:
-  - block: hero
-    content:
-      title: '<span class="hero-title-with-logo"><img src="images/icon.svg" alt="LeapFlow" class="hero-logo" /><span>Signals to Skills.<br />Practice to Intelligence.</span></span>'
-      text: 'LeapFlow is a signal-driven agent runtime for coding, desktop workflows, collaboration, and governed physical AI. One OODA engine. Composable capabilities. Trust earned through evidence.'
-      primary_action:
-        text: Get Started
-        url: docs/getting-started/
-        icon: rocket-launch
-      secondary_action:
-        text: Explore the Architecture
-        url: docs/architecture/
-      announcement:
-        text: 'Documentation baseline: 0.9.0+main · implementation-backed, qualification-aware'
-        link:
-          text: What's available
-          url: docs/reference/implementation-status/
-    design:
-      spacing:
-        padding: ['3rem', 0, '3rem', 0]
-  - block: stats
-    content:
-      items:
-        - statistic: One
-          description: 'Unified signal and decision boundary'
-        - statistic: Three
-          description: 'Decision, learning, and evolution loops'
-        - statistic: Protocols
-          description: 'Capabilities composed as plugins'
-    design:
-      css_class: 'bg-gray-100 dark:bg-gray-800'
-  - block: features
-    content:
-      title: Built for the Whole Workflow
-      text: 'Start with a terminal conversation. Add only the capabilities your task needs.'
-      items:
-        - name: Coding and Research
-          icon: code-bracket
-          description: 'File, repository, shell, and web tools operate inside the same context, approval, and recovery model.'
-        - name: Context That Fits the Task
-          icon: magnifying-glass
-          description: 'Progressive Context Disclosure retrieves relevant evidence while keeping provider-cache prefixes stable.'
-        - name: Teach, Reuse, Improve
-          icon: academic-cap
-          description: 'Demonstrations become skill candidates; observed outcomes inform curation, knowledge, and trust.'
-        - name: Governed Physical AI
-          icon: cpu-chip
-          description: 'Typed device declarations, node-local skills, signed permits, and leases connect planning to hardware.'
-        - name: Collaboration as Signals
-          icon: chat-bubble-left-right
-          description: 'Gateway adapters normalize incoming events, isolate conversations, and govern outbound effects.'
-        - name: Explainable Evolution
-          icon: arrow-path
-          description: 'Resolve live capabilities before proposing acquisition. Validation and approval control every mutation.'
-  - block: cta-card
-    content:
-      title: Start Small. Expand Deliberately.
-      text: 'Install LeapFlow, configure a model, and run a read-only task. Hardware and desktop control are separate onboarding steps.'
-      button:
-        text: Follow the Quick Start
-        url: docs/getting-started/
-    design:
-      card:
-        css_class: bg-primary-700
+- block: cover-hero
+  content:
+    announcement:
+      text: 'Documentation baseline: 0.9.0+main · implementation-backed, qualification-aware'
+      link:
+        text: What's available
+        url: docs/reference/implementation-status/
+    title: 'Signals to Skills.<br />Practice to Intelligence.'
+    text: 'LeapFlow is a signal-driven agent runtime for coding, desktop workflows, collaboration, and governed physical AI. One OODA engine. Composable capabilities. Trust earned through evidence.'
+    primary_action:
+      text: Get Started
+      url: docs/getting-started/
+    secondary_action:
+      text: Explore the Architecture
+      url: docs/architecture/
+- block: markdown
+  content:
+    text: 'Every signal — a message, a file change, a camera frame, a joint reading — enters one pipeline: **filter, compress, store, retrieve, decide.** Intelligence is learned from what actually happened, and every capability that acts on the world has to earn the right to keep doing so.'
+  design:
+    css_class: 'dm-statement'
+    spacing:
+      padding: ['6rem', 0, '4rem', 0]
+- block: stats
+  content:
+    items:
+    - statistic: One
+      description: 'Unified signal and decision boundary'
+    - statistic: Three
+      description: 'Decision, learning, and evolution loops'
+    - statistic: Protocols
+      description: 'Capabilities composed as plugins'
+  design:
+    css_class: 'dm-stats'
+    spacing:
+      padding: ['2rem', 0, '2rem', 0]
+- block: promo-cards
+  content:
+    eyebrow: 'Where it runs'
+    title: 'One runtime, three surfaces'
+    items:
+    - name: Coding and Research
+      description: 'Files, repositories, shell, and web tools under one context, approval, and recovery model.'
+      image: media/cards/coding.jpg
+      url: docs/recipes/repository/
+    - name: Collaboration
+      description: 'IM platforms enter as typed signals; conversations stay isolated and effects are governed.'
+      image: media/cards/collab.jpg
+      url: docs/extending/signals-and-gateways/
+    - name: Physical AI
+      description: 'Typed device declarations, node-local skills, signed permits, and leases from plan to hardware.'
+      image: media/cards/physical.jpg
+      url: docs/hardware/
+  design:
+    spacing:
+      padding: ['4rem', 0, '5rem', 0]
+- block: features
+  content:
+    title: Built for the Whole Workflow
+    text: 'Start with a terminal conversation. Add only the capabilities your task needs.'
+    items:
+    - name: Coding and Research
+      icon: code-bracket
+      description: 'File, repository, shell, and web tools operate inside the same context, approval, and recovery model.'
+    - name: Context That Fits the Task
+      icon: magnifying-glass
+      description: 'Progressive Context Disclosure retrieves relevant evidence while keeping provider-cache prefixes stable.'
+    - name: Teach, Reuse, Improve
+      icon: academic-cap
+      description: 'Demonstrations become skill candidates; observed outcomes inform curation, knowledge, and trust.'
+    - name: Governed Physical AI
+      icon: cpu-chip
+      description: 'Typed device declarations, node-local skills, signed permits, and leases connect planning to hardware.'
+    - name: Collaboration as Signals
+      icon: chat-bubble-left-right
+      description: 'Gateway adapters normalize incoming events, isolate conversations, and govern outbound effects.'
+    - name: Explainable Evolution
+      icon: arrow-path
+      description: 'Resolve live capabilities before proposing acquisition. Validation and approval control every mutation.'
+  design:
+    css_class: 'dm-features'
+- block: trust-ladder
+  content:
+    eyebrow: 'Progressive Trust'
+    title: 'Trust is earned, not granted'
+    text: 'Every plugin starts unproven. Repeated observed success promotes it; repeated failure demotes it; an internal defect freezes it.'
+    steps:
+    - name: DRAFT
+      description: 'Installed or generated by a user action. Never runs unattended.'
+    - name: CANDIDATE
+      description: 'Has succeeded under supervision. Still asks before acting.'
+    - name: VERIFIED
+      description: 'Consecutive successes across sessions. Approvals start to thin out.'
+    - name: PRODUCTION
+      description: 'The only level that exempts a reload from approval. Lost on the first serious failure.'
+    stack_eyebrow: 'Physical AI stack'
+    stack_title: 'Three protocols from plan to hardware'
+    stack:
+    - code: LHP
+      name: LeapFlow Hardware Protocol Fabric
+      description: 'The control plane between the host agent and edge nodes.'
+      items: [node discovery, leases, signed permits, attestation]
+    - code: HCP
+      name: Hardware Control Protocol
+      description: 'One verb set every device answers through, whatever sits below it.'
+      items: [open, close, read, write, probe, halt]
+    - code: Southbound
+      name: 'Device and model adapters'
+      description: 'Platform drivers behind the same protocol surface.'
+      items: [ROS 2, Piper, Feetech, RealSense, model service, MCP]
+  design:
+    css_class: 'dm-trust'
+    spacing:
+      padding: ['5rem', 0, '5rem', 0]
+- block: collection
+  content:
+    title: 'Latest from the Blog'
+    page_type: blog
+    count: 3
+    archive:
+      enable: true
+      text: 'See all posts →'
+  design:
+    view: blog-card
+    css_class: 'dm-latest'
+    spacing:
+      padding: ['4rem', 0, '5rem', 0]
+- block: cta-card
+  content:
+    title: Start Small. Expand Deliberately.
+    text: 'Install LeapFlow, configure a model, and run a read-only task. Hardware and desktop control are separate onboarding steps.'
+    button:
+      text: Follow the Quick Start
+      url: docs/getting-started/
+  design:
+    card:
+      css_class: bg-primary-700
 ---
+
+{{< source "AGENTS.md" "README.md" >}}

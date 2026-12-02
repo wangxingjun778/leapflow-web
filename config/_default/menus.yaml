@@ -11,6 +11,9 @@ main:
   - name: Hardware
     url: docs/hardware/
     weight: 40
+  - name: Blog
+    url: blog/
+    weight: 45
   - name: Community
     url: community/
     weight: 50

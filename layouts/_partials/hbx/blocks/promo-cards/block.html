@@ -1,0 +1,33 @@
+{{/* LeapFlow custom block: portrait promo cards. */}}
+{{/* Mirrors the DeepMind "Models" section: small stacked section header, */}}
+{{/* then 9:16 image cards with title and a Learn more link. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+
+{{ $eyebrow := index $content "eyebrow" }}
+{{ $title := index $content "title" }}
+{{ $text := index $content "text" }}
+{{ $items := index $content "items" | default slice }}
+
+<div class="dm-section">
+  <div class="dm-container">
+    {{ partial "dm/section-header" (dict "eyebrow" $eyebrow "title" $title "text" $text) }}
+    <div class="dm-promo-grid">
+      {{ range $items }}
+      {{ $img := "" }}
+      {{ with index . "image" }}{{ with (resources.Get .) }}{{ $img = (.Fill "720x1280 webp").Permalink }}{{ end }}{{ end }}
+      <a class="dm-promo" href="{{ index . "url" }}">
+        {{ with $img }}<img class="dm-promo__img" src="{{ . }}" alt="" loading="lazy" decoding="async" />{{ end }}
+        <div class="dm-promo__overlay" aria-hidden="true"></div>
+        <div class="dm-promo__body">
+          {{ with index . "name" }}<h3 class="dm-promo__title">{{ . }}</h3>{{ end }}
+          {{ with index . "description" }}<p class="dm-promo__text">{{ . }}</p>{{ end }}
+          <span class="dm-promo__more">Learn more →</span>
+        </div>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</div>

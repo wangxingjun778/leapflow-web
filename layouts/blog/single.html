@@ -1,0 +1,97 @@
+{{ define "main" }}
+
+{{ $page := . }}
+{{ $cover := "" }}
+{{ with .Resources.ByType "image" }}{{ with .GetMatch "cover.*" }}{{ $cover = (.Fill "1920x1080 webp").Permalink }}{{ end }}{{ end }}
+{{ $category := "" }}
+{{ with .Params.categories }}{{ $category = index . 0 }}{{ end }}
+{{ $author_names := slice }}
+{{ range .Params.authors }}
+  {{ $profile := partial "functions/get_author_profile" (dict "slug" . "ctx" $page) }}
+  {{ $author_names = $author_names | append ($profile.title | default (. | urlize | humanize)) }}
+{{ end }}
+
+{{ $blog_url := printf "%sblog/" site.Home.RelPermalink }}
+{{/* Related: same category first, then anything else; exclude self. */}}
+{{ $others := slice }}
+{{ range where site.RegularPages "Type" "blog" }}
+  {{ if ne .RelPermalink $page.RelPermalink }}{{ $others = $others | append . }}{{ end }}
+{{ end }}
+{{ $related := $others }}
+{{ if $category }}
+  {{ $same := where $related "Params.categories" "intersect" (slice $category) }}
+  {{ $rest := $related | complement $same }}
+  {{ $related = $same | append $rest }}
+{{ end }}
+
+<article class="dm-post">
+  <header class="dm-post__header">
+    <div class="dm-container">
+      <div class="dm-post__lead">
+        {{ with $category }}<a class="dm-chip dm-chip--link" href="{{ $blog_url }}">{{ . }}</a>{{ end }}
+        <h1 class="dm-post__title">{{ .Title }}</h1>
+        <div class="dm-post__meta">
+          {{ with $author_names }}<span>{{ delimit . ", " }}</span>{{ end }}
+          <span aria-hidden="true">·</span>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{ with $cover }}
+  <figure class="dm-post__cover">
+    <img src="{{ . }}" alt="{{ $.Params.cover.alt | default $.Title }}" />
+  </figure>
+  {{ end }}
+
+  <div class="dm-container">
+    <div class="dm-post__body prose prose-slate lg:prose-xl dark:prose-invert" data-pagefind-body>
+      {{ with $.Section }}<span data-pagefind-filter="type" style="display:none;">{{ . }}</span>{{ end }}
+      {{ with $.Params.categories }}<span data-pagefind-filter="category" style="display:none;">{{ index . 0 }}</span>{{ end }}
+      {{ .Content }}
+    </div>
+  </div>
+
+  {{ with first 4 $related }}
+  <aside class="dm-related" aria-label="Related posts">
+    <div class="dm-container">
+      <p class="dm-eyebrow">Related posts</p>
+      <div class="dm-related__grid">
+        {{ $first := index . 0 }}
+        {{ with $first }}
+        {{ $c := "" }}
+        {{ with .Resources.ByType "image" }}{{ with .GetMatch "cover.*" }}{{ $c = (.Fill "1200x1200 webp").Permalink }}{{ end }}{{ end }}
+        {{ $cat := "" }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
+        <a class="dm-related__feature" href="{{ .RelPermalink }}">
+          <div class="dm-related__feature-body">
+            {{ with $cat }}<span class="dm-chip">{{ . }}</span>{{ end }}
+            <h2 class="dm-related__feature-title">{{ .Title }}</h2>
+            {{ with .Params.summary }}<p class="dm-related__feature-text">{{ . | plainify | truncate 180 }}</p>{{ end }}
+            <span class="dm-card__more">Learn more →</span>
+          </div>
+          {{ with $c }}<div class="dm-related__feature-media"><img src="{{ . }}" alt="" loading="lazy" decoding="async" /></div>{{ end }}
+        </a>
+        {{ end }}
+        {{ with after 1 . }}
+        <div class="dm-related__list">
+          {{ range . }}
+          {{ $c := "" }}
+          {{ with .Resources.ByType "image" }}{{ with .GetMatch "cover.*" }}{{ $c = (.Fill "400x400 webp").Permalink }}{{ end }}{{ end }}
+          <a class="dm-related__item" href="{{ .RelPermalink }}">
+            {{ with $c }}<img src="{{ . }}" alt="" loading="lazy" decoding="async" />{{ end }}
+            <span class="dm-related__item-body">
+              <span class="dm-related__item-title">{{ .Title }}</span>
+              <span class="dm-card__more">Learn more →</span>
+            </span>
+          </a>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </aside>
+  {{ end }}
+</article>
+
+{{ end }}

@@ -1,0 +1,52 @@
+{{ define "main" }}
+
+{{ $pages := .Pages.ByDate.Reverse }}
+{{ $paginator := .Paginate $pages }}
+{{ $config := dict "columns" 1 "len" (len $paginator.Pages) }}
+
+<section class="dm-blog-head">
+  <div class="dm-container">
+    <p class="dm-eyebrow">LeapFlow Blog</p>
+    <h1 class="dm-blog-title">{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="dm-section-text">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+{{ if gt (len .Pages) 0 }}
+{{ $featured := index .Pages.ByDate.Reverse 0 }}
+{{ $c := "" }}
+{{ with $featured.Resources.ByType "image" }}{{ with .GetMatch "cover.*" }}{{ $c = (.Fill "1920x1080 webp").Permalink }}{{ end }}{{ end }}
+{{ $cat := "" }}{{ with $featured.Params.categories }}{{ $cat = index . 0 }}{{ end }}
+<section class="dm-blog-feature">
+  <div class="dm-container">
+    <a class="dm-feature" href="{{ $featured.RelPermalink }}">
+      <div class="dm-feature__body">
+        {{ with $cat }}<span class="dm-chip">{{ . }}</span>{{ end }}
+        <h2 class="dm-feature__title">{{ $featured.Title }}</h2>
+        {{ with $featured.Params.summary }}<p class="dm-feature__text">{{ . | plainify }}</p>{{ end }}
+        <div class="dm-feature__meta">
+          <time datetime="{{ $featured.Date.Format "2006-01-02" }}">{{ $featured.Date.Format "January 2, 2006" }}</time>
+          <span class="dm-card__more">Learn more →</span>
+        </div>
+      </div>
+      {{ with $c }}<div class="dm-feature__media"><img src="{{ . }}" alt="{{ $featured.Params.cover.alt | default $featured.Title }}" />{{ end }}</div>
+    </a>
+  </div>
+</section>
+{{ end }}
+
+<section class="dm-blog-list">
+  <div class="dm-container">
+    {{ $rest := $pages | after 1 }}
+    {{ if gt (len $rest) 0 }}
+    {{ partial "functions/render_view" (dict "fragment" "start" "page" . "item" . "view" "blog-card" "config" $config) }}
+    {{ range $index, $item := $rest }}
+    {{ partial "functions/render_view" (dict "page" . "item" $item "view" "blog-card" "index" $index "config" $config) }}
+    {{ end }}
+    {{ partial "functions/render_view" (dict "fragment" "end" "page" . "item" . "view" "blog-card") }}
+    {{ end }}
+    {{ partial "components/paginator" . }}
+  </div>
+</section>
+
+{{ end }}
