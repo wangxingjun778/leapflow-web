@@ -1,0 +1,56 @@
+{{/* LeapFlow custom block: trust ladder + protocol stack. */}}
+{{/* Two compact "data" strips in the DeepMind style: a small stacked */}}
+{{/* section header followed by bordered, evenly spaced cells. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+
+{{ $eyebrow := index $content "eyebrow" }}
+{{ $title := index $content "title" }}
+{{ $text := index $content "text" }}
+{{ $steps := index $content "steps" | default slice }}
+{{ $stack := index $content "stack" | default slice }}
+{{ $stack_eyebrow := index $content "stack_eyebrow" }}
+{{ $stack_title := index $content "stack_title" }}
+
+<div class="dm-section">
+  <div class="dm-container">
+    {{ partial "dm/section-header" (dict "eyebrow" $eyebrow "title" $title "text" $text) }}
+
+    {{ if gt (len $steps) 0 }}
+    <ol class="dm-ladder">
+      {{ range $i, $s := $steps }}
+      <li class="dm-ladder__step">
+        <span class="dm-ladder__num">{{ add $i 1 }}</span>
+        <h3 class="dm-ladder__name">{{ index $s "name" }}</h3>
+        <p class="dm-ladder__text">{{ index $s "description" }}</p>
+      </li>
+      {{ end }}
+    </ol>
+    {{ end }}
+
+    {{ if gt (len $stack) 0 }}
+    <div class="dm-stack-head">
+      {{ with $stack_eyebrow }}<p class="dm-eyebrow">{{ . }}</p>{{ end }}
+      {{ with $stack_title }}<h3 class="dm-subtitle">{{ . }}</h3>{{ end }}
+    </div>
+    <div class="dm-stack">
+      {{ range $layer := $stack }}
+      <div class="dm-stack__layer">
+        <div class="dm-stack__label">
+          {{ with index $layer "code" }}<span class="dm-stack__code">{{ . }}</span>{{ end }}
+          <h4 class="dm-stack__name">{{ index $layer "name" }}</h4>
+        </div>
+        <div class="dm-stack__body">
+          <p class="dm-stack__text">{{ index $layer "description" }}</p>
+          <ul class="dm-stack__chips">
+            {{ range index $layer "items" }}<li>{{ . }}</li>{{ end }}
+          </ul>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</div>

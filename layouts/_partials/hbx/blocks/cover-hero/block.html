@@ -1,0 +1,55 @@
+{{/* LeapFlow custom block: full-bleed cover hero. */}}
+{{/* Mirrors the DeepMind "carousel cover" pattern: edge-to-edge media, dark scrim, */}}
+{{/* centered 8-column headline, two actions. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+{{ $design := $block.design }}
+{{ if not (reflect.IsMap $design) }}{{ $design = dict }}{{ end }}
+
+{{ $title := "" }}
+{{ with index $content "title" }}{{ $title = printf "%v" . | emojify | $page.RenderString }}{{ end }}
+{{ $text := "" }}
+{{ with index $content "text" }}{{ $text = printf "%v" . | emojify | $page.RenderString | safeHTML }}{{ end }}
+
+{{ $bg := "" }}
+{{ $bg_res := resources.Get "media/hero/hero-bg.jpg" }}
+{{ with $bg_res }}{{ $bg = (.Fit "1920x1280 webp").Permalink }}{{ end }}
+
+{{ $primary := index $content "primary_action" | default dict }}
+{{ $secondary := index $content "secondary_action" | default dict }}
+{{ $announcement := index $content "announcement" | default dict }}
+{{ $announcement_text := index $announcement "text" }}
+{{ $announcement_link := index $announcement "link" | default dict }}
+
+{{ $logo := resources.Get "media/logo.svg" }}
+
+{{/* Height token: "full" (~92vh) or "tall" (~70vh). */}}
+{{ $height := index $design "height" | default "full" }}
+
+<section class="cover-hero cover-hero--{{ $height }}" aria-label="Hero">
+  {{ with $bg }}<img class="cover-hero__bg" src="{{ $bg }}" alt="" loading="eager" decoding="async" fetchpriority="high" />{{ end }}
+  <div class="cover-hero__scrim" aria-hidden="true"></div>
+  <div class="cover-hero__inner">
+    {{ with $announcement_text }}
+    <a class="cover-hero__chip" href="{{ index $announcement_link "url" }}">
+      <span>{{ . }}</span>
+      {{ with index $announcement_link "text" }}<span class="cover-hero__chip-more">{{ . }} →</span>{{ end }}
+    </a>
+    {{ end }}
+    {{ with $logo }}<img class="cover-hero__logo" src="{{ .RelPermalink }}" alt="LeapFlow" width="72" height="72" />{{ end }}
+    {{ with $title }}<h1 class="cover-hero__title">{{ . | safeHTML }}</h1>{{ end }}
+    {{ with $text }}<p class="cover-hero__text">{{ . }}</p>{{ end }}
+    {{ if or $primary $secondary }}
+    <div class="cover-hero__actions">
+      {{ with $primary }}
+      <a class="dm-btn dm-btn--primary" href="{{ index . "url" }}">{{ index . "text" }}</a>
+      {{ end }}
+      {{ with $secondary }}
+      <a class="dm-btn dm-btn--ghost" href="{{ index . "url" }}">{{ index . "text" }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>

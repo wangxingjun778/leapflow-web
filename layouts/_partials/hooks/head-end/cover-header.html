@@ -1,0 +1,27 @@
+{{/* Landing page only: let the sticky header sit transparently over the cover hero, */}}
+{{/* then restore the theme colors once the user scrolls past the cover. */}}
+{{ if and .IsHome (eq .Type "landing") }}
+<style>
+  body.cover-page { --color-header-bg: transparent; --color-header-fg: #ffffff; }
+  body.cover-page #site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background-color .25s, color .25s, box-shadow .25s; }
+  body.cover-page #site-header.cover-scrolled { --color-header-bg: var(--color-background); --color-header-fg: var(--color-foreground); box-shadow: 0 1px 0 rgba(0, 0, 0, .08); }
+  body.cover-page .cover-hero { margin-top: 0; }
+</style>
+<script>
+  (function () {
+    var init = function () {
+      var header = document.getElementById('site-header');
+      var cover = document.querySelector('.cover-hero');
+      if (!header || !cover) return;
+      document.body.classList.add('cover-page');
+      var update = function () {
+        header.classList.toggle('cover-scrolled', window.scrollY > cover.offsetHeight * 0.6);
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>
+{{ end }}
