@@ -19,6 +19,20 @@ sections:
     secondary_action:
       text: Explore the Architecture
       url: docs/architecture/
+- block: video-feature
+  content:
+    eyebrow: 'Watch'
+    title: 'Physical AI in motion'
+    text: 'A plan approved by digest, a permit signed, an arm that moves — the same runtime that writes your code and answers in your chat, end to end as one episode.'
+    poster: media/shots/video-poster.jpg
+    label: 'Video placeholder'
+    caption: 'Robotic-arm operation recorded as a single episode, from plan approval to the last frame.'
+    link:
+      text: 'See how the loop works'
+      url: '#loop'
+  design:
+    spacing:
+      padding: ['3rem', 0, '5rem', 0]
 - block: signal-thesis
   content:
     eyebrow: 'Design principle'
@@ -157,17 +171,6 @@ sections:
   design:
     spacing:
       padding: ['5rem', 0, '5rem', 0]
-- block: video-feature
-  content:
-    eyebrow: 'Watch'
-    title: 'Physical AI in motion'
-    text: 'A plan approved by digest, a permit signed, an arm that moves — recorded end to end as one episode.'
-    poster: media/shots/video-poster.jpg
-    label: 'Video placeholder'
-    caption: 'Robotic-arm operation recorded as a single episode, from plan approval to the last frame.'
-  design:
-    spacing:
-      padding: ['4rem', 0, '5rem', 0]
 - block: collection
   content:
     title: 'Latest from the Blog'
