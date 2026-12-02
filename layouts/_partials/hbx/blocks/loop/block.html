@@ -1,0 +1,54 @@
+{{/* LeapFlow custom block: the practice loop. */}}
+{{/* Six stations; each pairs a prerequisite with the foundation already shipped. */}}
+{{/* Interactive: one station is selected at a time; the shared tabs script lives in hooks/head-end/interactions.html. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+
+{{ $eyebrow := index $content "eyebrow" }}
+{{ $title := index $content "title" }}
+{{ $text := index $content "text" }}
+{{ $items := index $content "items" | default slice }}
+{{ $note := index $content "note" }}
+
+<div class="dm-section">
+  <div class="dm-container">
+    {{ partial "dm/section-header" (dict "eyebrow" $eyebrow "title" $title "text" $text) }}
+
+    <div class="dm-loop dm-reveal" data-tabs>
+      <div class="dm-loop__rail" aria-hidden="true">
+        <span class="dm-loop__dot"></span><span class="dm-loop__dot"></span><span class="dm-loop__dot"></span>
+      </div>
+      <div class="dm-loop__stations" role="tablist" aria-label="Practice loop stations">
+        {{ range $i, $item := $items }}
+        <button type="button" class="dm-loop__station" role="tab" id="loop-tab-{{ $i }}" data-tabs-btn="{{ $i }}" aria-selected="{{ eq $i 0 }}" aria-controls="loop-panel-{{ $i }}">
+          <span class="dm-loop__num">{{ printf "%02d" (add $i 1) }}</span>
+          <span class="dm-loop__name">{{ index $item "name" }}</span>
+          <span class="dm-loop__tag">{{ index $item "tagline" }}</span>
+        </button>
+        {{ end }}
+      </div>
+
+      <div class="dm-loop__panels">
+        {{ range $i, $item := $items }}
+        <article class="dm-loop__panel" id="loop-panel-{{ $i }}" role="tabpanel" aria-labelledby="loop-tab-{{ $i }}" data-tabs-panel="{{ $i }}"{{ if $i }} hidden{{ end }}>
+          <p class="dm-loop__why">{{ index $item "why" }}</p>
+          <div class="dm-loop__have">
+            <span class="dm-loop__have-label">Built today</span>
+            <p class="dm-loop__have-text">{{ index $item "foundation" }}</p>
+            {{ with index $item "chips" }}
+            <ul class="dm-stack__chips">
+              {{ range . }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            {{ end }}
+            {{ with index $item "url" }}<a class="dm-loop__link" href="{{ . }}">Read more →</a>{{ end }}
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </div>
+
+    {{ with $note }}<p class="dm-loop__note"><span>Status</span>{{ . }}</p>{{ end }}
+  </div>
+</div>

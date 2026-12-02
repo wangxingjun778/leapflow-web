@@ -20,6 +20,7 @@ Terms are defined as the code uses them. Where a term has a loose everyday meani
 | **Skill** | A distilled, reusable procedure learned from practice, matched by trigger and executed as a tool. |
 | **Teach mode** | Recording a demonstration and distilling it into a skill; `/teach ...` namespace. |
 | **Episode** | One recorded attempt (signals, actions, outcome) available for learning and datasets. |
+| **Physical RSI** | Physical Recursive Self-Improvement: an embodied agent that improves its own ability to act in the physical world from its own practice. A destination LeapFlow builds infrastructure toward — signals, a governed hardware path, recorded episodes, distilled skills, earned trust, and a causal record — not a claim about the current runtime. |
 
 ## Recovery and safety
 

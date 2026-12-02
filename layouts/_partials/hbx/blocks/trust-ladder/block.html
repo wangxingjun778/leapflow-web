@@ -19,7 +19,7 @@
     {{ partial "dm/section-header" (dict "eyebrow" $eyebrow "title" $title "text" $text) }}
 
     {{ if gt (len $steps) 0 }}
-    <ol class="dm-ladder">
+    <ol class="dm-ladder dm-reveal">
       {{ range $i, $s := $steps }}
       <li class="dm-ladder__step">
         <span class="dm-ladder__num">{{ add $i 1 }}</span>
@@ -35,7 +35,7 @@
       {{ with $stack_eyebrow }}<p class="dm-eyebrow">{{ . }}</p>{{ end }}
       {{ with $stack_title }}<h3 class="dm-subtitle">{{ . }}</h3>{{ end }}
     </div>
-    <div class="dm-stack">
+    <div class="dm-stack dm-reveal">
       {{ range $layer := $stack }}
       <div class="dm-stack__layer">
         <div class="dm-stack__label">

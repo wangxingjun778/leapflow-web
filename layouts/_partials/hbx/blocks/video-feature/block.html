@@ -1,0 +1,44 @@
+{{/* LeapFlow custom block: a featured video with poster. */}}
+{{/* Without `video` it renders a labelled placeholder over the poster. */}}
+{{/* With `video` (a site-relative path such as "video/arm-demo.mp4", or an absolute URL) */}}
+{{/* it renders a native player using the poster. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+
+{{ $eyebrow := index $content "eyebrow" }}
+{{ $title := index $content "title" }}
+{{ $text := index $content "text" }}
+{{ $caption := index $content "caption" }}
+{{ $video := index $content "video" }}
+{{ $label := index $content "label" | default "Video placeholder" }}
+{{ $poster := resources.Get (index $content "poster") | default nil }}
+{{ $posterFit := $poster.Fit "1920x1080 webp" }}
+{{ $video_url := $video }}
+{{ if and $video (not (hasPrefix $video "http")) }}
+  {{ $video_url = printf "%s%s" site.Home.RelPermalink $video }}
+{{ end }}
+
+<div class="dm-section">
+  <div class="dm-container">
+    {{ partial "dm/section-header" (dict "eyebrow" $eyebrow "title" $title "text" $text) }}
+
+    <figure class="dm-video dm-reveal">
+      {{ if $video_url }}
+      <video class="dm-video__player" controls preload="metadata" playsinline poster="{{ $posterFit.RelPermalink }}">
+        <source src="{{ $video_url }}" type="video/mp4">
+      </video>
+      {{ else }}
+      <div class="dm-video__placeholder" role="img" aria-label="{{ $label }}: {{ $title }}">
+        <img src="{{ $posterFit.RelPermalink }}" width="{{ $posterFit.Width }}" height="{{ $posterFit.Height }}" alt="" loading="lazy" decoding="async">
+        <span class="dm-video__badge">{{ $label }}</span>
+        <span class="dm-video__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+      </div>
+      {{ end }}
+      {{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+{{/* LeapFlow custom block: the design thesis behind the Physical RSI spine. */}}
+{{/* Virtual and physical signals share one space and one lifecycle. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+
+{{ $eyebrow := index $content "eyebrow" }}
+{{ $title := index $content "title" }}
+{{ $text := index $content "text" }}
+{{ $steps := index $content "steps" | default slice }}
+{{ $closing := index $content "closing" }}
+
+<div class="dm-section">
+  <div class="dm-container">
+    {{ partial "dm/section-header" (dict "eyebrow" $eyebrow "title" $title "text" $text) }}
+
+    <ol class="dm-thesis dm-reveal">
+      {{ range $i, $step := $steps }}
+      <li class="dm-thesis__step">
+        <span class="dm-thesis__num">{{ printf "%02d" (add $i 1) }}</span>
+        <h3 class="dm-thesis__name">{{ index $step "name" }}</h3>
+        <p class="dm-thesis__text">{{ index $step "text" }}</p>
+        {{ with index $step "chips" }}
+        <ul class="dm-stack__chips">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{ end }}
+      </li>
+      {{ end }}
+    </ol>
+
+    {{ with $closing }}
+    <p class="dm-thesis__close">{{ . }}</p>
+    {{ end }}
+  </div>
+</div>
