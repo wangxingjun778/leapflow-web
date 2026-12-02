@@ -1,0 +1,52 @@
+{{/* LeapFlow custom block: the runtime in practice, one tab per surface. */}}
+{{/* Each panel shows a screenshot (placeholder until replaced) with three short facts and a link. */}}
+{{/* Interactive: one surface is selected at a time; the shared tabs script lives in hooks/head-end/interactions.html. */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+
+{{ $eyebrow := index $content "eyebrow" }}
+{{ $title := index $content "title" }}
+{{ $text := index $content "text" }}
+{{ $items := index $content "items" | default slice }}
+
+<div class="dm-section">
+  <div class="dm-container">
+    {{ partial "dm/section-header" (dict "eyebrow" $eyebrow "title" $title "text" $text) }}
+
+    <div class="dm-practice dm-reveal" data-tabs>
+      <div class="dm-practice__nav" role="tablist" aria-label="Surfaces">
+        {{ range $i, $item := $items }}
+        <button type="button" class="dm-practice__tab" role="tab" id="practice-tab-{{ $i }}" data-tabs-btn="{{ $i }}" aria-selected="{{ eq $i 0 }}" aria-controls="practice-panel-{{ $i }}">
+          <span class="dm-practice__num">{{ printf "%02d" (add $i 1) }}</span>
+          <span class="dm-practice__name">{{ index $item "name" }}</span>
+          <span class="dm-practice__tag">{{ index $item "tagline" }}</span>
+        </button>
+        {{ end }}
+      </div>
+
+      <div class="dm-practice__panels">
+        {{ range $i, $item := $items }}
+        {{ $img := resources.Get (index $item "image") }}
+        {{ $fit := $img.Fit "1600x900 webp" }}
+        <div class="dm-practice__panel" id="practice-panel-{{ $i }}" role="tabpanel" aria-labelledby="practice-tab-{{ $i }}" data-tabs-panel="{{ $i }}"{{ if $i }} hidden{{ end }}>
+          <figure class="dm-practice__media">
+            <img src="{{ $fit.RelPermalink }}" width="{{ $fit.Width }}" height="{{ $fit.Height }}" alt="{{ index $item "alt" | default (index $item "name") }}" loading="lazy" decoding="async">
+          </figure>
+          <div class="dm-practice__body">
+            <h3 class="dm-practice__title">{{ index $item "name" }}</h3>
+            <p class="dm-practice__text">{{ index $item "text" }}</p>
+            {{ with index $item "points" }}
+            <ul class="dm-practice__list">
+              {{ range . }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            {{ end }}
+            {{ with index $item "url" }}<a class="dm-practice__link" href="{{ . }}">Learn more →</a>{{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</div>

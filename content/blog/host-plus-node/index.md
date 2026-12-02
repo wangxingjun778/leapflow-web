@@ -53,9 +53,9 @@ The stack between "the plan says move to pose P" and "the motor turned" has thre
 
 The control plane between the host agent and edge nodes. It owns node discovery, leases (who is allowed to drive which device right now), signed permits (what a node will accept, in advance), and attestation (that the node is the node it claims to be). LHP is also the transport over which the host learns what a node can do, so capabilities are *resolved* against a live catalog rather than assumed from a config file.
 
-### HCP — Hardware Control Protocol
+### HCP — Hardware Context Protocol
 
-One verb set every device answers through, whatever sits below it: `open`, `close`, `read`, `write`, `probe`, `halt`. A camera, a gripper, and a model service all speak the same six words. That is what lets a skill written against "a device" run against hardware that did not exist when the skill was written.
+The per-device contract, in two halves: a declarative half (channels, units, envelopes, interlocks, provenance) and an executable half of six methods — `open`, `close`, `read`, `write`, `probe`, `halt`. A camera, a gripper, and a model service all speak the same six words. That is what lets a skill written against "a device" run against hardware that did not exist when the skill was written.
 
 ### Southbound adapters
 

@@ -1,0 +1,52 @@
+{{/* Landing-page interactions: tab groups ([data-tabs]) and scroll reveal (.dm-reveal). */}}
+{{/* The .dm-js class is only set once the observers exist, so content stays visible without JS. */}}
+{{ if .IsHome }}
+<script>
+  (function () {
+    var init = function () {
+      var select = function (box, key) {
+        box.querySelectorAll('[data-tabs-btn]').forEach(function (b) {
+          b.setAttribute('aria-selected', b.getAttribute('data-tabs-btn') === key ? 'true' : 'false');
+        });
+        box.querySelectorAll('[data-tabs-panel]').forEach(function (p) {
+          p.hidden = p.getAttribute('data-tabs-panel') !== key;
+        });
+      };
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tabs-btn]');
+        if (!btn) return;
+        var box = btn.closest('[data-tabs]');
+        if (box) select(box, btn.getAttribute('data-tabs-btn'));
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var btn = e.target.closest('[data-tabs-btn]');
+        if (!btn) return;
+        var btns = Array.prototype.slice.call(btn.closest('[data-tabs]').querySelectorAll('[data-tabs-btn]'));
+        var step = e.key === 'ArrowRight' ? 1 : -1;
+        var next = btns[(btns.indexOf(btn) + step + btns.length) % btns.length];
+        next.focus();
+        next.click();
+        e.preventDefault();
+      });
+
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('dm-in');
+          io.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+      var targets = document.querySelectorAll('.dm-reveal');
+      if (!targets.length) return;
+      document.documentElement.classList.add('dm-js');
+      targets.forEach(function (el) { io.observe(el); });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>
+{{ end }}
