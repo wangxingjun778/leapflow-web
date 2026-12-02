@@ -12,6 +12,7 @@
 {{ $text := index $content "text" }}
 {{ $caption := index $content "caption" }}
 {{ $video := index $content "video" }}
+{{ $link := index $content "link" | default dict }}
 {{ $label := index $content "label" | default "Video placeholder" }}
 {{ $poster := resources.Get (index $content "poster") | default nil }}
 {{ $posterFit := $poster.Fit "1920x1080 webp" }}
@@ -39,6 +40,7 @@
       </div>
       {{ end }}
       {{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+      {{ with index $link "url" }}<a class="dm-video__link" href="{{ . }}">{{ index $link "text" | default "Learn more" }} →</a>{{ end }}
     </figure>
   </div>
 </div>
