@@ -3,7 +3,7 @@ title: Hardware and Skill Extensions
 weight: 4
 ---
 
-Hardware extensions come in three shapes: a device (HCP), a transport to reach it, and a skill that uses it. Each is a Protocol with its own entry-point group, so `pip install` is the whole installation.
+A hardware extension declares a device, provides a transport, or implements a skill that uses declared capabilities. Package installation makes an extension discoverable; device configuration, node-local dependencies, qualification, and applicable consent are separate prerequisites.
 
 ## Choose the seam
 
@@ -12,23 +12,18 @@ Hardware extensions come in three shapes: a device (HCP), a transport to reach i
 | Device discovery and channel declaration | `HardwareContextProvider` | `leapflow.hardware.providers` |
 | How commands reach one device | `HardwareTransport` (`open`, `close`, `read`, `write`, `probe`, `halt`) | `leapflow.hardware.transports` |
 | Frames from a device that produces them | `FrameTransport` (optional side protocol) | `leapflow.hardware.transports` |
-| A node-local behaviour | `NodeSkill` | `leapflow.hardware.skills` |
+| A node-local behavior | `NodeSkill` | `leapflow.hardware.skills` |
 | Frame persistence | `FrameStore` | explicit registration |
 
 A declared channel becomes a LeapBoard preview or control with no board code. Readiness preconditions are declared on the device, not coded into the skill.
 
 ## A NodeSkill is plan → execute
 
-```python
-class NodeSkill(Protocol):
-    spec: SkillSpec                    # name, effect (EFFECT_READ / EFFECT_ACTUATE), args schema
-    async def plan(ctx, args) -> SkillPlan
-    async def execute(ctx, plan) -> SkillOutcome
-```
+The interface separates `plan(ctx, args) -> SkillPlan` from `execute(ctx, plan) -> SkillOutcome`. The skill specification declares its name, argument schema, and whether it observes or actuates. These signatures describe the contract, not a complete plugin implementation.
 
-`plan` is pure: it reads the scene, validates arguments against the spec, and returns an immutable `SkillPlan`. `plan_digest(plan)` binds the user's approval to exactly that plan. `execute` runs next to the device under a run-scoped permit, re-checks local safety, and returns a `SkillOutcome`. Nothing moves during `plan`.
+Planning observes the scene, validates arguments, and returns an immutable plan without actuator writes. A plan digest binds review to the selected content. Execution runs next to the device, rechecks local safety, and returns an outcome; permit requirements depend on the declared write mode.
 
-Skills may import only `protocol`, `ports`, `geometry`, and `digest` from LeapFlow. Everything else — scene view, frames, motion, grasps — arrives through the ports in `ports.py` (`WorkcellView`, `FrameView`, `MotionFacade`, `ScenePort`, `VisionPort`, ...). A skill that opens a socket or imports a vendor SDK itself is not a skill; put that in a transport.
+Use supplied scene, frame, and motion interfaces. Device connections and vendor SDK access belong to the transport, allowing the same skill to operate against different compatible devices.
 
 ## Optional planning extensions
 
@@ -39,7 +34,7 @@ Skills may import only `protocol`, `ports`, `geometry`, and `digest` from LeapFl
 | `PlanConfirmationSkill.confirm` | Read-only live checks before the selected plan is sealed |
 | `ProvidingSkill.provides_in` | Provisions that depend on the workcell the skill is listed in |
 
-No alternative executes without the normal approval, permit, freshness, and lease gates.
+An alternative remains subject to the same applicable consent, write-mode, freshness, and lease requirements as the selected skill.
 
 ## Effects, leases, and outcomes
 
@@ -49,6 +44,4 @@ No alternative executes without the normal approval, permit, freshness, and leas
 
 ## Vendor drivers
 
-Drivers (`drivers/piper`, `drivers/realsense`) load their SDK only when a declared device is opened, so the node that owns the hardware owns the dependency. Keep optional imports inside `open`, and report a missing SDK as a typed, recoverable failure.
-
-{{< source "src/leapflow/hardware/providers/__init__.py" "src/leapflow/hardware/transport.py" "src/leapflow/hardware/skills/__init__.py" "src/leapflow/hardware/skills/ports.py" "src/leapflow/hardware/skills/protocol.py" "src/leapflow/hardware/skills/planning.py" "docs/plugins/third_party_plugin_development.md" >}}
+Install vendor dependencies on the node that owns the device. Load optional SDKs when opening that device and report missing dependencies as recoverable failures. Validate discovery and read-only channels before any commissioned write; an installed driver is not evidence that the hardware is ready.

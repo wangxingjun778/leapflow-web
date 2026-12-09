@@ -3,7 +3,7 @@ title: Calibration
 weight: 6
 ---
 
-LeapCalib calibrates a workcell's arm and cameras from the TUI so real-hardware tasks can use the results. Five steps; each is one copyable command or one chat request.
+Calibration establishes transforms and measured accuracy for a specific workcell. This workflow connects the node, checks declarations, prepares a target, runs supervised calibration, and verifies the resulting frames. Some steps move the arm; complete device onboarding and prepare independent local intervention first.
 
 ## 1. Connect
 
@@ -77,7 +77,7 @@ Calibration does **not** certify gripper pads, grasp success, clearance, kinemat
 
 ## What is stored
 
-Versioned records live in the node profile's `db/instrument.duckdb`, keyed by workcell and procedure: `tcp`, `workspace`, `camera.<role>` (transform, intrinsics, target mount, training poses, fit residuals) and their `.verify` / `.attestation` checks. `hw_skill_list` reports each frame as `valid`, `insufficient_accuracy`, or `drifted`; only valid frames resolve transforms.
+The node retains versioned TCP, workspace, and camera calibration records with transforms, intrinsics, target mounting, fit residuals, and verification results. `hw_skill_list` reports frames as `valid`, `insufficient_accuracy`, or `drifted`. Only valid frames are eligible for transform resolution; a fitted transform alone is insufficient.
 
 Freshness follows `depends_on`: a changed TCP or intrinsics marks dependents stale. After mount, intrinsics, or TCP changes, restore the affected calibration before precision use.
 
@@ -87,7 +87,7 @@ Freshness follows `depends_on`: a changed TCP or intrinsics marks dependents sta
 |---|---|
 | Board scale mismatch / missing depth | Measure or reprint the board; check its declaration and depth alignment |
 | Unreachable poses / poor fit | Reposition within the safe area; improve visibility and rigidity; follow reported parameter advice |
-| Bridge refused (owner restarted, wrist record changed) | Nothing was captured. Confirm the wrist camera mount, copy the printed values into `calibration_bridge`, govern a reload |
+| Bridge refused after a connection or calibration change | Confirm the camera mount and reported calibration dependencies; update the declaration through the reload workflow before retrying |
 | Bridge `insufficient_evidence` / `rejected` | Few corners: that camera's ROI or view is poor. Move the arm so the wrist camera sees the whole board frontally. Limits are not relaxed |
 | Attest `drifted` | Usually the wrist view. Re-attest with a frontal, unoccluded wrist view |
 | Unverified device / missing permit | Complete step 2; for permits check the node log for "permit issuer key not found" |
@@ -105,10 +105,4 @@ leap-calib estimate bundle.json --method metric_motion.v1 \
   --request request.json --output candidate.json
 ```
 
-Internals use meters and radians; skills use millimeters and degrees. `shadow` and `budget` are also compute-only.
-
-## Shadow-only experiments
-
-With `hardware.calibration_worker_enabled true` on the node and the `calibration_acquisition`, `calibration_reference`, and `calibration_motion` blocks declared, `calib.collect`, `calib.collect_poses`, and `calib.assess_motion` produce shadow candidates. `calib.collect_poses` moves and stays at the final pose. Numerical success does not install a usable frame and never replaces steps 3–5.
-
-{{< source "src/leapcalib/README.md" "src/leapflow/hardware/calibration/" "src/leapflow/hardware/skills/builtin/calibration.py" "docs/plugins/hardware_init_calibration.md" >}}
+Solver inputs use meters and radians; hardware skill parameters use millimeters and degrees. Check units at the interface boundary. Offline numerical results do not activate a workcell frame or establish live accuracy; validate candidates through the supervised calibration workflow.

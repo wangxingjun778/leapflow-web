@@ -7,7 +7,7 @@ sidebar:
 
 LeapFlow stands for **Learning and Evolving from Actual Practice**. It brings virtual, physical, and human signals into a unified observation boundary, assembles task-relevant context, and acts through governed tools and plugins.
 
-Start with the terminal. Add desktop control, collaboration platforms, or hardware only when your workflow needs them.
+Start with a read-only terminal task. Use the recipes to complete a bounded workflow, the user guide to configure daily operation, and the architecture pages to interpret evidence and action boundaries. Add desktop control, collaboration, or hardware when the task requires them.
 
 <!--more-->
 
@@ -17,19 +17,16 @@ Start with the terminal. Add desktop control, collaboration platforms, or hardwa
   {{< card url="architecture/" title="Architecture" icon="cpu-chip" subtitle="Signals, context, OODA, recovery, and evolution" >}}
   {{< card url="hardware/" title="Physical AI" icon="cube" subtitle="HCP, LHP, node skills, cameras, and calibration" >}}
   {{< card url="extending/" title="Extend LeapFlow" icon="puzzle-piece" subtitle="Protocols, plugin development, and lifecycle contracts" >}}
-  {{< card url="reference/" title="Reference" icon="code-bracket" subtitle="CLI, module map, verification, and implementation status" >}}
+  {{< card url="reference/" title="Reference" icon="code-bracket" subtitle="Commands, extension selection, evaluation, and availability" >}}
   {{< card url="recipes/" title="Recipes" icon="beaker" subtitle="Practical, scoped workflows" >}}
 {{< /cards >}}
 
 ## Read the availability labels
 
-These documents describe the **0.9.0+main source snapshot**, not a guarantee that every feature is enabled in your installation. Python dependencies, profile settings, platform capabilities, device declarations, and qualification evidence determine runtime availability.
+Availability depends on the installed release, optional dependencies, profile settings, platform capabilities, device declarations, and qualification evidence. Inspect the live catalog before selecting a workflow.
 
-- **Available surface:** implemented entry point or contract; inspect your live catalog before use.
-- **Opt-in:** needs a dependency, configuration switch, or explicit consent.
-- **Preview / shadow-only:** does not establish production readiness or authority to act.
-- **Design intent:** an architectural direction, not a measured performance claim.
+- **Available:** a supported entry point or interface, subject to local prerequisites.
+- **Opt-in:** requires configuration, a dependency, or explicit consent.
+- **Preview:** supports inspection or evaluation, not an assertion of production readiness.
 
-See [Implementation Status](reference/implementation-status/) for the baseline and known limitations.
-
-{{< source "README.md" "src/leapflow/version.py" "pyproject.toml" >}}
+See [Feature Availability and Limits](reference/implementation-status/) for prerequisite checks and known limitations.

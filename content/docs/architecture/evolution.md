@@ -3,126 +3,96 @@ title: Learning and Evolution
 weight: 6
 ---
 
-Learn & Evolve connects observed practice to reusable skills, retained knowledge, and governed capability changes. The architecture has three responsibility chains with different inputs and lifecycles. A finite media import is an explicit operation; retrospective evaluation runs at a session boundary; plugin evolution is opt-in.
+Learn & Evolve connects practice to reusable procedures, retained knowledge, and governed capability changes. Three workflows address different questions: what a demonstration supports, what an attempted execution teaches, and whether a validated need requires a change.
 
-{{< diagram name="learn-evolve" wide="true" alt="Three chains: demonstration evidence becomes a draft; execution events become reviewed knowledge; unmet requirements become governed changes with effect verification." caption="Three responsibility chains adapted from the system architecture wiki. Each chain has its own trigger; the diagram does not imply that every import changes a plugin." >}}
+{{< diagram name="learn-evolve" wide="true" alt="Three independent workflows: demonstration evidence becomes a draft; execution evidence becomes reviewed knowledge; unmet requirements become governed changes with effect verification." caption="Three learning and adaptation workflows. Each has its own trigger and review boundary; an import can complete without changing a capability." >}}
 
-## Demonstration learning
+## Choose a workflow
 
-`learn_from_media`, `/teach import`, and `leap teach --from-video` share `FiniteMediaImporter`. They admit and analyze existing media within the caller's evidence scope and a finite acquisition and analysis budget. Importing starts neither a live recorder nor a physical action.
+| Workflow | Input | Output | Start here |
+|---|---|---|---|
+| Demonstration learning | Scoped live recording or existing media | Evidence-linked draft, clarification, or reviewed contribution | [Teaching and Reusing Skills](../../guide/skills/) |
+| Execution feedback | Retained evidence from a named session | Retrospective judgments, knowledge, and revision proposals | Finalize session evidence below |
+| Capability evolution | A validated, task-relevant unmet need | Reuse, escalation, or a governed change with effect verification | Review the live catalog and enable the proposal path explicitly |
 
-| Stage | Implementation | Result and boundary |
+## Learn from demonstrations
+
+`learn_from_media`, `/teach import`, and `leap teach --from-video` use the same finite learning workflow. Source access, media inspection, and model disclosure remain bound to the caller's scope. Importing existing media starts no live recorder or actuator action.
+
+| Stage | Purpose | Boundary |
 |---|---|---|
-| Acquire evidence | `learning/media_import.py`, `learning/media_evidence.py` | Admitted source identity, time interval, owned bytes, and immutable manifest; references do not grant access |
-| Understand and assess | `learning/media_analysis.py`, `learning/learnability.py` | Intent, roles, state transitions, lessons, evidence coverage, and novelty; bounded reinspection can refine uncertain intervals |
-| Align capabilities | `learning/flow_alignment.py` | Correspondence to the current catalog and declared workcell topology; capability chains, verification conditions, adaptations, and unresolved requirements |
-| Publish a draft | `learning/media_draft.py`, `learning/task_artifact.py` | Digest-bound `SKILL.md` and `task.json`, validated together; new skills enter at `DRAFT` |
+| Admit evidence | Identify the source, inspected intervals, and retained media | A reference alone grants no access |
+| Understand and assess | Recover intent, roles, transitions, reusable lessons, coverage, and contribution | Missing observations remain unknown |
+| Align capabilities | Relate the procedure to declared operations and workcell topology | Correspondence is advisory; it does not execute hardware |
+| Save a reviewable result | Validate the skill document and structured task together | New skills begin at `DRAFT`; existing documents receive revision proposals |
 
-Visual understanding and alignment reuse the configured primary multimodal model. Media is materialized according to the model's declared image or video capability; image-input models receive bounded frames. Provider qualification, privacy consent, and context and output budgets still apply.
+The configured primary multimodal model supplies visual understanding and optional alignment. Input preparation follows its declared capabilities; image-input models receive bounded frames. Privacy consent, service eligibility, and finite analysis budgets still apply.
 
-### Evidence quality and result branches
+### Interpret the result
 
-Imported media reuses its structured understanding for assessment; live recording retains its separate progressive assessment path. `LEARN`, `ASK`, and `SKIP` describe whether to retain a reusable contribution, request clarification, or avoid redundant learning.
+- **Retained evidence:** publication needs more coverage, clarification, or an eligible service.
+- **Alignment advice:** resolve current conditions and missing requirements before use.
+- **New draft:** review `SKILL.md`, `task.json`, evidence, and uncertainty before supervised execution.
+- **Revision proposal:** review the proposed contribution against the selected document version.
+- **Reinforcement or no-op:** retain corroboration without duplicating a skill or changing trust.
 
-| Result | Interpretation | Next step |
-|---|---|---|
-| Retained evidence | Coverage, value, or service eligibility does not yet support publication | Inspect the stated limitations; supplement or revalidate within the same scope |
-| Alignment advice | Historical behavior has a supported correspondence to declared capabilities | Resolve missing current conditions; alignment is advisory |
-| New skill draft | A supported procedure has consistent skill and task artifacts | Review the draft and its uncertainty before supervised use |
-| Existing-skill revision proposal | A contribution is bound to the current document digest | Review before applying; re-evaluate if the target revision changes |
-| Reinforcement / no-op | The inspected evidence adds no new procedure to the selected skill | Retain the assessment without duplicating the skill or inventing success |
+Historical observations describe the demonstration. Declarations describe available operations. Fresh observations describe the current scene. A historical endpoint cannot satisfy a current execution postcondition, and visual evidence cannot establish unseen force or calibrated geometry.
 
-A recoverable analysis or refinement limitation can preserve completed understanding and yield a draft or a clarification. Missing observations remain undeclared; the system does not infer unobserved force, calibrated motion, or task success from a video. Invalid evidence references, ownership violations, and ineligible model access still refuse the affected operation. Some partial drafts require explicit acceptance.
+## Evaluate an attempted execution
 
-Historical states describe the demonstration. Device declarations describe available operations. Fresh observations describe the current scene. These evidence classes remain separate: a historical endpoint cannot satisfy a current execution postcondition.
-
-## Execution feedback
-
-`ActionRecorder` retains action-start, completion, and failure events on the online path. At a learning boundary, `SessionFinalizer` seals the new action and environment window for an explicitly named session and queues a durable teacher task. Workspace, session identity, and evidence window stay bound together.
-
-| Stage | Implementation | Result |
-|---|---|---|
-| Record execution | `evolution/action_recorder.py`, `engine/learning_bridge.py` | Tool events and, where available, bridged `PhysicalEpisode` state, outcomes, and evidence references |
-| Seal the session | `evolution/session_finalizer.py` | A durable evaluation job over the retained event window |
-| Evaluate retrospectively | `evolution/teacher_worker.py`, `world_model/trajectory_grader.py` | Step judgments, knowledge, revision advice, and capability-acquisition hypotheses |
-| Feed back knowledge | `storage/distilled_knowledge_store.py`, `learning/document_revision.py` | Retained knowledge and pending document revisions; capability hypotheses undergo live resolution |
-
-The teacher has hindsight: it can inspect the retained trajectory and outcome, while the acting agent had only its execution-time observations. Step judgments distinguish `optimal`, `acceptable`, `suboptimal`, and `harmful`. They are model assessments, not independent measurements of physical success or automatic parameter updates.
+Execution feedback retains action starts, completions, failures, and available environment observations. Finalization seals the new evidence window for an explicitly named session and queues durable evaluation. Workspace, session identity, and the evaluated window remain associated.
 
 ```bash
 leap evolve --session SESSION_ID --wait --timeout 180 --json
 ```
 
-This finalizes new evidence for that session and reports durable work. Disabling `evolution.enabled` prevents structural evolution; it does not equate to disabling all evaluation and knowledge retention. Availability still depends on configured services and retained evidence.
+The teacher evaluates the retained attempt with hindsight and can produce step judgments, improvement advice, knowledge, and document revision proposals. Judgments distinguish `optimal`, `acceptable`, `suboptimal`, and `harmful`. They require interpretation in light of what the acting agent could observe at the time.
 
-### Physical demonstrations and datasets
+Evaluation depends on retained evidence and eligible services. It does not automatically train model parameters or establish task improvement. Disabling `evolution.enabled` prevents structural changes while leaving evaluation and knowledge retention as separate responsibilities.
 
-`episode.record` is a separate node skill for recording teleoperation evidence. Its motion surface is read-only, but its run holds the workcell's device lease and requires `CONSENT_EACH_RUN`. Recording itself issues no actuator commands.
+### Physical recording and datasets
 
-`hw_skill_label` records verification of a completed run. `LearningBridge` can persist `PhysicalEpisode` records in DuckDB with a default 90-day retention. Raw demonstration datasets and these summarized attempt records have different lifecycles.
+The node skill `episode.record` records operator-driven demonstrations without issuing actuator commands. It still holds the workcell lease and requires consent for each run. Completed runs can be labeled through `hw_skill_label`.
 
-`robot/episode_export.py` exports Parquet and MP4 where optional dependencies are present, with JSON and individual-frame fallbacks. Training belongs to a separate offline pipeline. Dataset export is not a prerequisite for the durable teacher, which consumes session events directly.
+Raw demonstration exports and summarized attempt records serve different purposes and have separate retention lifecycles. Export supports an independent offline training pipeline, with format availability depending on installed dependencies. Dataset export is not a prerequisite for retrospective evaluation of retained session events.
 
-## Capability evolution
+## Govern a capability change
 
-Environment deltas, tool failures, and teacher hypotheses provide candidate evidence. A validated, task-relevant need becomes a `CapabilityRequirement`; live resolution determines whether an existing capability already satisfies it.
+A failed tool call, changed environment, or teacher suggestion supplies candidate evidence. Establish task relevance, express the requirement, and resolve it against the live catalog before proposing an acquisition.
 
-| Verdict | Meaning | Capability consequence |
+| Outcome | Meaning | Consequence |
 |---|---|---|
-| `absorb` | Current mechanisms cover the change | Retain knowledge; no change to the capability set |
-| `rebind` | Another installed capability meets the need | Reuse it; selection preferences may change |
-| `acquire` | No available capability meets the typed task requirement | Propose a candidate through governance |
-| `escalate` | Human choice, credentials, scope, or policy action is needed | Request intervention; no autonomous mutation |
+| Absorb | Existing mechanisms cover the change | Retain knowledge without changing the catalog |
+| Rebind | An installed capability meets the need | Reuse the available capability |
+| Acquire | The requirement remains unmet | Propose a candidate through validation and approval |
+| Escalate | Human choice, credentials, scope, or policy action is needed | Request intervention |
 
-Every verdict may carry knowledge. An `EvolutionIntent` is an acquisition hypothesis; an `EvolutionTrace` records what actually happened.
+Structural evolution is disabled by default:
 
 ```bash
 leap config set evolution.enabled true
 ```
 
-Enabling evolution permits the governed proposal path. `AdaptivePluginLoop` organizes plans, policy, applicable validation, and approval. `LifecycleGovernor` and plugin lifecycle machinery own the actual mutation; new generated capabilities enter at `DRAFT`. Enabling the feature grants no execution exemption.
+Enabling it permits the governed proposal workflow. It grants no execution exemption. Generated capabilities begin at `DRAFT`, and applicable policy, approval, sandboxing, and lifecycle controls continue to apply.
 
-### Resolution before acquisition
+### Verify and retain the outcome
 
-A classified environment signal carries redacted provenance and becomes a capability requirement only when relevant to the active task. That requirement is resolved against the live catalog first. A satisfiable requirement is a recorded no-op; an unmet task-critical requirement follows the typed capability-unavailable path. No environment change creates a duplicate capability because it was observed.
+A change record links evidence, requirements, resolution, decisions, actual changes, and observed effects. The proposed improvement and the observed result remain separate. No-op, refusal, failure, unresolved verification, isolation, and retirement are meaningful outcomes.
 
-### Environment is not authority
+Report validation at the level established:
 
-Environment sources, fault injection, and harness adapters are discoverable plugins that drive production seams. They must not register tools directly, hand-write observation records, impersonate approval, or introduce a parallel mutation path. Synthetic signals are enabled only in an experiment profile.
-
-### Durable causality
-
-`EvolutionLedger` associates retained observations and decisions with requirements, resolution, policy, approval, plugin/version changes, and subsequent effects. `EvolutionTrace` holds atomic facts; `EvolutionEpisode` provides a readable causal account. No-op, rejection, failure, isolation, and unverified outcomes remain queryable.
-
-### Verify effects and close the lifecycle
-
-`CapabilityEffectVerifier` compares expected and observed effects. `CoevolutionSweep` organizes deferred verification, isolation governance, proposal expiry, and artifact reclamation. A proposal must be resolved, expired, isolated, or retained with a reason.
-
-Report validation at the level actually established:
-
-- `CONFORMANCE`: interface compliance.
-- `DECLARED_FITNESS`: the declaration matches the requirement.
-- `OBSERVED_EFFECT`: an observed result supports effectiveness.
-
-An installed plugin or a closed observation is not, by itself, observed task improvement. Live trust is reported independently.
-
-## Trust lifecycle
-
-| Level | Meaning |
+| Level | Supported conclusion |
 |---|---|
-| `DRAFT` | New or unproven; governed use and applicable sandbox policy |
-| `CANDIDATE` | Some observed success |
-| `VERIFIED` | Consecutive successes |
-| `PRODUCTION` | Sustained success; eligible for approval exemptions |
+| Interface conformance | The artifact or capability meets its declared contract |
+| Declared suitability | Available operations match the requirement |
+| Observed effect | Current outcome evidence supports the expected effect |
 
-Promotion requires consecutive successes; demotion follows consecutive failures. An internal defect freezes the plugin until an explicit `unfreeze()` resets it to `DRAFT` for renewed probation.
+Repeated trials and independent checks are needed for broader claims about reliability or improvement. Resolve unused or rejected proposals explicitly, or retain them with a reason.
 
-Plugin trust, `SkillTier`, `SkillEvolutionPolicy`, hardware-channel trust, and `FiberState` serve different boundaries. An active fiber is an operational instance; a skill tier describes maturity; neither authorizes physical writes. Hardware trust is per `(device_id, channel_id)` and starts at `UNTRUSTED`. Reversible, sufficiently trusted channels may qualify for exemptions under the active policy; irreversible actions and a skill's independent consent requirements remain governed.
+## Trust and consent remain scoped
 
-## Plugin self-management
+Plugin trust follows `DRAFT → CANDIDATE → VERIFIED → PRODUCTION` through consecutive successes, with demotion after consecutive failures. A software defect freezes the affected plugin until an explicit reset returns it to `DRAFT`.
 
-The agent manages its own plugins at runtime: `plugin_list`, `plugin_status`, `plugin_plan`, `plugin_reload`, `plugin_enable`, `plugin_disable`, `plugin_generate`. Management mutations follow high-risk approval policy, with a specific reload exemption for `PRODUCTION` trust. Third-party plugins use the applicable subprocess sandbox policy. Marketplace plugins are Ed25519-signature verified when trusted keys are configured.
+Plugin trust, skill maturity, hardware-channel trust, and operational instance state have different purposes. None substitutes for current physical conditions or an operation's consent requirements. Plugin management mutations follow high-risk approval policy; eligible `PRODUCTION` reloads have a specific exemption.
 
-For a practical import workflow, see [Teaching and Reusing Skills](../../guide/skills/). The [Learn & Evolve technical blog](../../../blog/learn-evolve/) explains the methodology and evaluation limits.
-
-{{< source "src/leapflow/learning/media_import.py" "src/leapflow/learning/media_analysis.py" "src/leapflow/learning/flow_alignment.py" "src/leapflow/learning/task_artifact.py" "src/leapflow/evolution/session_finalizer.py" "src/leapflow/learning/physical_episode.py" "src/leapflow/hardware/skills/builtin/episode.py" "src/leapflow/robot/episode_export.py" "src/leapflow/evolution/teacher_worker.py" "src/leapflow/world_model/trajectory_grader.py" "src/leapflow/plugins/adaptive_loop.py" "src/leapflow/learning/capability_effect_verifier.py" "src/leapflow/evolution/ledger.py" "src/leapflow/learning/plugin_trust.py" >}}
+See [Lifecycle and Trust](../../extending/lifecycle/) for lifecycle details and the [Learn & Evolve report](../../../blog/learn-evolve/) for methodology, evaluation design, and limitations.

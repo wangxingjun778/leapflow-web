@@ -14,7 +14,7 @@ An agent can complete a task without retaining a useful explanation of how it su
 
 Learn & Evolve is LeapFlow's infrastructure for that connection. It organizes experience into three responsibility chains: **demonstration learning**, **execution feedback**, and **capability evolution**. Demonstrations can become evidence-linked skill drafts. Attempted executions can become retrospective knowledge and reviewed revisions. Validated capability requirements can lead to reuse or governed changes, followed by effect verification.
 
-This report describes the implemented method and its boundaries. It does not present a benchmark result or claim sustained recursive improvement. Implementation availability, artifact quality, and measured task improvement are separate questions.
+This report develops the method through an illustrative transfer task, then examines the evidence needed to evaluate improvement. The example is explanatory; no measured performance result is claimed. Available functionality, artifact quality, and task improvement are separate questions.
 
 ## Three chains, three questions
 
@@ -36,7 +36,7 @@ Consider an illustrative recording in which an operator transfers a component be
 
 ### Admit and inspect finite evidence
 
-`learn_from_media`, `/teach import`, and `leap teach --from-video` enter the same `FiniteMediaImporter` operation. Sources are admitted under the caller's scope, materialized into owned evidence, and analyzed within finite acquisition and model budgets. Source identity, inspected intervals, and omitted coverage remain associated with the result.
+The tool `learn_from_media`, the TUI command `/teach import`, and `leap teach --from-video` use the same finite learning workflow. Sources are admitted under the caller's scope, materialized into owned evidence, and analyzed within finite acquisition and model budgets. Source identity, inspected intervals, and omitted coverage remain associated with the result.
 
 The configured primary multimodal model performs visual understanding and, when requested and available, capability alignment. Materialization follows its declared input capabilities: an image-input model receives bounded frames. This makes coverage a property of the evidence actually inspected. A fluent account of the recording cannot fill an interval that was never observed.
 
@@ -82,9 +82,9 @@ Publication is conditional. The operation can retain evidence, request clarifica
 
 Demonstrations provide a starting procedure. Attempted execution exposes the states the agent actually encountered, including mistakes and recovery decisions. LeapFlow retains that experience through an execution-feedback chain.
 
-`ActionRecorder` records action-start, completion, and failure facts with a lightweight online path. Where available, `LearningBridge` adds summarized physical-attempt records with state, outcomes, and evidence references. `SessionFinalizer` seals a new action and environment window for an explicitly named session and queues durable teacher work. Session identity, workspace, and the evaluated window remain associated.
+The execution-feedback workflow retains action starts, completions, failures, and available physical-attempt observations. At a learning boundary, new evidence from a named session is sealed into a durable evaluation window. Session identity, workspace, and the evaluated window remain associated, so feedback can be interpreted against the attempt that produced it.
 
-The durable worker evaluates retained events through `TrajectoryGrader`. Step judgments distinguish `optimal`, `acceptable`, `suboptimal`, and `harmful`, with improvement advice and capability hypotheses. Resulting knowledge can enter a retained projection; document improvements pass through reviewed revision proposals.
+Retrospective evaluation assigns step judgments such as `optimal`, `acceptable`, `suboptimal`, and `harmful`, together with improvement advice and capability hypotheses. Useful knowledge can be retained for later tasks; document changes remain reviewable revision proposals.
 
 ```bash
 leap evolve --session SESSION_ID --wait --timeout 180 --json
@@ -96,7 +96,7 @@ This runs the learning boundary for the named session and reports durable work. 
 
 The teacher sees the retained trajectory and outcome. The acting agent saw execution-time observations. This asymmetry is useful for locating a missed check or an avoidable branch, but it also requires care: hindsight can make a decision look obvious even when the relevant evidence was unavailable at the time.
 
-The connection to [on-policy distillation](https://thinkingmachines.ai/blog/on-policy-distillation/) is methodological: feedback on an agent's own visited states can address errors that demonstrations do not cover. The training method described there uses teacher probabilities and parameter updates. LeapFlow's chain currently retains structured judgments, knowledge, and revision proposals; it does not implement that optimization procedure through teacher evaluation alone.
+Feedback on states encountered during the agent's own attempts can identify errors absent from the original demonstration. In this workflow, the feedback is retained as structured judgments, knowledge, and revision proposals. Model parameter training remains a separate activity.
 
 Teacher assessments therefore need independent outcome evidence. In the transfer example, a recommendation to check destination occupancy is a hypothesis about a better procedure. Its usefulness must be tested in subsequent attempts with current observations and a defined success criterion.
 
@@ -104,15 +104,15 @@ Teacher assessments therefore need independent outcome evidence. In the transfer
 
 Teleoperation recording provides an additional branch. The node skill `episode.record` observes operator-driven motion without issuing actuator commands. Its run nevertheless holds a workcell lease and requires operator consent, because recording and concurrent execution must have clear ownership.
 
-Completed runs can be labeled through `hw_skill_label`. Raw demonstrations can be exported by `episode_export` for an independent offline training pipeline, using Parquet and MP4 when the optional dependencies are present, with JSON and individual-frame fallbacks.
+Completed runs can be labeled through `hw_skill_label`. Raw demonstration export supports an independent offline training pipeline; available formats depend on installed dependencies.
 
-These datasets and summarized `PhysicalEpisode` records have different owners and lifecycles. Export is not a prerequisite for the durable teacher, which consumes retained session events directly. LeapFlow provides recording and export infrastructure; offline policy training remains a separate activity.
+Raw datasets and summarized attempt records have different retention and review lifecycles. Export is not a prerequisite for the durable teacher, which consumes retained session events directly. LeapFlow provides recording and export infrastructure; offline policy training remains a separate activity.
 
 ## Evolving capability with a causal record
 
 A failed attempt may expose a missing operation. An environment change may remove an affordance. A teacher may suggest a capability that would improve a procedure. These are candidate evidence, with task relevance and validity still to establish.
 
-A validated need becomes a typed `CapabilityRequirement`. The next operation is **live catalog resolution**. If an installed capability already satisfies it, the result is reuse or a recorded no-op. Acquisition is reserved for an unmet need.
+A validated need is expressed as a capability requirement with explicit task constraints. The next operation is **live catalog resolution**. If an installed capability already satisfies it, the result is reuse or a recorded no-op. Acquisition is reserved for an unmet need.
 
 The four-valued adaptation vocabulary makes this distinction explicit:
 
@@ -123,17 +123,17 @@ The four-valued adaptation vocabulary makes this distinction explicit:
 | `acquire` | Propose a missing capability through governance |
 | `escalate` | Seek human choice, credentials, scope, or policy action |
 
-For an applicable acquisition, `AdaptivePluginLoop` organizes planning, policy, validation, and approval. Lifecycle governance owns the actual change. Generated capabilities begin at `DRAFT`; later evidence determines trust and lifecycle outcomes. An `EvolutionIntent` expresses the hypothesis. An `EvolutionTrace` records the facts of what happened.
+An applicable acquisition proceeds through planning, policy checks, validation, and approval. Lifecycle governance controls the actual change. Generated capabilities begin at `DRAFT`; later evidence determines trust and retention. The proposed improvement is recorded as a hypothesis, separately from the facts of the change.
 
-Effect verification then asks whether the change addressed the need. `CapabilityEffectVerifier` compares expected and observed effects, while deferred sweeps organize verification, isolation, expiry, and artifact reclamation. Rejected proposals and unused artifacts require explicit resolution or a reason for retention.
+Effect verification then compares expected and observed outcomes to determine whether the change addressed the need. Deferred review handles unresolved verification, isolation, expiry, and retirement. Rejected proposals and unused artifacts require explicit resolution or a reason for retention.
 
 The causal ledger associates source evidence, requirements, resolution, decisions, changes, and subsequent effects. No-op, refusal, failure, and unresolved outcomes remain meaningful records. They let an operator distinguish a framework that correctly stayed unchanged from one that lost its feedback path.
 
 ## What the architecture makes possible
 
-The implemented chain offers five practical properties:
+The workflow offers five practical properties:
 
-1. **A shared learning operation across entry points.** CLI, TUI, and tool callers reuse the finite importer, with common scope and budget semantics.
+1. **A shared learning operation across entry points.** CLI, TUI, and tool callers share finite acquisition, scope, and analysis limits.
 2. **Artifacts that retain their evidential basis.** Drafts preserve provenance, coverage, uncertainty, and revision-bound references alongside the procedure.
 3. **Durable retrospective work.** Evaluation is queued at a learning boundary, keeping extended teacher work off the online action path.
 4. **Reuse before structural change.** Live resolution can satisfy a need without adding another capability.
@@ -149,9 +149,9 @@ An evaluation should report three levels separately:
 
 | Level | Supported conclusion | Still needed |
 |---|---|---|
-| `CONFORMANCE` | The artifact or plugin satisfies an interface contract | Task-specific suitability |
-| `DECLARED_FITNESS` | Declared capabilities match the requirement | Evidence from actual use |
-| `OBSERVED_EFFECT` | Observed results support the expected effect | Repetition, generalization, and independent checks |
+| Interface conformance | The artifact or plugin satisfies an interface contract | Task-specific suitability |
+| Declared suitability | Declared capabilities match the requirement | Evidence from actual use |
+| Observed effect | Observed results support the expected effect | Repetition, generalization, and independent checks |
 
 A credible next study would hold the base model, initial capability catalog, and governance policy fixed, compare attempts with and without retained feedback, and predefine success, intervention, and side-effect criteria. Trials should include changed conditions and held-out demonstrations. Reports should separate failed imports, incomplete drafts, rejected changes, and completed executions, alongside model cost and latency. Ablations could isolate demonstration drafts, retrospective knowledge, and capability evolution to identify which contribution changed the outcome.
 
@@ -161,11 +161,6 @@ Remaining limitations include sparse visual coverage, unobserved mechanics, curr
 
 Learn & Evolve connects evidence to a procedure, an attempt to retrospective feedback, and an unmet requirement to a governed change. Each transition has a specific owner and a result that can remain incomplete. This creates a concrete basis for testing whether experience improves later behavior—and for explaining cases where it does not.
 
-For implementation and usage details, see [Learning and Evolution](../../docs/architecture/evolution/), [Teaching and Reusing Skills](../../docs/guide/skills/), and [Implementation Status](../../docs/reference/implementation-status/). This account follows the updated system architecture wiki `v0.0.3` and the committed source baseline linked below. Local, uncommitted runtime experiments and previously recorded live runs are outside the evidential basis of this report.
+## Put the method into practice
 
-### References and implementation evidence
-
-- Thinking Machines Lab. [On-Policy Distillation](https://thinkingmachines.ai/blog/on-policy-distillation/). Related methodology for teacher feedback on student-visited states; its parameter-training results are not LeapFlow results.
-- LeapFlow. [Learning and Evolution](../../docs/architecture/evolution/) and [Lifecycle and Trust](../../docs/extending/lifecycle/). Contracts, result branches, and governance boundaries.
-
-{{< source "src/leapflow/learning/media_import.py" "src/leapflow/learning/media_analysis.py" "src/leapflow/learning/flow_alignment.py" "src/leapflow/learning/media_draft.py" "src/leapflow/learning/task_artifact.py" "src/leapflow/evolution/action_recorder.py" "src/leapflow/evolution/session_finalizer.py" "src/leapflow/evolution/teacher_worker.py" "src/leapflow/world_model/trajectory_grader.py" "src/leapflow/learning/document_revision.py" "src/leapflow/hardware/skills/builtin/episode.py" "src/leapflow/hardware/skill_tools.py" "src/leapflow/robot/episode_export.py" "src/leapflow/learning/plugin_trust.py" "src/leapflow/plugins/capability_resolver.py" "src/leapflow/plugins/adaptive_loop.py" "src/leapflow/learning/capability_effect_verifier.py" "src/leapflow/evolution/ledger.py" >}}
+Begin with [Teaching and Reusing Skills](../../docs/guide/skills/) to import a scoped demonstration, inspect its result, and plan a supervised attempt. Use [Learning and Evolution](../../docs/architecture/evolution/) to interpret retrospective feedback and capability proposals. Check [Feature Availability and Limits](../../docs/reference/implementation-status/) before enabling optional services, and [Lifecycle and Trust](../../docs/extending/lifecycle/) before changing an installed capability.

@@ -45,20 +45,22 @@ leap config llm services check chooser
 
 `show` and `check` without a fixture are local-only. A non-loopback `base_url` additionally needs `allow_remote: true` and ordinary egress approval.
 
-## Check against a bounded fixture
+## Interpret the local check
 
-A case file is a synthetic input/output pair from the active workspace. `check --case FILE` may call the endpoint after approval and establishes only that the tested API and schema subset works — not policy readiness or physical safety.
+Without a case file, `check` validates the declaration locally; it does not establish endpoint availability or response quality. The expected result is a valid service declaration with its configured task, limits, and privacy requirements.
+
+For a live check, inspect `leap config llm services check --help` and prepare a synthetic case that follows the installed schema. `--case FILE` may call the endpoint after approval. Record the observed response and compare it with the expected structure; this establishes only the tested API subset, not policy readiness or physical safety.
 
 ## Use it
 
 - `model_describe` returns cached availability and task schemas.
 - `model_query` returns read-only outputs: advisory decisions, grounding or grasp proposals, hypothetical predictions, retrospective teacher assessments.
-- Artifacts come back as opaque session-cache IDs. They are data for the agent to reason over; generated content never executes.
+- When outputs include artifacts, inspect their scope and expiry. They are advisory data, not executable instructions.
 
-## What this recipe does not do
+## Limits and cleanup
 
 - It does not make the specialist a chat model; `/model` still selects the primary provider.
 - It does not grant motion. Physical execution stays behind `hw_skill_*` and `policy.run` gates.
 - It does not prove locality. A loopback proxy is not evidence that processing stays local; the declaration must describe the real location.
 
-{{< source "src/leapflow/cli/commands/model_service_config.py" "src/leapflow/llm/" >}}
+If the service was added only for evaluation, restore its previous enabled state or remove the temporary declaration using the installed service-management commands. Confirm the active listing afterward.

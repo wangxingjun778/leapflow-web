@@ -1,6 +1,6 @@
 ---
-title: 'Host plus node: the deployment that keeps the arm out of the laptop'
-summary: 'Why LeapFlow recommends a separate edge process for hardware, and what the three protocols between the plan and the motor actually do.'
+title: 'Host plus node: separating reasoning from local hardware control'
+summary: 'How task planning, node-local skills, and device control retain distinct timing and authority boundaries.'
 date: '2026-11-12'
 authors: [LeapFlow Team]
 categories: [Physical AI]
@@ -10,7 +10,7 @@ cover:
   alt: 'Abstract robotic arm reaching through streams of signal light'
 ---
 
-A robot arm does not care that your laptop went to sleep. It cares that the command it was following has stopped arriving, and that it has no idea whether the last one landed. Everything about LeapFlow's hardware deployment follows from taking that asymmetry seriously.
+Physical control and model-driven planning operate at different timescales. A device needs bounded commands, current state, and local intervention even when a host sleeps, a model stalls, or the network disconnects. LeapFlow's host-plus-node deployment separates these responsibilities.
 
 ## Three modes
 
@@ -20,53 +20,54 @@ A robot arm does not care that your laptop went to sleep. It cares that the comm
 | Host + node | Host agent plus edge `leap hw serve` — recommended |
 | Node only | Edge node operates independently |
 
-Host-only is the right starting point for a workcell that is watched the whole time and has no runtime of its own. Node-only is for an edge box that must keep going when the host is gone. But the layout that covers the common case is host + node: the agent, the model, the context, and the approvals stay on the host; the device access stays next to the device.
+Choose a mode according to device ownership and the required autonomy. Host-plus-node is the recommended arrangement for remotely connected equipment: planning, context, and approval stay on the host; device access and node-local skills stay near the hardware.
 
 ## Why split them
 
-Three reasons, in order of how much pain they prevent.
+The separation addresses three requirements:
 
-**The agent is heavy and unreliable; the device is light and must be reliable.** An OODA loop with a frontier model in it will stall, retry, and get cancelled. A motor driver should not inherit any of that. Splitting the two lets each fail in its own way without the failure cascading across the boundary.
-
-**Halting must never wait for the planner.** When something goes wrong on the node, the stop path is local. It does not round-trip through the host's queue, and it does not ask the model anything. A halt that waits for a reasoning step is not a halt.
-
-**The network is a real component.** Once the host and node are separate, the link between them becomes something you name, secure, and test. Better to design for it than discover it.
+- **Independent timing.** Model calls can stall, retry, or be canceled while local control remains bounded.
+- **Local intervention.** The node's stop path does not wait for a host reasoning turn.
+- **Explicit communication.** Authentication, freshness, leases, and network failure become deployment checks.
 
 ## The node side
 
-Use the same LeapFlow revision on both sides. A token is required whenever another machine can reach the port.
+Use compatible LeapFlow versions on both sides. For a new installation, prepare the node profile and log directories, configure the host's permit-issuer public key, and create a protected connection token. Reuse existing keys and tokens when continuing an established deployment.
 
 ```bash
+# Node: use the host's public PEM block; its private key stays on the host.
+export LEAPFLOW_LHP_PERMIT_ISSUER_KEYS="$HOME/host-permit.pub.pem"
+# Generate this token only for a new installation.
 openssl rand -hex 24 > ~/.leapflow/.lhp-token && chmod 600 ~/.leapflow/.lhp-token
 LEAPFLOW_LHP_TOKEN="$(cat ~/.leapflow/.lhp-token)" \
   leap hw serve --node-id edge01 --host 0.0.0.0 --port 8767 \
     --log-file ~/.leapflow/logs/lhp-node.log
 ```
 
-`leap hw serve` runs the node in the foreground; `leap hw stop` stops a running node. The token file lives under the profile with owner-only permissions, and the node refuses connections without it.
+`leap hw serve` runs the node in the foreground. A token is required when other machines can reach the port; the example stores it under the data root with owner-only permissions. `leap hw stop` shuts down the local node without certifying power-off or retained physical state. Follow the [deployment guide](../../docs/hardware/deployment/) for complete setup and shutdown behavior.
 
-## Three protocols from plan to motor
+## From a task goal to a device operation
 
-The stack between "the plan says move to pose P" and "the motor turned" has three layers, and each one exists so the layer above does not have to know what is below it.
+Network routing, device semantics, and vendor access form three responsibilities. Separating them keeps high-level planning independent of a particular device connection while preserving the node's local checks.
 
 ### LHP — LeapFlow Hardware Protocol Fabric
 
-The control plane between the host agent and edge nodes. It owns node discovery, leases (who is allowed to drive which device right now), signed permits (what a node will accept, in advance), and attestation (that the node is the node it claims to be). LHP is also the transport over which the host learns what a node can do, so capabilities are *resolved* against a live catalog rather than assumed from a config file.
+LHP carries device discovery, bounded requests, and status between the host and owning nodes. Connection authentication, execution permits, and node-local leases have distinct purposes. The host resolves capabilities against the current catalog rather than treating a declaration as proof of live availability.
 
 ### HCP — Hardware Context Protocol
 
-The per-device contract, in two halves: a declarative half (channels, units, envelopes, interlocks, provenance) and an executable half of six methods — `open`, `close`, `read`, `write`, `probe`, `halt`. A camera, a gripper, and a model service all speak the same six words. That is what lets a skill written against "a device" run against hardware that did not exist when the skill was written.
+The per-device contract, in two halves: a declarative half (channels, units, envelopes, interlocks, provenance) and an executable half of six methods — `open`, `close`, `read`, `write`, `probe`, `halt`. The shared interface supports discovery and governed operations across device types. Transfer of a skill to another device still depends on compatible capabilities, calibration, and current conditions.
 
 ### Southbound adapters
 
-Platform drivers behind the same protocol surface: ROS 2, Piper, Feetech, RealSense, a local model service, and MCP endpoints for anything that already speaks it. A new device is a new adapter, not a new path through the agent.
+Platform drivers behind the same protocol surface: ROS 2, Piper, Feetech, RealSense, a local model service, and MCP endpoints for anything that already speaks it. A device adapter preserves the common discovery and execution boundaries.
 
-## Permits, not permission
+## Approval bound to a plan
 
-The important word in the stack is *permit*. A node does not ask the host whether each command is allowed; it holds a permit, signed with Ed25519, that names the plan digest it was issued for. A command that does not match the digest is refused locally. This is what makes the halt path short and the approval path auditable at the same time: approval happened once, for the plan, and every subsequent command proves it belongs to that plan.
+In `permit_required` mode, an approved plan receives a signed, single-use permit with scope and expiry limits. The node validates that permit and the plan digest before execution. Local safety checks remain active, and emergency halt is independent of planner approval. Other write modes have explicitly different behavior and require separate review.
+
+A successful skill run reports the skill's result. Fresh observations and task-specific checks are still needed to establish that the intended physical outcome occurred.
 
 ## Where to read more
 
-The [hardware documentation](../../docs/hardware/protocols/) walks through the three protocols with the wire-level detail, and the [deployment guide](../../docs/hardware/deployment/) has the full host + node setup including the host-side configuration.
-
-{{< source "README.md" "docs/plugins/hardware_init_calibration.md" "tests/test_lhp_permit.py" >}}
+Continue with [HCP and LHP](../../docs/hardware/protocols/) for protocol responsibilities, [deployment](../../docs/hardware/deployment/) for connection setup, and [workcells](../../docs/hardware/workcells/) for skill planning and readiness.

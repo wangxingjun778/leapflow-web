@@ -14,7 +14,7 @@ leap config llm show
 leap config list llm
 ```
 
-Inside the TUI, `/model` inspects or switches the active model. Configure context length, retries, and endpoint according to the provider you actually use. Provider adapters propagate usage, including cached tokens, so `/usage` can show meaningful cache metrics.
+Inside the TUI, `/model` inspects or switches the active model. Configure context length, retries, and endpoint according to the provider you actually use. `/usage` reports token usage and cache metrics when the provider supplies them.
 
 ## Specialist declarations
 
@@ -56,7 +56,7 @@ Non-loopback endpoints need `allow_remote: true` and normal egress approval. A l
 
 A `check --case FILE` uses a bounded synthetic fixture from the active workspace. It may call the endpoint after ordinary approvals. Its result establishes only the tested API/schema subset, not policy readiness or physical safety.
 
-See the [Specialist Recipe](../../recipes/specialist/) for a complete fixture.
+See the [Specialist Recipe](../../recipes/specialist/) for declaration setup and guidance on interpreting local and live checks.
 
 ## Runtime tools and consent
 
@@ -81,5 +81,3 @@ leap config llm services unset chooser
 Disabling preserves the declaration and discovery but refuses new calls and revokes old handles. Late results cannot regain authority after re-enable. It does not stop an external serving process. Revocation removes consent without disabling the service or changing primary chat.
 
 No model download, serving-engine launch, deployment, or native/embodiment qualification is automated by this configuration surface.
-
-{{< source "src/leapflow/domain/model_service.py" "src/leapflow/cli/commands/model_service_config.py" "docs/plugins/third_party_plugin_development.md" >}}

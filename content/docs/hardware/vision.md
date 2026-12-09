@@ -12,7 +12,7 @@ A camera is declared like any device. Its frame channels are binary; the transpo
 ## Frame ownership
 
 - The node that physically holds the camera captures frames. Remote capture does not run on the host.
-- `FrameHub` shares bounded frames and uses available capture synchronization (`vision.sync_tolerance_ms`, `sync_attempts`). Strict synchronization depends on the declared camera capability; it is not guaranteed across arbitrary devices.
+- Frame requests are bounded and use available capture synchronization (`vision.sync_tolerance_ms`, `sync_attempts`). Strict synchronization depends on the declared camera capability; it is not guaranteed across arbitrary devices.
 - Cross-node frame sharing requires both the workcell `share_frames` switch and the host `hardware.share_frames` switch.
 - `hw_read` on a frame channel returns metadata; image bytes stay in the caller's short-term cache.
 
@@ -46,10 +46,8 @@ Listing does not open a camera. Preview establishes the consent a browser cannot
 
 ## Consent and locality
 
-Localhost does not prove local processing; a proxy may relay to a cloud service. Unknown locality refuses sensitive media. Native VLA or world-action use requires the real processor and output decoder on the serving side plus separately approved deployment, native, and embodiment evidence. A client codec cannot add an unsupported native head.
+A loopback address does not prove local processing; a proxy may relay to a cloud service. Sensitive media requires a declared processing location compatible with its consent. For native action models, validate the serving processor, output decoder, and embodiment alignment independently. Request formatting cannot add an unsupported model capability.
 
 ## Calibration dependency
 
 Perception results are only as good as the frames they are expressed in. `perceive.locate` resolves transforms from valid calibration records; a `drifted` or `insufficient_accuracy` frame does not resolve. See [Calibration](../calibration/).
-
-{{< source "src/leapflow/hardware/vision/" "src/leapflow/hardware/skills/builtin/scene.py" "src/leapflow/hardware/skills/builtin/frame_lifecycle.py" >}}

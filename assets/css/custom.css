@@ -1,8 +1,5 @@
 /* LeapFlow site additions on the HugoBlox skeleton. */
 /* Documentation helpers */
-.source-note { margin-top: 2.5rem; border-top: 1px solid #94a3b844; padding: 1rem 0; font-size: .8rem; opacity: .85; }
-.source-note ul { margin: .5rem 0 !important; }
-.source-note code { overflow-wrap: anywhere; }
 .doc-figure { margin: 2rem auto; }
 .doc-figure img { display: block; width: 100%; height: auto; margin: 0; border-radius: .75rem; }
 .doc-figure__viewport { max-width: 100%; overflow-x: auto; }
@@ -13,7 +10,7 @@
 .prose table { display: block; overflow-x: auto; }
 .prose pre { max-width: 100%; }
 
-/* DeepMind-inspired editorial layer: tokens */
+/* Site theme tokens */
 :root {
   --dm-bg: #f9f9fb;
   --dm-ink: #101218;

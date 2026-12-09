@@ -7,6 +7,8 @@ LeapFlow learns from scoped live demonstrations and existing videos, retains reu
 
 ## Import an existing demonstration
 
+Use media you are authorized to process, a primary model with suitable multimodal inputs, and `ffmpeg`/`ffprobe` on the runtime's `PATH`. Choose a goal and target skill before importing; selecting a workcell adds advisory alignment, not motion permission.
+
 ```bash
 leap teach --from-video ./demonstration.mp4 \
   --goal "Document the demonstrated assembly procedure" \
@@ -21,9 +23,9 @@ Or in the TUI:
 
 `--from-video` is repeatable for multiple sources. `--skill` selects an existing skill or names a new draft; `--workcell NODE/WORKCELL` explicitly selects a declared workcell for advisory alignment. Media import cannot be combined with live-recording `--resume`, `--timeout`, or `--field` options.
 
-The CLI and TUI adapt the same finite media-learning operation exposed by `learn_from_media`. It admits the source within the caller's scope, validates media, obtains structured understanding from the configured primary multimodal model, assesses its contribution, aligns it to declared capabilities, and conditionally publishes a draft. It starts no recorder or actuator action.
+Import validates the scoped source, obtains structured understanding from the primary multimodal model, and assesses its contribution. When requested, it adds advisory alignment with declared workcell capabilities. The result may be a draft, clarification, reviewed contribution, or no-op. Import starts no recorder or actuator action.
 
-Image-input models receive bounded frames from the video. `ffmpeg` and `ffprobe` must be available on the runtime's `PATH` for the video decoder; the model must declare suitable input capabilities. Private evidence access and any model disclosure remain subject to consent and service eligibility.
+Image-input models receive bounded frames from the video. Private evidence access and disclosure to a model remain subject to consent and service eligibility; a local file path does not establish where inference occurs.
 
 ### Read the result before reuse
 
@@ -98,8 +100,6 @@ To finalize new evidence for an exact conversation session:
 leap evolve --session SESSION_ID --wait --timeout 180 --json
 ```
 
-This runs the learning boundary and reports its durable work. It does not bypass `evolution.enabled`, validation, or plugin-mutation approval.
+This evaluates retained execution evidence and reports the resulting work. It does not automatically train model parameters or authorize a plugin mutation. Structural changes remain subject to `evolution.enabled`, validation, and applicable approval.
 
 Node-local hardware skills are a separate execution surface described in [Workcells](../../hardware/workcells/). See [Learning and Evolution](../../architecture/evolution/) for all three feedback chains and the [technical blog](../../../blog/learn-evolve/) for their methodology.
-
-{{< source "src/leapflow/cli/cli.py" "src/leapflow/cli/commands/teach.py" "src/leapflow/learning/media_import.py" "src/leapflow/learning/media_draft.py" "src/leapflow/learning/task_artifact.py" "src/leapflow/perception/video/media.py" "src/leapflow/cli/commands/skills.py" "src/leapflow/cli/commands/run.py" "src/leapflow/cli/commands/evolve.py" >}}

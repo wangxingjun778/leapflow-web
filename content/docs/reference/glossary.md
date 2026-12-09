@@ -3,93 +3,80 @@ title: Glossary
 weight: 6
 ---
 
-Terms are defined as the code uses them. Where a term has a loose everyday meaning, the LeapFlow meaning is narrower.
+These definitions describe LeapFlow's public workflows. Related concepts are grouped so that evidence, permissions, and operational state remain distinguishable.
 
-## Core
-
-| Term | Meaning |
-|---|---|
-| **OODA loop** | Observe → Orient → Decide → Act; the engine's single execution loop. |
-| **Signal** | A typed, normalized observation from any virtual or physical source after gating and deduplication. Only signals may feed the loop or compound into knowledge. |
-| **PCD** | Progressive Context Disclosure: each LLM call receives the smallest sufficient `PromptAssemblyPlan` and upgrades only on observable signals. |
-| **PromptAssemblyPlan** | The per-call decision of which tools, memory, history, reasoning, and risk content to include. |
-| **Stable prefix** | The byte-stable part of the prompt (static system body, tool catalog, frozen summaries) that the provider caches across turns. |
-| **Volatile context** | Per-turn content injected as a separate `_volatile_context: True` system message so it never enters the stable prefix. |
-| **Frozen summary** | A compressed segment marked `_compressed_summary: True` that becomes part of the append-only prefix. |
-| **Commitment** | `UNCOMMITTED` → `COMMITTED` within a task; once committed, disclosure level, tool set, and system prompt hash are enforced until a structural disruption revokes enforcement. |
-| **Skill** | A distilled, reusable procedure learned from practice, matched by trigger and executed as a tool. |
-| **Teach mode** | Recording a demonstration and distilling it into a skill; `/teach ...` namespace. |
-| **Episode** | One recorded attempt (signals, actions, outcome) available for learning and datasets. |
-| **Physical RSI** | Physical Recursive Self-Improvement: an embodied agent that improves its own ability to act in the physical world from its own practice. A destination LeapFlow builds infrastructure toward — signals, a governed hardware path, recorded episodes, distilled skills, earned trust, and a causal record — not a claim about the current runtime. |
-
-## Recovery and safety
+## Observation and reasoning
 
 | Term | Meaning |
 |---|---|
-| **FailureEnvelope** | The typed failure record: source, category, recoverability, side-effect state. |
-| **RecoveryDecision / StrategyOutcome** | What the `RecoveryCoordinator` decides and what the applied strategy reported. |
-| **internal_defect** | A LeapFlow bug, classified by exception type; non-recoverable, freezes plugin trust. |
-| **SideEffectState** | `NONE`, `UNKNOWN`, `PARTIAL`, `COMMITTED`; anything but `NONE` blocks replaying actions. |
-| **InteractionRequest** | The actionable next step attached to every halt, refusal, or cancel. |
-| **RiskLevel** | Risk class of an action; plugin management is forced to `HIGH` with no permanent grants. |
-| **ApprovalGate** | The component that asks the user; a grant is bound to exactly what was consented. |
+| **Signal** | A typed observation with source, time, and scope, admitted before it influences a decision |
+| **OODA** | Observe, Orient, Decide, and Act: the execution cycle for the current task |
+| **Progressive Context Disclosure** | Selection of relevant instructions, tools, and evidence within a model call's budget |
+| **Working memory** | Task-relevant retained material subject to token and retrieval limits |
+| **Stable prefix** | Compatible prompt content that can be reused through provider caching |
+| **Volatile context** | Current observations and retrieved information that vary between turns |
+| **Freshness** | Whether an observation is recent enough for the intended operation |
+| **Evidence scope** | The profile, workspace, session, resources, and consent associated with retained observations |
 
-## Plugins
+## Learning and adaptation
 
 | Term | Meaning |
 |---|---|
-| **Plugin** | Any implementation of an extension Protocol: tools, providers, adapters, sources, transports. |
-| **PluginFiber** | Per-plugin runtime state machine (`PENDING → ACTIVE → DISPOSED`) owning an `EffectScope`. |
-| **EffectScope** | LIFO cleanup collector; resources registered on it are released on dispose. |
-| **Generation** | Monotonic fiber version; caches key on it to survive reloads. |
-| **Progressive Trust** | `DRAFT → CANDIDATE → VERIFIED → PRODUCTION` by consecutive successes; demotion on failures; internal-defect freeze until explicit reset and renewed probation. |
-| **Demand-driven admission** | Registration does not make a tool callable; `tool_describe` activates the exact schema within a turn. |
-| **ScopedRegistry** | Registry wrapper binding fibers to plugins so dispose equals unregister. |
+| **Learn & Evolve** | Demonstration learning, execution feedback, and governed capability evolution |
+| **Demonstration learning** | Extraction of a supported procedure from scoped live practice or existing media |
+| **Skill** | A reusable procedure with a goal, conditions, steps, evidence, and maturity |
+| **Draft** | A reviewable candidate that may retain uncertainty; creation does not authorize execution |
+| **Task artifact** | Structured intent, subtasks, conditions, and evidence in `task.json`, associated with `SKILL.md` |
+| **Episode** | A recorded attempt with available observations, actions, and outcomes |
+| **Retrospective teacher** | Model-based evaluation of a retained attempt, producing judgments and improvement advice |
+| **Revision proposal** | A reviewable contribution bound to the target document's version |
+| **Capability requirement** | An operation needed by a validated task, with relevant constraints |
+| **Live resolution** | Checking the current capability catalog before proposing an acquisition |
+| **Causal record** | The relationship between evidence, decisions, actual changes, and subsequent effects |
+| **No-op** | A recorded outcome in which no new procedure or capability change is required |
+| **Validation levels** | Interface conformance, declared suitability, and observed effectiveness, reported separately |
+| **Physical Recursive Self-Improvement** | A research goal of improving physical-task behavior through repeated practice; progress requires empirical evaluation |
+
+## Governance and lifecycle
+
+| Term | Meaning |
+|---|---|
+| **Approval** | Consent for a specific action, scope, parameters, and limits |
+| **Side effect** | A change to files, services, messages, or physical state caused by an action |
+| **Uncertain effect** | An action may have completed despite missing or failed feedback; verification is needed before replay |
+| **Recovery** | Bounded response to a failure, accounting for its category and known effects |
+| **Plugin** | An extension that supplies a declared capability through runtime discovery and lifecycle management |
+| **Operational lifecycle** | Loading, active use, failure, unloading, and disposal of an extension instance |
+| **Progressive trust** | Per-plugin reliability levels: `DRAFT`, `CANDIDATE`, `VERIFIED`, and `PRODUCTION` |
+| **Frozen trust** | A software-defect state requiring explicit reset and renewed probation |
+| **Demand-driven admission** | Exact tool schemas are disclosed and activated as the task needs them |
 
 ## Hardware
 
 | Term | Meaning |
 |---|---|
-| **HCP** | Hardware Context Protocol: the per-device contract — declarative `context.py`, executable `transport.py` (`open`, `close`, `read`, `write`, `probe`, `halt`). |
-| **LHP** | LeapFlow Hardware Protocol: JSON Lines data plane between host and node (`hardware/lhp/`). |
-| **hc.v1** | The device declaration schema; a human-authored asset under `<profile>/hardware/devices/`. |
-| **Workcell** | A YAML declaration of the devices, frames, and policies that form one manipulation cell. |
-| **Node skill** | A `NodeSkill`: `plan` (pure) → `execute` (under permit). System-1.5. |
-| **Plan digest** | Hash binding an approval to exactly one `SkillPlan`. |
-| **Permit** | Ed25519-signed, single-use, TTL-limited authorization bound to a request or run digest. |
-| **Lease / deadman** | Node-local control session that expires without heartbeat. |
-| **Write mode** | `permit_required` (default), `observe_only`, `trusted_v1` (labelled downgrades). |
-| **Commissioning** | The controlled first write to a device that establishes trust in its declaration. |
-| **LeapCalib** | Calibration framework (`calib.*` skills and `leap-calib` CLI) for cameras, grippers, and workcell frames. |
-| **Frame** | A calibrated coordinate frame or an image frame, per context; `FrameTransport` and `FrameStore` refer to images. |
-| **System-2 / 1.5 / 1** | LLM planning / node skills / firmware servo loops. |
+| **HCP** | Hardware Context Protocol: device declarations and the open, close, read, write, probe, and halt interface |
+| **LHP** | LeapFlow Hardware Protocol: discovery, request routing, bounded observations, and status between host and node |
+| **Device declaration** | Human-authored channels, units, operating limits, interlocks, and transport settings |
+| **Workcell** | The devices, roles, coordinate frames, and policies that define a physical workflow |
+| **Node skill** | A procedure planned and executed on the device-owning node under applicable local checks |
+| **Plan digest** | A hash binding approval to the exact plan being executed |
+| **Permit** | Signed, single-use authorization with scope and expiry limits, required by the default write mode |
+| **Lease and deadman** | Node-local ownership that expires without the required heartbeat |
+| **Write mode** | `permit_required`, `observe_only`, or the explicitly selected `trusted_v1` compatibility mode |
+| **Commissioning** | A controlled, approved first write to a verified device |
+| **Calibration** | Measured relationships and operating regions needed for a physical operation |
+| **Hardware-channel trust** | Reliability and policy state for a specific device channel, independent of plugin trust |
 
-## Processes and surfaces
-
-| Term | Meaning |
-|---|---|
-| **leapd** | The profile-owned daemon hosting per-session engines; shared by multiple clients. |
-| **Session** | A client's own conversation identity, bound to the workspace of its first request. |
-| **LeapBoard** | The session analysis and device board (`leap board`, `/board`). |
-| **Gateway** | The signal boundary for IM and platform integrations; core is platform-neutral. |
-| **BackendEvent** | Raw inbound platform event before normalization and classification. |
-| **ExecutionBackend / BackendEventSource** | Short-lived action execution vs. long-running observation; separate objects. |
-| **Evolution** | Governed capability changes from validated, task-relevant requirements, resolved against the live catalog first; structural evolution is disabled by default. |
-| **LeapSpace** | Optional sandboxed app environment and evaluation harness. |
-
-## Learning and evolution
+## User surfaces
 
 | Term | Meaning |
 |---|---|
-| **Learn & Evolve** | Three evidence-driven responsibility chains: demonstration learning, execution feedback, and capability evolution. |
-| **`learn_from_media`** | Finite import of existing demonstrations for understanding, assessment, advisory alignment, and conditional draft publication; no physical execution. |
-| **`OwnedMediaEvidence`** | Privately admitted media and an immutable manifest; a digest identifies evidence without granting access. |
-| **`TaskSpec` / `task.json`** | Canonical task intent, subtasks, conditions, evidence, and unresolved requirements, digest-bound to the associated `SKILL.md`. |
-| **`PhysicalEpisode`** | A retained physical attempt summary with state, trajectory, verdict, and evidence references; distinct from raw dataset exports. |
-| **Durable teacher** | A worker that evaluates a sealed session event window retrospectively and retains knowledge, revision advice, and acquisition hypotheses. |
-| **`AdaptationVerdict`** | `absorb`, `rebind`, `acquire`, or `escalate`; each may carry knowledge, while acquisition requires further governance. |
-| **`EvolutionIntent` / `EvolutionTrace`** | An acquisition hypothesis versus an atomic record of what occurred. |
-| **Validation levels** | `CONFORMANCE` (interface), `DECLARED_FITNESS` (requirement match), and `OBSERVED_EFFECT` (measured or observed effectiveness) are reported separately. |
-| **Deferred sweep** | Session-boundary verification, governance, proposal expiry, and artifact reclamation; separate from the online execution path. |
-
-{{< source "src/leapflow/hardware/" "src/leapflow/plugins/" "src/leapflow/engine/" "src/leapflow/domain/task.py" "src/leapflow/domain/evolution_trace.py" "src/leapflow/evolution/teacher_worker.py" "src/leapflow/learning/" >}}
+| **Profile** | Configuration, credentials, storage, and runtime resources for a selected user context |
+| **Workspace** | The project or resource boundary associated with a task |
+| **Session** | A conversation identity bound to its originating workspace |
+| **`leapd`** | Profile-owned daemon shared by isolated conversation clients |
+| **LeapBoard** | Session analysis, observation health, and device inspection interface |
+| **Gateway** | A conversation integration with platform-specific authentication and common governance |
+| **Specialist** | A separately served model that supplies bounded, read-only advice or perception |
+| **LeapSpace** | An optional sandboxed app environment for task evaluation |

@@ -3,49 +3,53 @@ title: Context, Memory, and Cache
 weight: 3
 ---
 
-Each model call receives the smallest sufficient context. Progressive Context Disclosure (PCD) keeps one execution loop but never defaults every turn to full disclosure.
+Context selection determines which observations, instructions, and capabilities a model can use for the current decision. LeapFlow progressively discloses relevant information within the configured context budget and retains useful knowledge across turns.
 
-## Pipeline stages
+## How context is assembled
 
-| Stage | Module | Behavior |
-|---|---|---|
-| Disclose | `engine/context/context_disclosure.py` | Reads `x_leapflow` metadata from tool declarations; substring inference is a deprecated fallback with a warning |
-| Compress | `engine/context/context_compressor.py` | `CompressionStage` pipeline; `SummarizeStage` marks output `_compressed_summary: True` |
-| Store | Layered memory + DuckDB | Retention by layer, hot and cold separation |
-| Retrieve | `engine/context/context_focus.py`, `memory/`, BM25 tool retrieval | Goal-relevant retrieval, not wholesale injection |
-| Assemble | `engine/prompt_assembler.py` | Selects a `PromptAssemblyPlan` per call |
-| Cache | `engine/prompt_cache.py`, `engine/prefix_commitment.py` | Byte-stable static prefix; volatile content in a separate system message |
+| Stage | Purpose |
+|---|---|
+| Select | Identify task-relevant tools, instructions, and evidence |
+| Compress | Summarize retained material while preserving the information needed for the task |
+| Store | Apply retention and capacity limits to memory layers |
+| Retrieve | Bring relevant knowledge into the current decision |
+| Assemble | Combine stable instructions with current task context |
+| Cache | Reuse a stable prompt prefix where the provider supports it |
 
-## Prefix stability is correctness
+Progressive Context Disclosure limits unnecessary detail. The selected context may expand when a task requires additional evidence or capabilities. Summaries are bounded representations; consult underlying evidence when exact observations or action outcomes matter.
 
-The stable prefix — static system body, tool catalog text, frozen summary segments — must be byte-identical across consecutive turns within a committed task. Volatile per-turn content (memory retrieval, distilled knowledge, semantic focus, session summary) is injected as a separate `_volatile_context: True` system message so the cache optimizer excludes it.
-
-`AnthropicCacheStrategy` splits the system prompt using anchors in `prompt_cache.py`. Editing the unified template's static headers requires updating that anchor set in the same change.
-
-`SummarizeStage` and `DropStage` never mutate, reorder, or remove messages carrying `_compressed_summary: True`. Those segments belong to the prefix.
-
-## Prefix commitment
-
-`CommitmentStatus` moves only from `UNCOMMITTED` to `COMMITTED` within a task. The enforcement snapshot — frozen disclosure level, tool set, system prompt hash — breaks on structural disruptions (posture change, tool error, slash command, transform retry) and re-establishes when the prefix stabilizes.
-
-## Memory layers
+## Memory and retention
 
 | Layer | Role |
 |---|---|
-| Episodic | Short-term events; TTL and entry caps apply |
-| Working | Token-budgeted; `memory.working_max_tokens = 0` derives capacity from the active context window |
-| Semantic | Promoted long-term knowledge |
-| Narrative | Story-like consolidation |
-| Evolution | Capability tracking |
+| Episodic | Recent events, subject to retention and entry limits |
+| Working | Task-relevant material within a token budget |
+| Semantic | Retained general knowledge |
+| Narrative | Consolidated accounts of activity |
+| Evolution | Capability history and adaptation records |
 
-Prefetch injects at most `memory_prefetch_limit` entries per turn, bounded by `memory_prefetch_timeout_s`.
+A memory entry is evidence for what was retained at a particular time. Current scene conditions, credentials, and device readiness still require live checks.
 
-## Cache observability
+## Configure capacity
 
-`TurnUsageTracker` reports per-turn, token-weighted cumulative, and steady-state cache hit rates. Provider adapters propagate `cached_tokens` (OpenAI-compatible) or `cache_read_input_tokens` and `cache_creation_input_tokens` (Anthropic). A provider that omits these keys leaves the metric blind.
+```bash
+leap config show memory.working_max_tokens
+leap config list memory
+leap config llm show
+```
 
-## Session resume
+`memory.working_max_tokens = 0` derives capacity from the active context window; a positive value sets an explicit cap. Configure the model's context length to its supported limit. Retrieval is also bounded by the installed prefetch settings and timeout.
 
-`session_resume_cache_policy: "cache_priority"` persists the system prompt and tool schema at turn end and freezes them on resume, so the first resumed turn can hit the prefix cache. New system-prompt fields must be captured by `_last_system_prompt` or the resumed prefix diverges.
+## Prompt caching
 
-{{< source "src/leapflow/engine/context/" "src/leapflow/engine/prompt_assembler.py" "src/leapflow/engine/prompt_cache.py" "src/leapflow/engine/prefix_commitment.py" "src/leapflow/memory/" >}}
+Stable instructions and retained summary segments form a reusable prefix. Changing task structure, tools, or model configuration can invalidate that prefix. Per-turn observations and retrieved knowledge remain separate from stable content where the provider format supports this distinction.
+
+Caching improves reuse of compatible prompt content. It does not enlarge the provider's context window or establish that the selected information is sufficient for the task.
+
+## Inspect usage and resume behavior
+
+Use `/usage` and `/status` in the active session to inspect context consumption and available cache metrics. Cache reporting depends on the provider; missing metrics should be treated as unavailable measurements.
+
+The default `session_resume_cache_policy: cache_priority` preserves compatible prompt and tool information for resume. A provider change or structural task change may still prevent cache reuse.
+
+See [Models](../../guide/models/) for provider configuration and [Sessions](../../guide/sessions/) for workspace-bound resume.

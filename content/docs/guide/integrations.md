@@ -7,15 +7,15 @@ These integration surfaces have different responsibilities. A gateway conversati
 
 ## Gateway conversations
 
-Gateway core owns lifecycle, routing, session isolation, approval, audit, and memory integration. Adapters own vendor authentication and sending semantics; normalizers translate platform schemas.
+A gateway connects a platform conversation to a scoped LeapFlow session. Authentication, supported event types, and delivery behavior depend on the platform.
 
-The source includes adapters for Feishu, DingTalk, Telegram, webhooks, and an API server. Actual use depends on credentials, installed platform dependencies, manifest configuration, and connection health. Do not treat every active signal-source integration as a fully configured gateway adapter.
+Gateway options include Feishu, DingTalk, Telegram, webhooks, and an API server. Inspect the installed options and connection status before use. Credentials, optional dependencies, and platform configuration are prerequisites; receiving events alone does not establish a working reply channel.
 
 ```text
 /gateway
 ```
 
-Inbound events become typed `BackendEvent` data, are normalized/classified, and pass privacy/safety boundaries. Messages and callbacks may activate a decision. Lifecycle/record-only events do not trigger an LLM by default. Self-messages, duplicates, and blocked scopes must be explicitly handled.
+Inbound events are classified and checked against privacy and conversation scope. Messages and callbacks may start a task; lifecycle events and recording-only observations do not start a model turn by default. Self-messages, duplicates, and blocked scopes are excluded from actionable input.
 
 Outbound sends are external effects: after a timeout, a message may already have been delivered. Verify delivery before repeating it.
 
@@ -28,9 +28,9 @@ Outbound sends are external effects: after a timeout, a message may already have
 /app events status PLATFORM
 ```
 
-The setup guide and live action domains are the source of supported platform options. `/app connect PLATFORM` creates a connection through the normal approval path; `/app disconnect PLATFORM` retains configuration; `/app remove PLATFORM` removes it. Do not place vendor tokens or auth commands into generic gateway-core code.
+Use the connection's setup guide and live action listing to select supported operations. `/app connect PLATFORM` creates a connection through the approval path; `/app disconnect PLATFORM` retains configuration; `/app remove PLATFORM` removes it.
 
-One-shot `ExecutionBackend`/`CliBackend` actions and long-lived `BackendEventSource` subscribers are separate. A CLI NDJSON event consumer belongs to the observation lifecycle, not to a blocking one-shot action invocation.
+Action availability and event-subscription health are separate checks. A successful action does not demonstrate that the connection is receiving ongoing events.
 
 ## MCP client tools
 
@@ -49,10 +49,8 @@ leap config list mcp
 
 An MCP connection failure is distinct from a CuaDriver failure. Diagnose the relevant server command/endpoint, authentication, lifecycle, and tool schema. Avoid assuming `leap host doctor` checks every external MCP integration.
 
-This documents LeapFlow as an MCP **client**. It does not invent a standalone `leap mcp serve` command or a public REST/Python SDK copied from the site template.
+This guide covers LeapFlow as an MCP client. Use your server's documentation for its launch command, authentication, and deployment requirements.
 
 ## Private boundaries
 
-Preserve profile/workspace/session identity across all inbound routes. Sensitive RECORD observations use private scoped admission and are not broadcast into shared memory. Vendor SDKs, scope names, console URLs, resource formats, and recovery playbooks remain in their platform/app package.
-
-{{< source "src/leapflow/gateway/adapters" "src/leapflow/gateway/event_bridge.py" "src/leapflow/gateway/connectors" "src/leapflow/config.py" >}}
+Check which account, conversation, workspace, and session a connection can access. Sensitive recording evidence remains privately scoped rather than entering shared memory. Redact credentials and user content before exporting connection diagnostics.

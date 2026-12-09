@@ -4,29 +4,42 @@
 1. Every internal ``href``/``src`` in the rendered HTML resolves to a file.
 2. Every relative ``{{< card url=... >}}`` and Markdown link in ``content/``
    points at a page that was rendered.
-3. Every path cited in a ``{{< source ... >}}`` footer exists in the LeapFlow
-   checkout and its pinned Git revision, so uncommitted files cannot validate
-   a broken source link.
+3. Content and published text assets contain no internal provenance or
+   source-citation disclosures. No runtime checkout is required.
 
 Usage: python3 scripts/check_site.py public --base-path /leapflow-web/
-                                  [--source-root ../leapflow]
 Exit status is non-zero when any problem is found.
 """
 from __future__ import annotations
 
 import argparse
+import gzip
 import re
-import subprocess
 import sys
+import zlib
 from dataclasses import dataclass, field
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 EXTERNAL = ("http://", "https://", "mailto:", "tel:")
 SRC_HREF = re.compile(r"""^(href|src|poster|data)$""", re.I)
-SOURCE = re.compile(r"\{\{<\s*source\s+(.*?)>\}\}", re.S)
-QUOTED = re.compile(r'"([^"]+)"')
+DISCLOSURES = {
+    "source metadata shortcode": r"\{\{[<%]\s*(?:source|impl-field)\b",
+    "implementation evidence footer": r"implementation (?:evidence|sources)",
+    "internal wiki provenance": r"\b(?:repository wiki|architecture wiki|wiki v\d|temp_leapflow_wiki)\b",
+    "source baseline": r"\b(?:source snapshot|source baseline|committed.source.baseline)\b",
+    "runtime source path": r"\bsrc/(?:leapflow|leapcalib|leapspace|benchmarks)(?:/|\b)",
+    "implementation module path": r"\b(?:engine|hardware|learning|cli|robot|perception|storage|gateway)/[\w./-]+\.py\b",
+    "internal test path": r"\btests/(?:[^\s<>\"']*/)*test_[\w.-]+\.py\b",
+    "temporary provenance path": r"\btemp/(?:temp_leapflow_wiki|diag|dual-deploy|backup)/",
+    "private local path": r"(?:/Users/|/home/)[\w.-]+/",
+    "editorial attribution": r"(?:DeepMind[- ](?:inspired|style)|(?:editorial|writing|style|methodological) (?:references?|inspiration)|tinker-docs\.thinkingmachines\.ai|thinkingmachines\.ai/(?:blog|tinker)|deepmind\.google/blog/)",
+}
+DISCLOSURE_PATTERNS = {name: re.compile(pattern, re.I) for name, pattern in DISCLOSURES.items()}
+SEARCH_DATA = {".pf_fragment", ".pf_meta", ".pf_index"}
+PUBLISHED_TEXT = {".html", ".xml", ".svg", ".json", ".txt", ".css", ".js", ".map", ".webmanifest"} | SEARCH_DATA
 MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 SHORTCODE_URL = re.compile(r"""url=("([^"]*)"|([^\s>]+))""")
 
@@ -35,7 +48,7 @@ SHORTCODE_URL = re.compile(r"""url=("([^"]*)"|([^\s>]+))""")
 class Report:
     errors: list[str] = field(default_factory=list)
     checked_links: int = 0
-    checked_sources: int = 0
+    checked_documents: int = 0
 
     def error(self, msg: str) -> None:
         self.errors.append(msg)
@@ -120,39 +133,36 @@ def check_content(site: Path, base: str, content: Path, report: Report) -> None:
                 report.error(f"{md.relative_to(content.parent)}: unresolved link {raw!r}")
 
 
-def check_sources(content: Path, source_root: Path, report: Report, implementation: Path) -> None:
-    """Verify citations against both the checkout and the linked commit."""
-    try:
-        metadata = implementation.read_text(encoding="utf-8")
-    except OSError as exc:
-        report.error(f"cannot read implementation baseline: {exc}")
+def disclosure_matches(text: str, *, markup: bool = False) -> tuple[str, ...]:
+    """Find disclosure categories in plain, escaped, or rendered text."""
+    text = unquote(unescape(text)).replace("\\/", "/")
+    visible = re.sub(r"<[^>]+>", " ", text) if markup else text
+    normalized = re.sub(r"\s+", " ", visible)
+    return tuple(name for name, pattern in DISCLOSURE_PATTERNS.items()
+                 if pattern.search(text) or pattern.search(normalized))
+
+
+def check_disclosures(content: Path, site: Path, report: Report) -> None:
+    """Check pages, assets, and decoded search data for disclosure patterns."""
+    if not content.is_dir():
+        report.error(f"content directory not found: {content}")
         return
-    match = re.search(r"""(?m)^revision:\s*(["']?)([0-9a-f]{40})\1\s*(?:#.*)?$""", metadata)
-    if match is None:
-        report.error(f"{implementation}: revision must be a full Git commit hash")
-        return
-    revision = match.group(2)
-    try:
-        result = subprocess.run(
-            ["git", "-C", str(source_root), "ls-tree", "-r", "-t", "--name-only", revision],
-            check=True, capture_output=True, text=True, timeout=30,
-        )
-    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
-        report.error(f"cannot inspect pinned source revision {revision}: {exc}")
-        return
-    committed_paths = set(result.stdout.splitlines())
-    for md in sorted(content.rglob("*.md")):
-        text = md.read_text(encoding="utf-8")
-        for match in SOURCE.finditer(text):
-            for cited in QUOTED.findall(match.group(1)):
-                if cited.startswith("temp/"):
-                    report.error(f"{md.relative_to(content.parent)}: cites {cited!r} (temporary path)")
-                    continue
-                report.checked_sources += 1
-                if not (source_root / cited).exists():
-                    report.error(f"{md.relative_to(content.parent)}: source not found {cited!r}")
-                if cited.rstrip("/") not in committed_paths:
-                    report.error(f"{md.relative_to(content.parent)}: source absent at {revision}: {cited!r}")
+    documents = sorted(content.rglob("*.md")) + sorted(
+        path for path in site.rglob("*") if path.is_file() and path.suffix in PUBLISHED_TEXT
+    )
+    for path in documents:
+        report.checked_documents += 1
+        root = content.parent if path.is_relative_to(content) else site.parent
+        try:
+            payload = path.read_bytes()
+            if path.suffix in SEARCH_DATA and payload.startswith(b"\x1f\x8b"):
+                payload = gzip.decompress(payload)
+            text = payload.decode("utf-8", errors="replace")
+        except (OSError, EOFError, zlib.error) as exc:
+            report.error(f"{path.relative_to(root)}: unreadable publication asset: {exc}")
+            continue
+        for name in disclosure_matches(text, markup=path.suffix in {".html", ".xml"}):
+            report.error(f"{path.relative_to(root)}: {name}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -160,10 +170,6 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("site", type=Path, help="built site directory (public/)")
     ap.add_argument("--base-path", default="/", help="deployed base path, e.g. /leapflow-web/")
     ap.add_argument("--content", type=Path, default=Path("content"))
-    ap.add_argument("--source-root", type=Path, default=Path("../leapflow"),
-                    help="LeapFlow checkout for source footers; skipped when absent")
-    ap.add_argument("--implementation", type=Path, default=Path("data/implementation.yaml"),
-                    help="metadata containing the committed source revision")
     args = ap.parse_args(argv)
 
     base = args.base_path if args.base_path.endswith("/") else args.base_path + "/"
@@ -173,14 +179,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     check_html(args.site, base, report)
     check_content(args.site, base, args.content, report)
-    if args.source_root.is_dir():
-        check_sources(args.content, args.source_root, report, args.implementation)
-    else:
-        print(f"note: source root {args.source_root} not found; skipping source footer check")
+    check_disclosures(args.content, args.site, report)
 
     for line in report.errors:
         print("error:", line)
-    print(f"checked {report.checked_links} links and {report.checked_sources} source citations; "
+    print(f"checked {report.checked_links} links and {report.checked_documents} documents/assets for disclosures; "
           f"{len(report.errors)} problem(s)")
     return 1 if report.errors else 0
 

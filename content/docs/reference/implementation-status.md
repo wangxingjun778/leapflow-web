@@ -1,60 +1,68 @@
 ---
-title: Implementation Status
+title: Feature Availability and Limits
 weight: 5
 ---
 
-These pages describe the source snapshot pinned in `data/implementation.yaml` — version {{< impl-field "version" >}}, revision `{{< impl-field "revision" >}}`. The table records what the code contains, not what any installation has enabled. Inspect the live catalog (`/tool`, `/plugin`, `leap hw list`) before relying on a surface.
+Use this page to determine which capabilities fit your workflow and what must be configured before use. Availability depends on the installed release, profile settings, dependencies, model services, and connected devices.
 
-## Baseline
+## Inspect your installation
 
-| Item | Value |
+```bash
+leap --help
+leap doctor
+leap config sources
+leap hw list
+```
+
+Inside the TUI, `/tool` and `/plugin` show the live capability catalog. Check this catalog before relying on an optional feature. Python 3.10 or newer is required for the base runtime; the optional CUA sandbox requires Python 3.11–3.13.
+
+## Availability labels
+
+| Label | Meaning |
 |---|---|
-| Version | `{{< impl-field "version" >}}` |
-| Revision | `{{< impl-field "revision" >}}` |
-| Default LLM transport | OpenAI-compatible; Anthropic native transport behind the `anthropic` extra |
-| Python | 3.10+ (per `pyproject.toml`); `cua-sandbox` only 3.11–3.13 |
+| Available | A supported user-facing workflow; local requirements still apply |
+| Opt-in | Requires a configuration switch, dependency, or explicit permission |
+| Preview | Suitable for supervised evaluation within stated limits |
+| Requires external setup | A service or device must be deployed and qualified separately |
 
-## Status by area
+## Capabilities and prerequisites
 
-| Area | Status | Notes |
+| Capability | Availability | Requirements and limits |
 |---|---|---|
-| TUI, `leapd`, session isolation | Available | Concurrent TUIs in different workspaces are a supported scenario |
-| OODA engine, recovery coordinator, side-effect gating | Available | Internal defects freeze trust; every halt carries an `InteractionRequest` |
-| PCD, prefix cache, resume cache policy | Available | `session_resume_cache_policy: cache_priority` by default |
-| Skills, live teach mode, hub sync | Available | Live recording requires the appropriate observation backend; hub needs the `hub` or `huggingface` extra |
-| Finite media learning | Available, model- and evidence-bound | `learn_from_media`, `/teach import`, `leap teach --from-video`; primary multimodal model, admitted evidence, bounded analysis, advisory alignment, and DRAFT publication |
-| Retrospective teacher and document revisions | Available, service-dependent | Sealed session events feed durable evaluation; knowledge persists and document changes remain review proposals |
-| Gateway: Feishu, DingTalk, Telegram, webhook, API server | Available | Platform credentials and app setup required |
-| App connectors, MCP client | Available | MCP approval defaults to `mutating_only` |
-| LeapBoard | Available, on by default | `dashboard_enabled: true`; SDUI templates |
-| Evolution and capability proposals | Opt-in | `evolution_enabled: false` by default; live resolution before acquisition, governed mutation, and separate effect verification |
-| Copilot | Opt-in | Disabled in journeys to keep replay deterministic |
-| HCP device declarations, `leap hw` | Available | Device declarations are human-authored; hardware enabled by default |
-| LHP node, node skills, leases, permits | Available, qualification-bound | Motion requires a commissioned device, write mode, and permits |
-| Cameras, frames, perception skills | Available | `vision` extra for the preview encoder |
-| LeapCalib | Available | `leapcalib` extra (numpy) for solves; contracts are stdlib |
-| Robot policies, episode recording | Preview | Requires `robot` extra, a serving side, and separate deployment and embodiment qualification |
-| Native VLA / world-action models | Design intent, not automated | No serving launch, download, or live qualification is automated |
-| Plugin generation (`/plugin generate`) | Opt-in | `plugin_generation_enabled: true` and an LLM provider; installs at DRAFT |
-| Plugin sandbox | Available | `requires_sandbox` defaults to true for third-party plugins |
-| Benchmarks | Available | `benchmark` extra; gates are evidence, not tuning |
-| LeapSpace | Opt-in | `leapspace` extra; Python 3.11–3.13 for the sandbox |
-| ROS 2 transport | Opt-in | Activates when `rclpy` is importable; not a pip dependency |
+| TUI and shared daemon | Available | Conversations remain isolated by session and workspace |
+| Context and memory | Available | Context capacity and cache reporting depend on the selected provider |
+| Live demonstration learning | Available | Observation backend and OS permissions; hub sharing needs the corresponding extra |
+| Learning from videos | Available | Suitable primary multimodal model, admitted evidence, and `ffmpeg` / `ffprobe`; results require review |
+| Retrospective feedback | Available | Retained session evidence and an eligible evaluation service; revisions remain proposals |
+| Collaboration integrations | Available | Platform credentials, application setup, and permitted conversation scopes |
+| App connectors and MCP | Available | Connector setup and applicable action approval |
+| LeapBoard | Available | Enabled by default; visible device pages depend on declarations |
+| Capability evolution | Opt-in | Disabled by default; proposals require live resolution, validation, and approval |
+| Autonomous copilot | Opt-in | Explicit configuration and a reviewed action scope |
+| Hardware discovery and node skills | Available | Declarations and reachable node for inspection; writes additionally need applicable verification, commissioning, and consent |
+| Camera previews | Available | Capture permissions and compatible bindings; preview encoding uses the `vision` extra |
+| Calibration | Available | Suitable observations; numerical solves use the `leapcalib` extra |
+| Robot policies and episode recording | Preview | `robot` dependencies, external serving, and deployment and embodiment qualification |
+| Model serving and offline policy training | Requires external setup | Configuration does not download models, start serving engines, or qualify physical execution |
+| Plugin generation | Opt-in | Enabled generation service; generated plugins begin at `DRAFT` |
+| Third-party plugin sandbox | Available | Applicable isolation policy and declared permissions |
+| Benchmark evaluation | Opt-in | `benchmark` extra and a supported scenario |
+| LeapSpace | Opt-in | `leapspace` extra and compatible sandbox environment |
+| ROS 2 transport | Opt-in | A compatible ROS 2 environment with `rclpy` |
 
-## Known limitations
+## Interpret results conservatively
 
-- Plugin trust defaults to 5 / 20 / 50 consecutive successes; its ledger accepts thresholds at construction. Hardware-channel thresholds have separate device `TrustConfig` overrides. Do not assume one configuration controls every trust model.
-- Sparse media can support an observed relation or ordering while leaving mechanics, force, calibrated geometry, and unseen intervals unresolved. A saved draft is not evidence of successful physical execution.
-- Teacher judgments and declaration matching do not establish empirical improvement. Report interface conformance, declared fitness, and observed effects separately.
-- Plugin fiber lifecycle assumes a single asyncio loop; multi-threaded lifecycle management would need a guarded generation counter.
-- Journeys replay deterministically only with memory integration and copilot disabled; live runs vary with ambient signals.
-- LeapBoard's device pages depend on declared channels; an undeclared peripheral is not shown.
-- Hardware documentation is board-neutral on purpose: a specific workcell's host, network, and serial details belong in its own declarations, not here.
+A saved skill establishes a reviewable procedure. A teacher assessment supplies a judgment about retained evidence. A matching declaration establishes a candidate capability. Each needs additional evidence before it supports a claim of successful execution or improved performance.
 
-## Where this page comes from
+- Sparse media may leave force, geometry, occluded intervals, and final states unresolved.
+- Current physical conditions require fresh observations and operation-specific calibration.
+- Plugin trust, skill maturity, and hardware-channel trust have independent scopes.
+- Remote services require truthful processing-location declarations and appropriate disclosure consent.
+- An installed dependency or a passed interface check does not establish workcell readiness.
 
-The architecture explanations are adapted from the system architecture wiki baseline `v0.0.3`, including its updated three-chain Learn & Evolve section, and checked against the committed source revision above. The wiki's historical code-baseline label is not a release identifier for the website. Uncommitted local runtime experiments are excluded from the source pin.
+## Continue with a workflow
 
-Every claim links to the file that owns it. When the snapshot moves, update `data/implementation.yaml` and re-run the build; the `source` footers re-point automatically. Source checks establish implementation coverage, not benchmark performance or live device qualification.
-
-{{< source "src/leapflow/config.py" "src/leapflow/version.py" "pyproject.toml" "src/leapflow/learning/media_import.py" "src/leapflow/learning/plugin_trust.py" "src/leapflow/hardware/trust.py" "src/leapflow/evolution/teacher_worker.py" >}}
+- [Quick Start](../../getting-started/) for a first read-only task.
+- [Teaching and Reusing Skills](../../guide/skills/) for demonstrations and review.
+- [Hardware Onboarding](../../hardware/onboarding/) before physical execution.
+- [Evaluation and Sandboxed Workflows](../benchmarks/) for interpreting qualification evidence.

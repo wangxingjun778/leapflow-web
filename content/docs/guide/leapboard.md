@@ -3,7 +3,7 @@ title: LeapBoard
 weight: 7
 ---
 
-LeapBoard is the observability surface for session analysis, signal health, and hardware peripherals. It uses server-driven UI and template lenses, not a second agent conversation engine.
+LeapBoard presents session analysis, signal health, and hardware peripherals. Open it from a TUI for session-scoped analysis or use the standalone command to inspect available views.
 
 ## Open the board
 
@@ -22,7 +22,7 @@ From an active TUI:
 /board templates
 ```
 
-The TUI supplies its own session context. A standalone or aggregate view cannot silently substitute another client's conversation. Empty analysis and zero usage should be investigated as missing data or a binding issue, not interpreted as proof that nothing happened.
+Confirm the selected session before interpreting analysis. An aggregate view may summarize multiple conversations; a session view should show only its selected conversation. Empty analysis or zero usage can indicate missing data or a connection issue, so compare the board with `/status` and `/usage` in that session.
 
 ## Analysis versus service lifecycle
 
@@ -55,5 +55,3 @@ Frames may be absent because a device is busy, a lease expired, sharing is disab
 Templates describe presentation and analysis lenses. Built-in YAML templates ship with the package; user templates are managed through `/board templates`.
 
 Keep the board bound to loopback unless you deliberately configure a wider bind address and secure the access path. Generated board URLs and access tokens are sensitive; do not paste them into public documentation or issue screenshots.
-
-{{< source "src/leapflow/cli/commands/dashboard.py" "src/leapflow/dashboard/launcher.py" "src/leapflow/dashboard/templates" "src/leapflow/cli/commands/registry.py" >}}

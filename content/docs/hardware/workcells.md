@@ -3,11 +3,11 @@ title: Workcells and Node Skills
 weight: 4
 ---
 
-A device declaration describes one device. A skill needs more: the arm, the gripper, the camera that watches them, the tool centre point, where the camera sits relative to the arm base, and the box the tool may move in. That is a workcell.
+A workcell binds devices, coordinate frames, operating bounds, and models for a shared task. It supplies the context a skill needs beyond a single device declaration: the arm, gripper, camera, tool center point, camera-to-base transform, and permitted workspace.
 
 ## Workcell declaration
 
-Workcells are human-authored YAML under `<profile>/hardware/workcells/`, admitted fail-closed against the live registry.
+Workcells are human-authored YAML under `<profile>/hardware/workcells/`. The example below illustrates field groups, not a ready-to-run declaration. Replace identifiers, action lists, and physical measurements before validating it against your devices.
 
 ```yaml
 workcell: piper_cell
@@ -49,7 +49,7 @@ The arm's pose and joint channels and the gripper's position channel must declar
 
 ## Geometry comes from records
 
-Frames and the workspace resolve from versioned `CalibrationStore` records. A skill plan names the exact calibration versions it was computed against; re-calibration invalidates every plan made before it. A record may name the versions it was measured against (`parameters.depends_on`); when one is superseded the record is stale and resolves as uncalibrated.
+Frames and workspace geometry resolve from versioned calibration records. Plans identify the calibration versions they used; changing a referenced version invalidates the affected plans. Records may declare dependencies through `parameters.depends_on`, so superseding a dependency marks the dependent record stale.
 
 `bootstrap_box` is the one exception to "never inline": a conservative box a skill declaring `region: bootstrap_until_measured` may plan in while no workspace record exists, and the only box `calib.workspace` verifies against.
 
@@ -59,7 +59,7 @@ Frames and the workspace resolve from versioned `CalibrationStore` records. A sk
 
 ## Node skills
 
-Built-in skills register through the `leapflow.hardware.skills` entry point exactly like third-party packs.
+Inspect `hw_skill_list` for the skill families available in the selected workcell. Availability depends on declared roles, dependencies, and readiness.
 
 | Skill family | Purpose |
 |---|---|
@@ -72,7 +72,7 @@ Built-in skills register through the `leapflow.hardware.skills` entry point exac
 
 ## Skill runtime
 
-A skill is planned on the node, approved once by its plan digest, then executed under a run-scoped permit. `hw_skill_list`, `hw_skill_run`, `hw_skill_status`, and `hw_skill_stop` are the host-facing tools. `hw_skill_label` labels a recorded episode's outcome.
+A skill is planned on the node and reviewed by its plan digest. Execution follows the configured write mode; permit-required actuation needs a run-scoped permit. The host-facing tools are `hw_skill_list`, `hw_skill_run`, `hw_skill_status`, and `hw_skill_stop`. `hw_skill_label` records an episode outcome label.
 
 With an episodes directory configured, every actuating run is recorded as a training episode under `<profile>/hardware/episodes/`. Those episodes are a dataset the operator curates, not a session by-product.
 
@@ -81,5 +81,3 @@ Plans expire intentionally. A plan computed against a calibration version that h
 ## Governed reload
 
 Editing a workcell YAML does not reload a running node. Request a workcell reload through the TUI or the governed reload path so admission re-runs against the live registry.
-
-{{< source "src/leapflow/hardware/skills/workcell.py" "src/leapflow/hardware/skills/" "src/leapflow/hardware/tools.py" >}}
