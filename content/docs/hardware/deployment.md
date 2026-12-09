@@ -13,25 +13,25 @@ Three deployment modes cover the common layouts. The recommended one keeps the h
 
 ## Host + node setup
 
-Use the same LeapFlow revision on both sides.
+Use compatible LeapFlow versions on host and node, and compare their reported versions after installation.
+
+For `permit_required` mode, generate the signing key on the host with `leap hw permit-key` and copy only its public PEM block to the node as `host-permit.pub.pem`. Keep the private key on the host.
+
+On the node, use an existing protected connection token or create one for a new installation. Do not overwrite a token already used by connected hosts. With the profile and log directories prepared:
 
 ```bash
-# Node: a token is required whenever another machine can reach the port.
+# Node: create a token only for a new installation.
 openssl rand -hex 24 > ~/.leapflow/.lhp-token && chmod 600 ~/.leapflow/.lhp-token
+# Set the issuer key before starting the service.
+export LEAPFLOW_LHP_PERMIT_ISSUER_KEYS="$HOME/host-permit.pub.pem"
 LEAPFLOW_LHP_TOKEN="$(cat ~/.leapflow/.lhp-token)" \
   leap hw serve --node-id edge01 --host 0.0.0.0 --port 8767 \
     --log-file ~/.leapflow/logs/lhp-node.log
 ```
 
-On loopback (same machine or a tunnel), the token may be omitted: `leap hw serve --node-id edge01`.
+A token is required whenever another machine can reach the port. On loopback (same machine or a tunnel), it may be omitted: `leap hw serve --node-id edge01`.
 
-The permit issuer public key must be present on the node:
-
-```bash
-export LEAPFLOW_LHP_PERMIT_ISSUER_KEYS="$HOME/host-permit.pub.pem"
-```
-
-A startup warning `permit issuer key not found` means every arm write will be refused later. Fix the path and restart.
+A missing issuer key prevents permit-verified writes. If the node is already running, restart it after correcting the path, accounting for the shutdown consequences below.
 
 ```bash
 # Host: register the node, then list its devices.
@@ -47,18 +47,18 @@ The token is read from an env var (`token_env`), never pasted into settings. Omi
 | Setting | Question it answers | When |
 |---|---|---|
 | Shared token (`LEAPFLOW_LHP_TOKEN`) | Who may connect at all | Whenever other machines can reach the port |
-| Permit issuer key | Is this command a plan the host approved? | Always, under the default `permit_required` write mode |
-| Device verification (`leap hw verify --as`) | Has a person confirmed this declaration matches the real hardware? | Before any write; reads work without it |
+| Permit issuer key | Can the node verify the host's request or run permit? | Under the default `permit_required` write mode |
+| Device verification (`leap hw verify --as`) | Has an operator confirmed the declaration? | Before writes under the default unverified-device policy |
 
-`--write-mode trusted_v1` (token-only writes) and `observe_only` are labelled downgrades for isolated benches. A token only admits connections; motion always needs an approved plan.
+`observe_only` refuses writes. The explicitly selected `trusted_v1` compatibility mode does not verify execution permits; it is not equivalent to the default authorization model. Connection authentication, action consent, and device limits remain distinct. Inspect the chosen mode rather than assuming a shared token authorizes a physical task.
 
 ## Fleet supervision
 
 ```bash
-leap hw fleet reconnect [NODE_ID]
+leap hw fleet reconnect
 ```
 
-`reconnect` retries registering unregistered fleet nodes without a leapd restart. Unreachable nodes auto-retry on the configured heartbeat schedule.
+`reconnect` retries registering disconnected fleet nodes without a daemon restart; add a node identifier to select one node. Unreachable nodes retry on the configured heartbeat schedule. After connecting, inspect device listings and status; connectivity does not establish calibration or readiness.
 
 ## Stop the node
 
@@ -83,5 +83,3 @@ The command prints these consequences and distinguishes cleanup completion from 
 ## Upgrade
 
 A live daemon retains already-imported code. After an authorized upgrade on either side, restart the relevant runtime and inspect its reported version. A node restart has the physical consequences above.
-
-{{< source "src/leapflow/cli/commands/hardware.py" "src/leapflow/hardware/lhp/node_lifecycle.py" "src/leapcalib/README.md" >}}

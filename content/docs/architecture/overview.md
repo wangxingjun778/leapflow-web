@@ -3,59 +3,57 @@ title: System Overview
 weight: 1
 ---
 
-LeapFlow stands for **Learning and Evolving from Actual Practice**. Its architecture answers one question: how does observed evidence become a safe, useful action, and how does the outcome compound into skills, knowledge, and trust?
+LeapFlow connects observations, task context, and governed actions. Its learning workflows retain evidence from demonstrations and execution so that later procedures and capability changes can be reviewed and evaluated.
 
-{{< diagram name="system" alt="Sources enter typed admission, feed context and the session OODA engine, act through governed surfaces, and return outcome evidence." caption="Responsibility map of the LeapFlow runtime. Stages are boundaries, not a universal sequential call chain." >}}
+This section explains the responsibilities that span terminal tasks, collaboration, and physical workflows. Start with the [Quick Start](../../getting-started/) when you need a runnable first task.
 
-## Design principles in practice
+{{< diagram name="system" alt="Sources enter typed admission, feed context and the session OODA engine, act through governed surfaces, and return outcome evidence." caption="Runtime responsibilities. The boundaries support several workflows; they do not prescribe a single sequence for every task." >}}
 
-| Principle | What it constrains |
-|---|---|
-| Everything is a signal | Virtual, physical, and human sources share typed admission; classification routes observations to memory, display, conditional decisions, or private records |
-| Context pipeline as core | Signal → Filter (SNR) → Compress (intent-preserving) → Store (multi-layer) → Retrieve (goal-dependent) → Decide |
-| Everything is a plugin | Capabilities arrive through declared interfaces, registration, and lifecycle management; most extension contracts are `runtime_checkable` Protocols, while the LLM call base remains an ABC |
-| Progressive trust | Autonomy is earned per plugin through observed success and lost the same way |
-| Environment–harness co-evolution | An environment change is a hypothesis; only a typed, task-relevant delta that survives validation may produce a governed requirement |
-| Generalize, never special-case | Behavior derives from declared data and live measurement, not names, device ids, or magic numbers |
+## From an observation to an action
 
-## Layered responsibilities
-
-| Layer | Modules | Responsibility |
+| Responsibility | Input | Result |
 |---|---|---|
-| Sources | `perception/`, `gateway/connectors/`, `hardware/drivers/`, `recording/`, `robot/` | Capture virtual, physical, and human signals with fidelity preserved |
-| Admission and normalization | `platform/normalizer.py`, `platform/event_bus.py`, `gateway/event_bridge.py`, `privacy/` | Typed events, priority, privacy gating, deduplication |
-| Bus and state | `platform/event_bus.py`, `memory/`, `storage/` (DuckDB) | Publish/subscribe, memory promotion, structured persistence |
-| Context pipeline | `engine/context/`, `engine/prompt_assembler.py`, `engine/prompt_cache.py` | Smallest sufficient disclosure; byte-stable cache prefix |
-| OODA engine | `engine/engine.py` with six delegates, `engine/recovery/`, `engine/tools/` | The single execution loop, recovery, approval |
-| Action surfaces | `tools/`, `skills/`, `plugins/`, `gateway/router.py`, `hardware/tools.py` | Tools, skills, plugins, outbound IM, hardware actions |
-| Hardware plane | `hardware/` | Declarations, execution, governance, cross-node transport |
-| Learning and evolution | `analysis/`, `signal_fusion/`, `learning/`, `world_model/`, `evolution/`, `plugins/adaptive_loop.py` | Demonstration understanding and drafts, retrospective evaluation, live capability resolution, and effect verification |
-| Presentation and operations | `cli/`, `daemon/`, `dashboard/`, `monitor/` | TUI, leapd, LeapBoard, health |
+| Capture | Messages, file changes, images, measurements, and demonstrations | Observations that preserve source and time |
+| Admit | An observation and its scope | Classified, privacy-checked evidence |
+| Assemble context | The task and relevant admitted evidence | Bounded context for a model call |
+| Decide | Context, available capabilities, and task constraints | An answer, a plan, an action request, or a request for intervention |
+| Execute | A validated action and applicable approval | A bounded effect and its outcome |
+| Retain feedback | Demonstration or execution evidence | Reviewable skills, knowledge, and change proposals |
 
-## Acquisition, execution, and evolution
+Images and measurements retain their domain-specific content. Shared metadata supports routing and attribution without converting every observation into the same representation. Private recording evidence can be retained without broadcasting it or starting a reasoning turn.
 
-The wiki describes nested OODA responsibilities for skill acquisition, skill execution, and evolution. The per-turn engine remains one execution loop; these wider feedback scopes have their own triggers and lifecycles.
+## Decisions and feedback have different scopes
 
-| Responsibility | Evidence and result |
-|---|---|
-| Skill acquisition | Scoped demonstrations and finite media imports produce assessed knowledge and candidate skills |
-| Skill execution | Intent, maturity, risk, and current environment inform governed use; recorded outcomes support later evaluation |
-| Evolution | Trajectories, environment deltas, and tool failures support typed requirements; resolution precedes governed acquisition |
+The execution loop uses Observe, Orient, Decide, and Act to address the current task. Learning and adaptation operate over wider evidence windows:
 
-The [Learn & Evolve chains](../evolution/) connect demonstration learning, execution feedback, and capability evolution. Scheduling follows configuration, evidence, and governance; there is no implied fixed frequency or universal sequential call chain.
+- **Demonstration learning** extracts a supported procedure from scoped media or live practice.
+- **Execution feedback** evaluates retained attempts and proposes knowledge or document revisions.
+- **Capability evolution** resolves a validated need against the live catalog, then governs any unmet requirement.
 
-### Physical RSI infrastructure
-
-Physical Recursive Self-Improvement names the infrastructure goal: a decision loop, governed hardware access, recorded physical evidence, and traceable capability adjustments. The runtime supplies mechanisms for this feedback. Actual improvement, latency, transfer between tasks, and autonomy must be measured for each task and device configuration.
+These workflows have independent triggers. Importing a demonstration does not start physical execution or change an installed plugin. See [Learning and Evolution](../evolution/) for their inputs, outputs, and review boundaries.
 
 ## Process boundaries
 
-| Boundary | Owner | Notes |
-|---|---|---|
-| TUI client | User terminal | May run in a separate process from the engine |
-| `leapd` | Profile-owned daemon | Hosts per-session engines; shared by multiple clients |
-| LHP node | `leap hw serve` | Owns devices, skills, leases, vendor SDKs |
-| Plugin sandbox | Subprocess JSON-RPC | Untrusted Python plugins |
-| Device firmware | System-1 | Servo loops never cross the fabric |
+| Process | Responsibility |
+|---|---|
+| TUI client | User input, conversation display, and session identity |
+| `leapd` | Profile-owned runtime with isolated conversation sessions |
+| Hardware node | Connected devices, local skills, leases, and bounded observations |
+| Plugin sandbox | Isolation for third-party code under the applicable policy |
+| Device controller | Local control loops and time-critical safety behavior |
 
-{{< source "src/leapflow/engine/engine.py" "src/leapflow/daemon/" "src/leapflow/platform/event_bus.py" "src/leapflow/learning/media_import.py" "src/leapflow/evolution/" "src/leapflow/llm/base.py" >}}
+Multiple clients may share a daemon while retaining separate workspaces and conversations. Physical control stays on the device-owning node; safety intervention does not wait for a model response.
+
+## Governance and evidence
+
+Actions are bounded by declared effects, scope, risk, and applicable consent. Recovery checks known side effects before replay. Trust records reliability within a specific lifecycle; it does not grant general action authority.
+
+The architecture supports research into improvement through repeated practice. Demonstrating improvement requires a defined task, controlled comparisons, independent outcome checks, and repeated trials. Artifact creation, declared suitability, and observed effectiveness remain separate conclusions.
+
+## Explore a boundary
+
+- [Signals](../signals/) for observation admission and routing.
+- [Context and Memory](../context/) for information selection and retention.
+- [OODA and Execution Depth](../ooda/) for task progression.
+- [Approval and Recovery](../safety/) for consent, failures, and replay.
+- [Hardware Protocols](../../hardware/protocols/) for device and node responsibilities.

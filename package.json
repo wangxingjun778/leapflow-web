@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@10.14.0",
-  "description": "Source-backed LeapFlow documentation, powered by HugoBlox",
+  "description": "Public LeapFlow documentation, powered by HugoBlox",
   "scripts": {
     "dev": "hugo server --disableFastRender",
     "build": "hugo --minify && pnpm run pagefind && pnpm run check",

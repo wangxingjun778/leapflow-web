@@ -1,6 +1,6 @@
 # leapflow-web
 
-Source-backed documentation for [LeapFlow](https://github.com/modelscope/leapflow), built with [HugoBlox](https://hugoblox.com) and published to GitHub Pages.
+Public documentation for [LeapFlow](https://github.com/modelscope/leapflow), built with [HugoBlox](https://hugoblox.com) and published to GitHub Pages.
 
 ## Structure
 
@@ -9,10 +9,8 @@ Source-backed documentation for [LeapFlow](https://github.com/modelscope/leapflo
 | `content/_index.md` | Landing page |
 | `content/docs/` | Quick start, user guide, architecture, hardware, extending, reference, recipes |
 | `content/community/` | Where to report issues and what a good contribution looks like |
-| `data/implementation.yaml` | The LeapFlow version and revision every `source` footer links to |
-| `layouts/shortcodes/source.html` | Implementation-evidence footer; links to the pinned revision |
 | `layouts/shortcodes/diagram.html` | Figure wrapper for `static/diagrams/*.svg` |
-| `scripts/check_site.py` | Post-build link and source-citation check (stdlib only) |
+| `scripts/check_site.py` | Post-build link and disclosure-regression checks (stdlib only) |
 | `.github/workflows/` | Build on PR, deploy to GitHub Pages on push to `main` |
 
 ## Build locally
@@ -29,6 +27,8 @@ Run the build from the repository root; Tailwind resolves `tailwindcss` from the
 
 ## Keeping the docs honest
 
-- Every page ends with a `{{</* source */>}}` footer listing the files that own its claims. When the LeapFlow snapshot moves, update `data/implementation.yaml` and rebuild; the footers re-point automatically.
-- `scripts/check_site.py --source-root ../leapflow` verifies that every cited path exists in a LeapFlow checkout and refuses `temp/` paths.
-- Hardware pages are board-neutral: host, network, and serial details belong in device declarations, not in documentation.
+- Guides describe prerequisites, supported interfaces, expected outcomes, and limitations. Illustrative examples are distinguished from measured results.
+- Public pages omit internal provenance, source-file citations, private local paths, and editorial attribution.
+- `scripts/check_site.py` checks links and disclosure patterns in authored pages and published assets, including feeds, metadata, SVGs, JavaScript, source maps, and decoded Pagefind data. It runs without a runtime checkout; it complements editorial review rather than guaranteeing exhaustive redaction.
+- Inspect incremental output for stale pages and search fragments before publication. A successful rebuild does not necessarily remove artifacts whose filenames have changed.
+- Hardware examples distinguish read-only observation, declaration verification, commissioning, and governed actuation.

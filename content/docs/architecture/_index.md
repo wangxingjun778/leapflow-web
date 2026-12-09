@@ -16,4 +16,4 @@ The architecture is organized around one question: **how does observed evidence 
   {{< card url="evolution/" title="Learning and Evolution" icon="sparkles" >}}
 {{< /cards >}}
 
-The figures and explanations reorganize the repository wiki around current implementation boundaries. A diagram is a map of responsibilities, not a promise that every event takes every step or that a loop achieves a particular frequency.
+Read the system overview first, then follow an observation through context assembly, decision, and execution. Learning and evolution describe separate feedback workflows. The figures map responsibilities rather than a universal event sequence or a measured control frequency.

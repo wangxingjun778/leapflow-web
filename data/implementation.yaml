@@ -1,4 +1,0 @@
-version: 0.9.0+main
-revision: 3b3de9ab92257b6c2be15f9015c3cc9266832e7d
-repository: https://github.com/modelscope/leapflow
-scope: Committed source snapshot aligned with architecture wiki v0.0.3; runtime availability depends on profile, dependencies, devices, and qualification.

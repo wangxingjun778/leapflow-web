@@ -133,7 +133,7 @@ jobs:
           pnpm run pagefind || npx pagefind --site "public"
         fi
 
-    - name: Check internal links
+    - name: Check links and public disclosure regressions
       run: |
         if [ -f "scripts/check_site.py" ]; then
           python3 scripts/check_site.py public --base-path "${{ steps.base.outputs.base }}"

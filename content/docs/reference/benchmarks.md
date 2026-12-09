@@ -1,48 +1,56 @@
 ---
-title: Benchmarks and LeapSpace
+title: Evaluation and Sandboxed Workflows
 weight: 4
 ---
 
-`src/benchmarks` is a standalone qualification suite and `src/leapspace` is an optional sandboxed app environment. Both ship in the distribution but keep their own boundaries.
+Use benchmark evaluation to measure behavior against a defined scenario. Use LeapSpace when a desktop task needs an isolated app environment. Both help collect evidence under controlled conditions; physical execution requires separate workcell qualification.
 
-## `leap-bench`
+## Prepare an evaluation
 
-The suite measures LeapFlow against declared scenarios, records evidence, and evaluates readiness gates. It does not tune the runtime.
+Define the task, allowed inputs and actions, initial conditions, success criteria, and intervention policy. Record the installed runtime and model configuration. Keep sensitive content out of evaluation artifacts you intend to share.
 
-| Subcommand | Purpose |
-|---|---|
-| `list` | Benchmarks and adapters |
-| `doctor` | Environment readiness |
-| `run` | Execute a benchmark (per-benchmark subcommands) |
-| `resume` | Continue an interrupted run |
-| `report` | Summarize a result JSON |
-| `gate` | Evaluate readiness gates |
-
-| Module | Role |
-|---|---|
-| `manifest.py`, `manifests/` | Declared scenarios and their expectations |
-| `registry.py`, `adapters/` | Adapter discovery; external adapters appear behind a Protocol |
-| `runner.py`, `runtime.py` | Execution and the runtime under test |
-| `metrics.py`, `evidence.py` | Measurements and durable evidence |
-| `gates.py` | Readiness gates; a failed gate is a result, not a crash |
-| `profiles.py`, `doctor.py` | Experiment profiles and environment checks |
-| `native/` | Native (non-text) scenarios |
-| `models.py`, `protocol.py` | Value types and the adapter contract |
-
-Install with the `benchmark` extra (`gymnasium`, `numpy`, `pyarrow`). Experiment control planes — environment sources, fault injection, harness adapters — are plugins that drive production seams; they never register tools or impersonate approval, and synthetic signals are enabled only in an experiment profile.
-
-## LeapSpace (`leapspace` extra)
-
-`leapspace.app_space` is a CUA-sandbox app environment and evaluation harness: `harness.py`, `actor.py`, `apps/`, `tasks/`, `host_rpc.py`, `signal.py`, `event_view.py`, `action_lint.py`. Its PyQt6 / cua-sandbox stack is opt-in:
+The benchmark commands require the optional `benchmark` dependencies:
 
 ```bash
-pip install 'leapflow[leapspace]'   # or: make space-sync
+python -m pip install 'leapflow[benchmark]'
+leap-bench --help
+leap-bench list
+leap-bench doctor
 ```
 
-`cua-sandbox` supports Python 3.11–3.13 only, so that dependency is marker-gated. LeapSpace emits signals into the same perception pipeline (`perception/leapspace_source.py`); it is not a side channel.
+Inspect the selected scenario's help before running it. A scenario may require external data, a model service, or a device environment.
 
-## Qualification is separate from execution
+## Benchmark workflow
 
-A benchmark pass, a skill's successful run, or a policy producing action chunks each means only what that layer measures. Deployment, native, and embodiment qualification are separate evidence, reviewed by a person.
+| Command | Purpose |
+|---|---|
+| `list` | Discover scenarios and adapters |
+| `doctor` | Inspect environment readiness |
+| `run` | Execute a selected scenario |
+| `resume` | Continue an interrupted evaluation |
+| `report` | Summarize a saved result |
+| `gate` | Compare results with readiness criteria |
 
-{{< source "src/benchmarks/" "src/leapspace/" "tests/benchmarks/" "pyproject.toml" >}}
+A failed readiness gate is an evaluation outcome. Retain it with the underlying measurements so that a missing dependency, an incomplete attempt, and a task failure remain distinguishable.
+
+## Interpret the evidence
+
+Report the evaluation domain and criteria alongside the result. Separate task completion, intervention rate, side effects, latency, and model cost when those measures are available. Repeat trials and include changed conditions before drawing conclusions about reliability or transfer.
+
+Benchmark results describe the tested configuration. They do not automatically tune the runtime, authorize actions, or establish readiness for a different environment.
+
+## LeapSpace
+
+LeapSpace provides an optional sandboxed app environment for desktop-task evaluation:
+
+```bash
+python -m pip install 'leapflow[leapspace]'
+```
+
+Its CUA sandbox dependency requires Python 3.11–3.13. Review the environment's available applications and task permissions before use. Sandboxed observations enter the same admission and decision boundaries as other sources; sandboxing does not grant authority over unrelated host resources.
+
+## Physical qualification
+
+A policy response, a successful node skill, and a benchmark result answer different questions. Validate serving compatibility, deployment behavior, and the physical embodiment separately. Before motion, confirm device commissioning, calibration, current observations, and applicable consent.
+
+See [Robot Policies](../../hardware/policies/) and [Validation and Change Management](../development/) for the next stage.

@@ -8,14 +8,14 @@
 <g font-size="18" font-weight="600"><text x="170" y="101">Virtual signals</text><text x="480" y="101">Physical signals</text><text x="790" y="101">Human signals</text></g>
 <g font-size="14"><text x="170" y="126">OS · apps · web · IM</text><text x="480" y="126">Cameras · arms · instruments</text><text x="790" y="126">Instructions · demos · consent</text></g>
 <g fill="#ccfbf1" stroke="#5eead4"><rect x="140" y="195" width="680" height="75" rx="12"/><rect x="140" y="310" width="680" height="90" rx="12"/></g>
-<text x="480" y="225" font-size="18" font-weight="600">Normalize · admit · route</text><text x="480" y="251" font-size="14">EventBus · privacy · scoped RECORD admission · consumer-specific SNR</text>
-<text x="480" y="340" font-size="18" font-weight="600">Context and memory</text><text x="480" y="367" font-size="14">Filter → compress → store → retrieve → assemble</text><text x="480" y="388" font-size="13">Smallest sufficient disclosure · byte-stable provider-cache prefix</text>
+<text x="480" y="225" font-size="18" font-weight="600">Normalize · admit · route</text><text x="480" y="251" font-size="14">Privacy · scope · classification · relevance</text>
+<text x="480" y="340" font-size="18" font-weight="600">Context and memory</text><text x="480" y="367" font-size="14">Filter → compress → store → retrieve → assemble</text><text x="480" y="388" font-size="13">Task-relevant context · stable cache prefixes</text>
 <rect x="140" y="440" width="680" height="75" rx="12" fill="#0f766e"/>
 <text x="480" y="470" font-size="19" font-weight="600" fill="#fff">Session OODA engine</text><text x="480" y="496" font-size="14" fill="#ccfbf1">Observe → Orient → Decide → Act · approval · bounded recovery</text>
 <rect x="40" y="560" width="420" height="95" rx="12" fill="#fef3c7" stroke="#fcd34d"/>
 <text x="250" y="591" font-size="18" font-weight="600">Action surfaces</text><text x="250" y="618" font-size="14">Tools · skills · plugins · gateway</text><text x="250" y="642" font-size="14">HCP / LHP → node-local skill and device</text>
 <rect x="500" y="560" width="420" height="95" rx="12" fill="#ede9fe" stroke="#c4b5fd"/>
-<text x="710" y="591" font-size="18" font-weight="600">Outcome evidence</text><text x="710" y="618" font-size="14">Distillation · trust · world-model verdicts</text><text x="710" y="642" font-size="14">Resolution-first governed evolution</text>
+<text x="710" y="591" font-size="18" font-weight="600">Outcome evidence</text><text x="710" y="618" font-size="14">Reviewed learning · reliability · effect checks</text><text x="710" y="642" font-size="14">Resolution-first governed evolution</text>
 <text x="480" y="689" font-size="12" fill="#64748b">Responsibility map, not a universal sequential call chain or real-time guarantee.</text>
 </g>
 <g stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M170 145V173H480V192"/><path d="M480 145V192"/><path d="M790 145V173H480"/><path d="M480 270V306"/><path d="M480 400V436"/><path d="M350 515V538H250V556"/><path d="M460 607H496"/><path d="M920 607H938V350H824" stroke-dasharray="6 5"/></g>

@@ -11,7 +11,7 @@ This first run uses chat and coding tools without live desktop control or hardwa
 - An OpenAI-compatible model endpoint, or a separately configured native Anthropic endpoint.
 - A model that supports the tool-calling behavior required by your task.
 
-The project is alpha software. For features described against current `main`, use the matching source revision; a published package may lag this snapshot.
+LeapFlow is alpha software. Inspect `leap --help` after installation to confirm the commands available in your release.
 
 {{% steps %}}
 
@@ -84,6 +84,8 @@ Chat and interactive mode use a profile-owned `leapd` by default. For an isolate
 leap --no-daemon --mock-host "Explain the project structure without changing anything."
 ```
 
+The first task should produce a repository summary without local changes. Use `/status` to check the active session and `/usage` to inspect model usage; neither a fluent answer nor a successful connection proves that the requested boundaries were respected. Inspect your workspace for unexpected changes.
+
 Exiting the TUI is different from stopping the daemon. See [Sessions and leapd](../guide/sessions/).
 
 {{% /steps %}}
@@ -95,5 +97,3 @@ Exiting the TUI is different from stopping the daemon. See [Sessions and leapd](
 - [Teach and reuse skills](../guide/skills/) for demonstrations.
 - [Hardware onboarding](../hardware/onboarding/) before connecting actuators.
 - [Troubleshooting](../guide/troubleshooting/) if initialization or model access fails.
-
-{{< source "pyproject.toml" "src/leapflow/cli/cli.py" "src/leapflow/cli/commands/config.py" >}}

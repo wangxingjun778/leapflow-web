@@ -3,7 +3,7 @@ title: Configuration and Secrets
 weight: 3
 ---
 
-Configuration is managed through `ConfigService`. Prefer its CLI/TUI surface over guessing fields or editing runtime-managed files.
+Use configuration commands to inspect effective values, choose a scope, and learn whether a change requires a restart. This avoids saving a setting in a location that does not control the active runtime.
 
 ## Inspect effective values and ownership
 
@@ -49,7 +49,7 @@ Do not commit credentials, private keys, or local evidence into a workspace conf
 | `hardware.enabled` | `true`; passive enumeration does not authorize sensitive capture or writes |
 | `tools.terminal_session_enabled` | `false`; persistent terminal sessions are opt-in |
 
-Defaults can change. Read the installed field registry rather than copying these numbers into unrelated deployments. The older README/wiki's fixed memory-budget descriptions are not the current default.
+Defaults can change between releases. Inspect the installed field descriptions and set model limits to values supported by your provider.
 
 ## Model credentials
 
@@ -69,8 +69,6 @@ With no value argument, the command prompts securely. `secret get` does not reve
 
 ## Reload behavior
 
-Inside the TUI, use the same arguments after `/config`. Some fields hot-reload; others require rebuilding daemon-owned objects. The field description is authoritative. A saved setting and successful runtime publication are distinct states, especially for specialist toggles.
+Inside the TUI, use the same arguments after `/config`. Some fields apply immediately; others require a daemon restart. Check the field description, then confirm the active value and service status. Saving a setting does not by itself confirm that a running service has adopted it.
 
 Device and workcell YAML are hardware declarations, not ordinary engine settings. Validate them, then use the governed reload path; editing a file alone does not update a running workcell.
-
-{{< source "src/leapflow/config.py" "src/leapflow/config_loader.py" "src/leapflow/config_service.py" "src/leapflow/layout.py" >}}

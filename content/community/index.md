@@ -7,36 +7,31 @@ LeapFlow is alpha software developed in the open. The quickest route to a useful
 ## Where to go
 
 {{< cards >}}
-  {{< card url="https://github.com/modelscope/leapflow" title="Source repository ↗" icon="code-bracket" subtitle="Code, releases, and the revision this documentation tracks" >}}
+  {{< card url="https://github.com/modelscope/leapflow" title="Source repository ↗" icon="code-bracket" subtitle="Public project, releases, and installation information" >}}
   {{< card url="https://github.com/modelscope/leapflow/issues" title="Issues ↗" icon="exclamation-triangle" subtitle="Defects with reproduction steps and environment" >}}
-  {{< card url="https://github.com/modelscope/leapflow/pulls" title="Pull requests ↗" icon="git-pull-request" subtitle="Changes that follow the architecture contracts and verification gate" >}}
-  {{< card url="../docs/reference/development/" title="Contributing guide" icon="wrench" subtitle="Setup, test layers, and the conventions a change must respect" >}}
+  {{< card url="https://github.com/modelscope/leapflow/pulls" title="Pull requests ↗" icon="git-pull-request" subtitle="Focused improvements with reproducible validation" >}}
+  {{< card url="../docs/reference/development/" title="Validation guide" icon="wrench" subtitle="Scope a change, evaluate outcomes, and prepare rollback" >}}
 {{< /cards >}}
 
 ## Report a defect
 
 1. Run the bounded snapshot: `leap doctor`, `leap config sources`, `leap daemon status`, and `/status` in the affected session.
 2. Record the LeapFlow version and revision (`pip show leapflow`, or the git commit for a source checkout).
-3. Describe the expected and observed behaviour, and whether anything was modified on disk or on a device.
+3. Describe the expected and observed behavior, and whether anything was modified on disk or on a device.
 4. Redact tokens, access URLs, user content, and private hardware identifiers.
 
-A cross-session leak — one TUI showing another's context figures or session id — is a release blocker; report it with the workspace layout of both clients.
+For a session-isolation issue, describe both clients' workspaces, profiles, and expected conversation identities without including private conversation content.
 
 ## What a good contribution looks like
 
-- A capability arrives behind an existing Protocol, with a test in the layer that owns its boundary.
-- Failures are `FailureEnvelope` values; recovery entry points log with `exc_info`.
-- Documentation here cites the file that owns each claim (`{{</* source */>}}` footers) and keeps hardware examples board-neutral.
-- No artifact is left behind: a change restores the configuration it touched and removes any temporary grant, backup, or scaffold.
+- State the user-visible problem and the smallest change that addresses it.
+- Include reproducible checks for the affected workflow and adjacent behavior.
+- Keep credentials, private datasets, local paths, and internal development records out of public reports.
+- For hardware, distinguish declaration checks, observation, and controlled actuation.
+- Restore temporary configuration and grants after validation.
 
-## Documentation
+## Improve a guide
 
-This site is built from `leapflow-web` with HugoBlox. Content lives in `content/docs`; `data/implementation.yaml` pins the source revision the `source` footers point at. To build locally:
+Identify the reader's goal, prerequisites, commands, expected results, and limitations. Prefer a small reproducible example to a broad feature claim. Separate illustrative scenarios from measured outcomes, and retain established page URLs when reorganizing a guide.
 
-```bash
-pnpm install
-pnpm run dev      # local server
-pnpm run build    # hugo --minify, pagefind, link check
-```
-
-{{< source "AGENTS.md" ".github/workflows/ci.yaml" >}}
+A guide should be self-contained, with clear explanations of supported behavior, usable examples, and explicit limits.

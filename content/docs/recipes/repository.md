@@ -5,9 +5,13 @@ weight: 1
 
 **Goal:** understand an unfamiliar codebase and produce a written summary without modifying files or running external actions.
 
-## Scope the request
+## Prerequisites
 
-State the boundary in the request itself. Approval prompts exist for mutations; a clearly read-only request keeps the turn inside that boundary and avoids paying attention on gates you do not need.
+Use a repository you are authorized to inspect and a configured primary model. Confirm that the repository content may be sent to that endpoint. The workflow uses model inference but requests no additional outbound actions.
+
+## Start the investigation
+
+State the requested output and read-only boundary explicitly:
 
 ```bash
 cd ~/work/some-repo
@@ -15,16 +19,16 @@ leap --mock-host
 ```
 
 ```text
-Summarize the architecture of this repository. Read files only. Do not edit, create, or delete anything, do not run shell commands that change state, and do not call external services. Cite the files you relied on.
+Summarize this repository's responsibilities, entry points, and dependencies. Read files only. Do not edit, create, or delete files, run state-changing commands, or invoke additional external services. Separate confirmed behavior from questions that need further investigation.
 ```
 
-`--mock-host` keeps the desktop-control backend out of the loop so the run depends only on chat and file tools. Drop it once you want the agent to observe your desktop.
+`--mock-host` replaces desktop operations. It does not mock the model, disable coding tools, or sandbox shell commands. The request constrains the intended workflow; inspect any proposed action and decline changes outside that scope.
 
 ## What to expect
 
-- Discovery tools (`self_describe`, `tool_search`, `tool_describe`) are exposed first under demand-driven admission; the agent activates the exact read tools it needs within the turn.
-- `/status` shows the session's model, context usage, and platform; `/usage` shows token usage including cache hit rates. A second TUI in another workspace reports only its own figures.
-- If the agent reaches for a mutating tool, you get an approval prompt describing exactly what would change. Decline it; the turn continues with the refusal recorded.
+- A summary organized by responsibilities, entry points, dependencies, and unresolved questions.
+- `/status` reports this session's model, context usage, and platform; `/usage` reports token usage and cache metrics.
+- Local files should remain unchanged. Approval behavior depends on action metadata and active policy, so do not rely on an expected prompt as the only check.
 
 ## Follow up in the same session
 
@@ -36,12 +40,10 @@ leap --resume SESSION_ID
 Which module owns request authentication? Compare it with how errors are classified.
 ```
 
-The session keeps the tools it already used disclosed, so follow-up turns skip the discovery round trip. Checkpoints list recent file snapshots (`/checkpoint`) — for a read-only run that list should stay empty; if it does not, something wrote.
+Resume from the original workspace. Compare the follow-up answer with the initial summary and resolve inconsistencies. Check the workspace diff and newly created files; an empty checkpoint list alone does not prove that no tool changed state.
 
 ## Close out
 
-- `/session pin` keeps a useful investigation at the top of the list.
-- `/session archive` hides a finished one from the default listing.
+- `/session pin SESSION_ID` keeps the investigation at the top of the list.
+- `/session archive SESSION_ID` removes a finished conversation from the default listing.
 - Do not paste API keys or private paths into the transcript you share.
-
-{{< source "src/leapflow/cli/cli.py" "src/leapflow/cli/commands/registry.py" "src/leapflow/tools/" >}}

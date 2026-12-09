@@ -3,17 +3,27 @@ title: Observe a Workcell Before Motion
 weight: 3
 ---
 
-**Goal:** confirm that every device in a workcell is declared, verified, readable, and fresh — without issuing a single write.
+**Goal:** inspect device declarations, connectivity, and observation freshness before considering motion. This workflow issues no actuator writes and does not perform commissioning.
 
-## Inspect declarations offline
+## Prerequisites
+
+Use an onboarded host and node, device declarations for the intended workcell, and authorization for any sensitive camera observations. Replace example identifiers and channel names with values from your device description.
+
+## Validate declarations offline
 
 ```bash
-leap hw validate path/to/device.yaml     # schema check, nothing is loaded
-leap hw list --json                      # admitted devices
-leap hw describe arm_1                   # full reference: channels, units, interlocks, provenance
+leap hw validate path/to/device.yaml
+leap hw validate --workcells
 ```
 
-`validate` refuses unknown fields rather than ignoring them. Fix declaration problems here, before any process touches the device.
+`validate` checks schemas without connecting to devices. Resolve unknown fields, missing roles, and declaration mismatches before live inspection.
+
+```bash
+leap hw list --json
+leap hw describe arm_1
+```
+
+The listing should contain the expected device with its declared channels, units, and operating limits. A missing device requires investigation of admission and connectivity; it is not proof that the hardware is absent.
 
 ## Check reachability and health
 
@@ -31,24 +41,26 @@ leap hw read arm_1 joint.j1.position     # one channel
 leap board
 ```
 
-Inside LeapBoard, `/board devices` lists the peripherals LeapFlow can see and `/board device <id>` opens one device's page with previews for each declared channel. `/board rescan` picks up a hot-plug. A device that is physically present but absent from the list has no matching declaration or provider; that is a declaration gap, not a board bug.
+In the TUI, `/board devices` lists discovered peripherals and `/board device DEVICE_ID` opens a device view. `/board rescan` requests rediscovery. Opening a camera preview is a separate sensitive observation and follows its consent and lease requirements.
 
 ## Confirm the gates before you ask for motion
 
 | Gate | How to read it |
 |---|---|
-| Declaration verified | `leap hw verify arm_1` succeeds; the digest recorded at commissioning matches |
-| Write mode | Device or workcell `write_mode`; `permit_required` is the default |
-| Permit issuer | Node startup log names the public key it trusts; `leap hw permit-key` generates a pair |
-| Readiness preconditions | Declared on the device; an unmet precondition refuses the plan, not the run |
-| Frames and calibration | `calib.*` skills report residuals; an uncalibrated frame keeps perception skills in refusal |
+| Declaration verified | Inspect the recorded operator confirmation and declaration digest; verification and commissioning are separate |
+| Write mode | Inspect the owning node's mode: `permit_required`, `observe_only`, or explicitly selected `trusted_v1` |
+| Permit issuer | In permit-required mode, confirm that the node trusts the host's signing public key |
+| Readiness | Inspect declared preconditions and current observations; checks may apply during planning and execution |
+| Frames and calibration | Confirm that the frames needed by the selected skill are valid with sufficient measured accuracy |
 
 ## Ask for a plan, not a motion
 
-Perception and survey skills (`perceive.*`, `survey`) are `EFFECT_READ`: they may run under the normal lease and freshness checks without a motion permit. Ask for those first and look at the scene before any `grasp.*` or `motion.sequence` request. When you do request motion, the host returns a plan with a digest; approving the digest approves exactly that plan.
+Select an installed read-only skill and inspect its declared effect. For example, request `perceive.snapshot` or `perceive.locate` where the camera, detector, and calibration are ready. Read-only execution still respects leases, freshness, and sensitive-capture consent.
 
-## Stop
+The expected output is current evidence with timestamps and, where applicable, valid frame coordinates. It should report missing evidence rather than infer a current scene from a historical image. A motion plan is a separate request and requires the applicable review and execution authority.
 
-`leap hw estop <device>` holds actuators under power and never requires approval. `leap hw stop` performs the declared halt. Know which one your device supports before the first write — `describe` lists it.
+## Finish and interpret the result
 
-{{< source "src/leapflow/cli/commands/hardware.py" "src/leapflow/hardware/skills/protocol.py" "src/leapflow/hardware/skills/builtin/" "src/leapflow/dashboard/" >}}
+Successful observation establishes connectivity and current evidence, not physical readiness for every task. It does not commission a write, certify a grasp, or authorize motion. Close temporary previews and restore any sampling settings changed for diagnosis.
+
+Know the intervention path before a later actuating task: `leap hw estop DEVICE_ID` invokes a halt without an approval prompt; `leap hw stop` shuts down the local node service. Neither command is equivalent to verified power-off. See [deployment shutdown behavior](../../hardware/deployment/).

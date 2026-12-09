@@ -3,54 +3,45 @@ title: Signal Boundary
 weight: 2
 ---
 
-A bespoke ingestion path is a design failure. Every event source must enter as a typed signal through the same boundary, where it is normalized, admitted, and routed before it can influence a decision.
+Signals connect messages, desktop activity, device measurements, and demonstrations to the current task. Admission establishes source, time, scope, and privacy conditions before an observation can influence a decision.
 
-## Common metadata, independent payloads
+## Shared metadata, distinct evidence
 
-`SystemEvent` provides a common index through `source`, `event_type`, `timestamp`, and `priority`. Its payload can carry semantic actions, derived observations, or evidence references; raw images and high-rate measurements remain owned by their domain objects.
+An observation carries source identity, event type, timestamp, and priority. Its content remains appropriate to the domain:
 
-- `InteractionSignal` and `Keyframe` link interactions to visual time anchors.
-- `Frameset` and `ImagePlane` represent capture cycles and image planes.
-- `Reading` preserves value, unit, quality, and sequence; `Channel` declares representation, rate, and operating limits.
-- Wall-clock time supports cross-source records and audit. Monotonic time measures local intervals and freshness; it is not compared directly across processes.
+- Messages preserve conversation context and semantic actions.
+- Images preserve capture cycles, image planes, and relevant interaction anchors.
+- Measurements preserve value, unit, quality, and sequence.
+- Device declarations describe representation, rates, and operating bounds.
 
-## Source kinds
-
-| Kind | Implementation | Constraint |
-|---|---|---|
-| Resource-holding sources | `perception/active_sources/` | Must implement `ActiveSignalSource`; connections and background tasks register with `EffectScope` and release LIFO on unload |
-| Stateless transforms | `perception/signal_source.py` | Pure functions `(event_type, payload, ctx) → InteractionSignal`; no lifecycle |
-| IM platforms | `gateway/connectors/` → `BackendEvent` | Vendor SDKs stay in `adapters/`, `normalizers/`, `validators/<platform>.py` |
-| Physical devices | `hardware/drivers/` | Vendor SDKs load lazily in the process that owns the device |
-| Human | `recording/`, TUI input, IM messages | Recording is non-intrusive: events in scope are retained and suspicious noise annotated, not dropped at capture |
-
-## Normalization
-
-`EventNormalizer` maps a raw platform event to a `SystemEvent`: event type, priority (`CRITICAL`/`HIGH`/`NORMAL`/`LOW`/`DEFERRED`), semantic action, and source. Producer-supplied canonical types (`gateway.`, `daemon.`, `hw.` prefixes) skip re-normalization but not privacy or admission checks. Unmappable events become `internal.unmapped`.
+Wall-clock timestamps support cross-source records. Monotonic time supports local intervals and freshness checks; values from separate processes cannot be directly compared as a shared clock.
 
 ## Admission and routing
 
-Different mechanisms apply at different boundaries rather than as one fixed filter chain:
+| Evidence or event | Route | Consequence |
+|---|---|---|
+| Task-relevant message or callback | Classified decision input | May activate reasoning within its permitted scope |
+| Display or monitoring update | Filtered presentation | Can update a view without starting a model call |
+| Time-critical hardware condition | Local safety handling | Intervention remains close to the device |
+| Private recording observation | Scoped retention | No broadcast, global memory promotion, or automatic reasoning turn |
+| Ignored or refused input | Recorded classification outcome | The reason remains distinguishable from an absent event |
 
-| Boundary | Behavior |
-|---|---|
-| `EventBus.emit()` | Normalize → configurable privacy admission → memory, subscribers, batch consumers. Memory dedup window is 2 s keyed on `event_type:source`; it does not block subscribers from duplicates |
-| Monitor, watch, LeapBoard | `SignalNoiseGate` filters display and wakeups by path, suffix, and burst; it is not a global EventBus dropper |
-| Hardware-derived events | `HardwareEventClass` separates `REFLEX` (fast safety), `DELIBERATIVE` (decision), and `RECORD` (recording). Raw high-rate readings do not enter `SignalBuffer` or the causal graph directly |
-| Private RECORD observations | `EventBus.admit_record()` reuses normalization and privacy, then applies noise gating, scoped dedup, and metadata validation. It returns a `RecordAdmission` without broadcasting, entering global memory, or triggering an LLM |
+Normalization, privacy checks, noise filtering, and deduplication apply at their respective boundaries. A display filter does not determine which raw evidence was captured, and a retained private record does not become a public event.
 
-A `RecordScope` must carry profile, workspace, and session. Image bytes stay in the caller's short-term cache; only metadata crosses the admission boundary.
+## Scope and storage
 
-## Storage and anchoring
+Private records are associated with a profile, workspace, and session. Raw image data remains in its owned evidence store or short-term cache; shared metadata links the observation to the appropriate evidence.
 
-- `EventBus` → episodic and working memory → promotion to semantic memory.
-- `SignalBuffer` accumulates lightweight time anchors (click coordinates, app switches, clipboard) between frame captures and binds them to a `Keyframe` when drained, so a vision model knows what happened between frames.
-- `FrameHub` shares bounded capture frames. Synchronization follows the declared capture capability; arbitrary cameras are not guaranteed to be strictly synchronized. Remote capture stays on the device node.
-- In perception-learning paths, `CausalFusionPipeline` associates triggers, responses, and outcomes with frame references and confidence. Inferred relations still require semantic and evidence checks.
-- DuckDB holds sessions, trajectories, skill index, evolution, and plugin state. Device declarations, skill files, episode artifacts, and short-term image caches each have their own home.
+Admitted events can support episodic and working memory, with selected knowledge retained longer. Recording artifacts, skill documents, device declarations, and image caches have separate retention responsibilities.
 
-## Inbound classification
+## Time and visual anchoring
 
-Platform events are classified before activation. Message and callback events may enter Decide. Signal and lifecycle events are stored or routed without an LLM call by default. Ignored events — self-messages, duplicates, blocked scopes — are explicit outcomes, not silent drops.
+Interaction anchors connect actions such as clicks or application switches to captured frames. Bounded frame sharing preserves capture readiness and health information. Synchronization depends on the declared capture capability; unrelated cameras are not assumed to share a synchronized clock.
 
-{{< source "src/leapflow/platform/normalizer.py" "src/leapflow/platform/event_bus.py" "src/leapflow/domain/events.py" "src/leapflow/monitor/signal_noise.py" "src/leapflow/gateway/event_bridge.py" "src/leapflow/perception/signals.py" "src/leapflow/hardware/vision/frames.py" "src/leapflow/causal/pipeline.py" >}}
+Inferred causal relations need semantic and evidence checks. A frame reference can identify an observation without establishing what caused the observed change.
+
+## What to inspect
+
+Before using an observation for a task, confirm its source, scope, age, quality, and coverage. For physical work, use fresh observations that match the current workcell and operation.
+
+See [Observe a Workcell](../../recipes/observe-workcell/) for a read-only workflow and [Signals and Gateways](../../extending/signals-and-gateways/) for adding sources.

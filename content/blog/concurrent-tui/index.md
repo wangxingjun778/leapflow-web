@@ -1,6 +1,6 @@
 ---
-title: 'Two terminals, one daemon: why session identity belongs to the client'
-summary: 'How a second TUI in another workspace ended up wearing the first one''s session id, and the rule that makes it impossible to repeat.'
+title: 'Two terminals, one daemon: preserving conversation identity'
+summary: 'How shared runtime infrastructure supports concurrent workspaces while preserving each conversation, its context, and its task state.'
 date: '2026-11-26'
 authors: [LeapFlow Team]
 categories: [Engineering]
@@ -10,49 +10,50 @@ cover:
   alt: 'Abstract signal streams splitting into isolated channels'
 ---
 
-Several TUIs in different workspaces sharing one `leapd` and one profile is a normal way to use LeapFlow, not an edge case. So when a change touches session routing, `status()`, stream metadata, or the client lease, it is not verified until two instances have been exercised side by side. One instance degrading another is a release blocker.
+A shared daemon can reduce duplicated services without combining the conversations that use them. For an agent runtime, this separation includes more than message history: task scope, workspace, context usage, pending actions, and approvals must remain associated with the originating session.
 
-This post describes one such incident and the rule it left behind.
+LeapFlow supports multiple terminal clients in different workspaces using one profile-owned `leapd`. This article explains the identity boundaries that make that arrangement useful and the checks an operator can use to evaluate it.
 
-## The symptom
+## Shared services, separate conversations
 
-A user opened a second TUI in a second workspace. Every turn was rejected with a workspace mismatch, and the advice attached to the rejection — "start a fresh session" — could not possibly work. A fresh client re-adopted the same session id on its first status poll.
+Consider two terminals inspecting different repositories. They may use the same model credentials and daemon process, while each conversation concerns a different workspace. A status request from either terminal must describe that terminal's session. The daemon's most recent activity is insufficient to identify the caller.
 
-The cause was a daemon that answered the question "what session is this?" with "whichever session was most recently active," regardless of which client asked or which workspace it was in. A second TUI asked for status, received the first client's session, and adopted it as its own.
+| Shared by a profile | Bound to a conversation |
+|---|---|
+| Model configuration and credentials | Session identity and history |
+| Daemon and common services | Workspace and task scope |
+| Available capability catalog | Context usage, active turn, and pending approvals |
 
-## Why the usual fixes fail
+Aggregate dashboards can summarize multiple sessions, provided they identify the view as aggregate. A client-specific display needs the corresponding session's state.
 
-The tempting fix is to make the error message better. It is also the wrong layer: no message can rescue a client that has already been handed someone else's identity. The right fix is to make the handoff impossible.
+## Workspace binding
 
-That led to two rules that now govern the whole surface.
+A conversation binds to the workspace of its first request. Explicit resume reopens that identity; it does not transfer the conversation to a different repository.
 
-### Session identity belongs to the client that created it
+```bash
+leap --resume SESSION_ID
+```
 
-A `session_id` is the client's own identity, not shared daemon state. Concretely: every RPC that returns session-scoped state — `status()`, stream chunk metadata, history, analysis — takes the caller's `session_id` and resolves *that* session. When the caller names none, the reply carries no session identity and no per-session figures, rather than a substitute.
+Run this command from the original workspace. If the task belongs in another workspace, start a separate conversation there. This preserves the relationship between the task, its evidence, and the files it can affect.
 
-On the client side the rule is symmetric. A client accepts a reported session id only when it matches its own, or when it has none yet (first assignment, or an explicit `--resume`).
+## Status is part of the isolation boundary
 
-### Cross-session fallbacks must be named for what they do
+Session-specific status, history, usage, and streamed output belong to the active conversation. If a request names no conversation, substituting another client's identity would provide misleading state.
 
-A resolver that answers "most recently active anywhere" is still valid for genuinely aggregate views, such as a dashboard summarizing all activity. But its name has to say so: `most_recent_any_client()`. A friendly name like "the current session" invites exactly the misuse that leaked one client's identity to another, and no code path that describes one caller may use it.
+A model or context change must also be reflected in ordinary session reporting. The displayed value should describe the executing conversation, including after reconnect or resume. A visually plausible status bar can still be incorrect if it reports another session's measurements.
 
-## Workspace binding is part of session identity
+## Evaluate concurrent use
 
-A session is bound to the workspace of its first request (`SessionRegistry.acquire`), and reuse from another workspace is refused with a `WorkspaceMismatchError`. Because correct clients cannot trigger this, a mismatch means one of two things:
+1. Open two terminal clients in separate workspaces under one profile.
+2. Run different read-only prompts so that their histories are distinguishable.
+3. Inspect `/status`, `/usage`, and `/session` in each client.
+4. Confirm that task state and context figures remain associated with the correct conversation.
+5. Reconnect or resume from the original workspace and confirm the same boundary.
 
-- an explicit `--resume` into another workspace — the only legitimate cause, and what the message must name; or
-- a defect — never something to tell the user to work around.
+A shared daemon restart can interrupt both clients. Coordinate active work before service changes. If a fresh client unexpectedly receives another conversation's state, retain redacted diagnostics and report the isolation failure.
 
-That reframing matters. The original error message treated a defect as a user problem and sent the user down a path that could not succeed.
+## A practical separation of concerns
 
-## Push, don't infer
+Sharing infrastructure is compatible with isolated reasoning when identity accompanies every session-specific operation. Workspace binding gives that identity a concrete resource boundary, and accurate reporting makes the boundary inspectable.
 
-A daemon-mode TUI is a separate process. It seeds model, context length, and usage at startup, and can only learn about later changes from metadata the daemon returns. Any runtime value the status bar renders must travel on ordinary status and stream metadata — and on the mutation payload for command RPCs. A one-off change notification is not enough, because change detection can legitimately skip it.
-
-The same principle applies in the other direction: when a value is *produced* by a specific engine, pass that engine explicitly rather than re-resolving it. Reading the template engine — `ctx.engine` — silently yields zeros, which is invisible in review and showed up as an empty LeapBoard and a status bar frozen at `0/<limit>`.
-
-## What we check now
-
-The concurrent-workspace tests run two clients in two workspaces against one daemon and assert that each sees only its own session, conversation, context usage, and turn state. The test is part of the regular suite, not a nightly job, because the failure mode is silent: everything looks fine until a second window opens.
-
-{{< source "tests/test_concurrent_workspace_governance.py" "AGENTS.md" >}}
+See [Sessions and leapd](../../docs/guide/sessions/) for runtime modes, resume, and daemon management.

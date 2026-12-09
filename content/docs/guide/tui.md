@@ -3,7 +3,7 @@ title: TUI and Task Control
 weight: 2
 ---
 
-`leap` opens the primary interactive interface. Streaming responses, approvals, queued input, context usage, and session history share one prompt owner.
+`leap` opens the interactive terminal interface. Use it to inspect available tools, submit tasks, review approvals, and manage queued work while responses stream.
 
 ## Inspect before acting
 
@@ -35,7 +35,7 @@ Use `/config` to inspect or mutate supported settings. `/model MODEL_NAME` switc
 
 `/pause` is not a physical emergency stop, and cancellation is not proof that an external effect did not occur. If a send, file operation, or motion was already committed, inspect the result before repeating it.
 
-The draft viewport limits visible rows, not input data. Long input should remain editable and scrollable while responses stream. Native IME composition is distinct from the committed draft buffer.
+Long drafts remain editable and scrollable while responses stream. The visible input area is bounded without truncating the submitted task.
 
 ## Side questions and checkpoints
 
@@ -68,5 +68,3 @@ Use `/teach start`, `/teach pause`, `/teach resume`, and `/teach stop`. Bare `/p
 ## Exit and persistence
 
 `/exit` quits the client. Use [Sessions and leapd](../sessions/) to understand saved conversation identity, reconnect behavior, and daemon lifetime.
-
-{{< source "src/leapflow/cli/commands/registry.py" "src/leapflow/cli/tui_app/app.py" "src/leapflow/cli/tui_app/input.py" >}}

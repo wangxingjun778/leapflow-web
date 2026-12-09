@@ -3,7 +3,7 @@ title: Signal and Gateway Extensions
 weight: 3
 ---
 
-Every event source — IM, OS events, clipboard, web, cameras, instruments — enters through one pipeline: normalize to a typed signal, filter for SNR, gate for privacy and safety, then route. A source that reaches the OODA loop by another path is a design failure. This page covers the two seams an external event source uses.
+A signal extension supplies observations without creating a separate route to reasoning or memory. Choose a stateless transform for delivered events, or an active source for a connection that owns ongoing observation. Both use shared admission and scope controls; domain-specific processing remains appropriate for images, messages, and measurements.
 
 ## SignalSource: stateless transform
 
@@ -16,7 +16,7 @@ Use `SignalSource` when you can turn an already-delivered event into a signal wi
 | `bypasses_privacy` | Must be `False` for anything that observes user content |
 | `transform(event, ctx)` | Returns an `InteractionSignal` or `None` |
 
-`SignalTransformContext` carries the gating state — current time, previous and current app, enabled channels, privacy-sensitive apps — so your source reproduces the same privacy behaviour as built-ins. EventBus subscription and lifecycle stay in `PerceptionSession`; do not add state here.
+The supplied transform context includes time, app identity, enabled channels, and privacy-sensitive applications. Use it to respect the same scope controls as other sources. Keep resource ownership and subscription state outside the transform.
 
 ## ActiveSignalSource: long-running emitter
 
@@ -29,13 +29,13 @@ Use `ActiveSignalSource` for listeners, pollers, webhooks, and device feeds.
 | `emit(signal)` | Thread-safe and non-blocking; may drop on overflow. Marshals onto the event loop. |
 | `stop()` | Called once at teardown; idempotent; completes within `active_source_shutdown_timeout_s` (default 5 s) |
 
-Blocking I/O must run through `run_in_executor`. Emission flows through a bounded queue into `SignalBuffer.record()` and `CausalFusionPipeline.fuse()`, which is the only way to serialize causal-graph mutation across sources.
+Keep blocking I/O off the event loop and use the provided emitter rather than updating shared observation state directly. Treat overflow as a possible evidence gap: a source must not claim complete coverage when observations were dropped.
 
 ## Gateway adapter plugin
 
 A platform integration is an extension of the Observe/Orient boundary, not a messaging feature. Implement `GatewayAdapterPlugin` (`platform_id`, `display_name`, `config_schema`, `create_adapter(config)`) and expose it through the `leapflow.gateway.adapters` entry-point group, or register explicitly. The adapter implements `PlatformAdapter`; the manifest declares what the platform needs (credentials, setup guide, options), the plugin declares how to instantiate it.
 
-Built-in references: Feishu, DingTalk, Telegram, a generic webhook, and `api_server`.
+Available platform options include Feishu, DingTalk, Telegram, a generic webhook, and an API server; installed dependencies and configuration determine availability.
 
 Rules that apply to every adapter:
 
@@ -44,8 +44,8 @@ Rules that apply to every adapter:
 - Authentication, send semantics, and schema normalization belong in the adapter; approval, audit, session isolation, and memory integration belong to gateway core.
 - Vendor specifics — scope names, auth commands, console URLs, error JSON, recovery playbooks — live in the platform's sub-package or action pack, never in a core module.
 
-## Where new sources are tested
+## Validate the extension
 
-`tests/test_architecture_contracts.py` checks dependency direction; `tests/test_im_signal_sources.py` and `tests/test_gateway_adapters.py` show the expected shapes for a source and an adapter.
+Check delivery, duplication, privacy exclusions, scope isolation, reconnect behavior, queue overflow, and bounded shutdown independently. Verify that an actionable message can start a task while a lifecycle event or private recording does not.
 
-{{< source "src/leapflow/perception/signal_source.py" "src/leapflow/perception/active_signal_source.py" "src/leapflow/gateway/adapter_registry.py" "src/leapflow/gateway/protocol.py" >}}
+For gateways, test inbound and outbound directions separately. Simulate a send timeout and confirm that recovery checks delivery before repeating a non-idempotent action. Retain redacted diagnostics for each result; connection success alone is insufficient evidence of correct routing.

@@ -3,6 +3,8 @@ title: Installation
 weight: 1
 ---
 
+Install the base runtime first, then add only the dependencies needed by the selected workflow. Software installation, platform permissions, and hardware qualification are separate steps.
+
 ## Base runtime
 
 ```bash
@@ -11,15 +13,6 @@ leap --help
 ```
 
 The distribution requires Python 3.10+. The base installation includes the OpenAI-compatible client, MCP client support, DuckDB, the TUI, and the `aiohttp` LeapBoard server. Optional package availability does not imply desktop or hardware readiness.
-
-For development, use the source checkout and its lockfile:
-
-```bash
-uv sync --all-extras --no-extra leapspace
-uv run leap --mock-host
-```
-
-This is the repository's broad development sync; it includes heavy optional dependencies such as the robot stack. A basic user installation does not need all extras.
 
 ## Optional dependencies
 
@@ -61,6 +54,4 @@ ROS2 is not a pip extra: `rclpy` comes from the ROS2 environment. Transport avai
 
 ## Upgrade without a stale runtime
 
-Use compatible revisions on the host and hardware node. A live daemon may retain already-imported code; after an authorized upgrade, restart the relevant runtime and inspect its reported version. A node restart has physical consequences described in [Deployment](../../hardware/deployment/).
-
-{{< source "pyproject.toml" "Makefile" "src/leapflow/cli/commands/host.py" >}}
+Use compatible versions on the host and hardware node. After an authorized upgrade, restart the relevant runtime and inspect its reported version and capabilities. A node restart has physical consequences described in [Deployment](../../hardware/deployment/).

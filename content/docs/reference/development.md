@@ -1,56 +1,57 @@
 ---
-title: Development and Verification
+title: Validation and Change Management
 weight: 3
 ---
 
-The repository uses `uv` for environments, `ruff` for lint, and `pytest` with `xdist` for a layered test suite. The default gate runs offline.
+A configuration change, an installed plugin, and a successful task provide different kinds of evidence. Use a staged validation workflow to identify what changed, confirm that the intended capability is available, and observe its behavior under a bounded task.
 
-## Setup
+## Before changing an installation
+
+- Define the intended outcome and the affected profile, workspace, service, or workcell.
+- Record effective settings and the installed version.
+- Identify active clients, pending approvals, and device leases that a restart could interrupt.
+- Preserve the configuration needed to return to the previous state. Keep credentials and private evidence out of shared reports.
 
 ```bash
-make setup        # script permissions and environment
-make sync         # uv sync --all-extras --no-extra leapspace
-make space-sync   # opt in to the LeapSpace extra (PyQt6, cua-sandbox)
+leap doctor
+leap config sources
+leap daemon status
 ```
 
-## Make targets
+For a hardware workflow, also inspect `leap hw list` and the relevant node's read-only status.
 
-| Target | Runs |
-|---|---|
-| `make lint` | `ruff check` over source, benchmarks, tests, tools — mirrors the CI lint step |
-| `make test` | `lint` + `test-unit` + `test-e2e` (offline default gate) |
-| `make test-unit` | Mock layer: hermetic units and components (`-m "not e2e"`, parallel) |
-| `make test-impact` | Mock layer scoped to what changed since `BASE`, plus always-on tiers (`tools/impact.py`) |
-| `make test-full` | Everything, unselected |
-| `make test-live` | Real layer against a real provider (`LEAPFLOW_LLM_*` credentials) |
-| `make seed-cassettes` · `record-traffic` · `sync-fixtures` | Rebuild the offline replay store; capture provider traffic; derive mock shapes |
+## Validate in stages
 
-## Test layers
-
-| Layer | Where | Boundary |
+| Stage | Check | Supported conclusion |
 |---|---|---|
-| Mock | `tests/test_*.py`, `tests/_fixtures/`, `tests/mock_signals/` | LLM and host replaced by recorded or scripted responses; hermetic |
-| Journey | `tests/journeys/` | Real `leapd` subprocess; LLM served by a cassette proxy (replay / seed / record / live) |
-| Regression | `tests/regression/` | Always-on guards for defects that shipped once |
-| Contracts | `tests/test_architecture_contracts.py`, `test_inert_wiring_audit.py` | Dependency direction and wiring |
-| Benchmarks | `tests/benchmarks/`, `src/benchmarks/` | Qualification suite contracts |
-| Live | `tests/live/` | Real providers and devices; opt-in |
+| Configuration | Fields, scopes, dependencies, and declarations are valid | The setup is structurally consistent |
+| Discovery | The expected tools, plugins, models, or devices appear | The installation exposes the required interface |
+| Read-only check | A bounded query returns suitable data | The tested observation or API path responds |
+| Supervised task | Execute within a reviewed scope and verify postconditions | The task succeeded under the observed conditions |
+| Repeated evaluation | Repeat with predefined criteria and changed conditions | Evidence about reliability and transfer within the tested domain |
 
-Journeys isolate environment non-determinism (`LEAPFLOW_MEMORY_INTEGRATION_ENABLED=0`, `LEAPFLOW_COPILOT_ENABLED=0`) so provider request fingerprints replay identically; see `tests/journeys/README.md`.
+A model endpoint check establishes only the tested API and output format. Hardware execution additionally requires device commissioning, applicable calibration, consent, and permits.
 
-## Conventions a change must respect
+## Apply and inspect a change
 
-- Every recovery entry point logs with `exc_info`; failures travel as `FailureEnvelope`.
-- An `except` around a provider call wraps only that call; post-response bookkeeping lives outside and contains its own failures.
-- Domain types are frozen dataclasses or `NamedTuple` — never exceptions.
-- Comments and docstrings in English; type annotations on public APIs; no bare `except`.
-- Engine files stay under 800 lines with a registered exception list; functions under 100 lines. New behaviour goes to a delegate component, never to `AgentEngine`.
-- System prompt edits that move a known static header update `_KNOWN_STATIC_HEADERS` in `prompt_cache.py` in the same change; commitment-condition changes update `PrefixCommitmentConfig` and `test_prefix_commitment_enforcement.py`.
-- Anything reporting runtime state resolves the engine through `RuntimeLeapService._active_engine()` / `SessionCoordinator.resolve_session_engine()`, never `ctx.engine`.
-- Hardware docs and tests stay board-neutral; `src/` must not reference `temp/`.
+Use the documented configuration or lifecycle command. Read the result to distinguish a saved setting from an active runtime update. Restart only when required, after coordinating affected users and ensuring physical equipment is idle.
 
-## CI
+After the change:
 
-`.github/workflows/ci.yaml` runs lint, fixture drift (`tools/sync_fixtures.py --check`), the real layer (journeys, regression, architecture contracts), the full mock layer, benchmark contracts, and native benchmark smoke profiles on a Python matrix; `live-e2e.yaml` and `nightly-live.yaml` run against real providers on schedule.
+1. Re-run the relevant discovery and read-only checks.
+2. Confirm the expected version, enabled state, and effective configuration.
+3. Run the smallest supervised task that exercises the changed boundary.
+4. Inspect output, intervention history, and observed side effects.
+5. Retain unresolved results explicitly; avoid repeated actions whose earlier effects are unknown.
 
-{{< source "Makefile" "pyproject.toml" ".github/workflows/ci.yaml" "tests/journeys/README.md" "tools/impact.py" >}}
+## Report results
+
+Include the task definition, environment, installed version, input scope, success criteria, observed outcome, and limitations. Distinguish interface conformance, declared suitability, and observed effects. Report refusals, incomplete runs, and interventions alongside successful runs.
+
+For comparative studies, keep the base model and initial conditions controlled, define the evaluation protocol before execution, and report variation across trials. A single successful example supports a case observation; general reliability needs repeated evidence.
+
+## Recovery and rollback
+
+If the change fails, stop further mutations, inspect the known effects, and restore the previous configuration through the normal governed path. Physical recovery requires current observations; a software rollback cannot establish that equipment returned to a safe state.
+
+Continue with [Approval and Recovery](../../architecture/safety/), [Troubleshooting](../../guide/troubleshooting/), or [Hardware Deployment](../../hardware/deployment/) for the relevant boundary.

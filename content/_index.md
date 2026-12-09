@@ -12,7 +12,7 @@ sections:
         text: Read the report
         url: blog/learn-evolve/
     title: 'Signals to Skills.<br />Practice to Intelligence.'
-    text: 'An agent runtime for coding, collaboration, and governed physical AI. Demonstrations, execution evidence, and capability feedback provide the infrastructure for studying Physical Recursive Self-Improvement.'
+    text: 'An agent runtime for coding, collaboration, and physical AI. Learn procedures from demonstrations, evaluate execution evidence, and adapt capabilities through explicit governance.'
     primary_action:
       text: Get Started
       url: docs/getting-started/
@@ -23,10 +23,10 @@ sections:
   content:
     eyebrow: 'Watch'
     title: 'Physical AI in motion'
-    text: 'A plan approved by digest, a permit signed, an arm that moves — the same runtime that writes your code and answers in your chat, end to end as one episode.'
+    text: 'Physical execution connects a reviewed plan to bounded node-local actions and observable outcomes. Consent, device limits, and current evidence remain part of the workflow.'
     poster: media/shots/video-poster.jpg
     label: 'Video placeholder'
-    caption: 'Robotic-arm operation recorded as a single episode, from plan approval to the last frame.'
+    caption: 'Illustrative workcell view. This placeholder is not a recorded experiment.'
     link:
       text: 'See how the loop works'
       url: '#loop'
@@ -37,7 +37,7 @@ sections:
   content:
     eyebrow: 'Design principle'
     title: 'One signal space, from the desktop to the robot arm'
-    text: 'A file change, a chat message, a camera frame, and a joint reading are the same kind of thing to LeapFlow: typed signals. One pipeline, one set of rules, one path to knowledge.'
+    text: 'Files, conversations, camera frames, and device readings share typed admission and scope controls. Their payloads retain the domain-specific evidence needed for each task.'
     steps:
     - name: Unify
       text: 'Virtual and physical sources share typed admission and provenance. Images, measurements, and messages retain their domain-specific payloads and processing.'
@@ -48,7 +48,7 @@ sections:
     - name: Compound
       text: 'Retained evidence can support draft skills, reviewed revisions, and retrospective knowledge. Verified execution contributes to trust within the relevant lifecycle.'
       chips: [episodes, skills, trust]
-    closing: 'Physical RSI needs exactly this ground: practice that can be observed, acted on safely, and learned from. LeapFlow is built as the infrastructure that loop would run on.'
+    closing: 'Observed practice can inform future decisions when evidence, conclusions, and authority remain distinguishable.'
   design:
     spacing:
       padding: ['6rem', 0, '5rem', 0]
@@ -74,8 +74,8 @@ sections:
     - name: Record
       tagline: Practice becomes evidence
       why: 'Useful feedback depends on retained observations, actions, outcomes, and explicit evidence gaps.'
-      foundation: 'ActionRecorder captures execution events; SessionFinalizer seals session windows for durable evaluation. LearningBridge can add physical-attempt records. Raw teleoperation datasets follow a separate export path.'
-      chips: [episodes, LearningBridge, capability observation]
+      foundation: 'Retained actions and observations form session windows for retrospective evaluation. Physical-attempt summaries and raw demonstration datasets have separate retention and export workflows.'
+      chips: [attempt records, session evidence, outcome labels]
       url: docs/architecture/evolution/
     - name: Distill
       tagline: Evidence becomes skill
@@ -95,7 +95,7 @@ sections:
       foundation: 'Resolve task-relevant requirements against the live catalog first. Govern unmet needs through policy, approval, and lifecycle control, then verify effects. No-op and rejected branches remain in the causal record.'
       chips: [resolution first, governance, causal chain, effect verification]
       url: docs/architecture/evolution/
-    note: 'Learning infrastructure is implemented; sustained task improvement remains an empirical research question. Structural evolution is off by default. Model services, evidence coverage, optional dependencies, and workcell qualification determine availability.'
+    note: 'Sustained task improvement requires empirical evaluation. Structural evolution is off by default. Availability depends on model services, evidence coverage, optional dependencies, and workcell qualification.'
   design:
     spacing:
       padding: ['5rem', 0, '5rem', 0]
@@ -103,7 +103,7 @@ sections:
   content:
     eyebrow: 'Zoom in: stations 02 and 05'
     title: 'The two stations that make practice safe to repeat'
-    text: 'Acting on hardware and earning autonomy are where self-improvement could turn into self-damage. Both are governed by mechanism, not by policy text.'
+    text: 'Execution authority and reliability evidence answer different questions. Hardware actions follow their declared scope; plugin trust records observed reliability without replacing physical consent.'
     steps:
     - name: DRAFT
       description: 'New or unproven. Generated candidates begin here and require governed use.'
@@ -119,7 +119,7 @@ sections:
     - code: LHP
       name: LeapFlow Hardware Protocol
       description: 'Wire data plane between host and fabric node: bounded frames with per-frame freshness.'
-      items: [leases, signed permits, local skills, node-local halt]
+      items: [leases, configured write mode, local skills, node-local halt]
     - code: HCP
       name: Hardware Context Protocol
       description: 'Per-device contract: a declarative half (channels, units, envelopes, interlocks) and six executable methods.'
@@ -152,7 +152,7 @@ sections:
       tagline: IM platforms as signal sources
       image: media/shots/collab.jpg
       alt: 'LeapFlow in a group chat'
-      text: 'Platform events enter as typed signals; the agent answers in the conversation and asks for approval where an effect would leave the chat.'
+      text: 'Platform events enter as typed signals scoped to a conversation. Replies and other outbound actions follow their declared approval and recovery policies.'
       points:
       - 'Conversations stay isolated per chat and workspace'
       - 'Inbound events are classified before they activate the agent'
@@ -195,5 +195,3 @@ sections:
     card:
       css_class: bg-primary-700
 ---
-
-{{< source "src/leapflow/learning/media_import.py" "src/leapflow/evolution/session_finalizer.py" "src/leapflow/learning/plugin_trust.py" "docs/world_model_plugin_harness_evolution.md" >}}

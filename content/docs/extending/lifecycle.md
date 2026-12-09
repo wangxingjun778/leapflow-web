@@ -3,63 +3,60 @@ title: Lifecycle and Trust
 weight: 2
 ---
 
-A plugin's state is the composition of three independent axes. A `PRODUCTION`-trust plugin can be operationally disabled with its fiber `DISPOSED`; trust is preserved and restored on enable.
+A plugin has an enabled state, an operational lifecycle, and a reliability history. These answer different questions: whether the capability is exposed, whether its current instance is running, and what evidence supports trust in its behavior.
 
-## Runtime: the PluginFiber
+## Operational lifecycle
 
-Every plugin instance owns a fiber (`domain/plugin_fiber.py`) — a state machine with an `EffectScope` for deterministic cleanup.
-
-```
+```text
 PENDING → LOADING → ACTIVE → UNLOADING → DISPOSED
-   │         │  ↑
-   │         v  │ retry
-   │       FAILED
-   └── activate (fast path, no async init) ──→ ACTIVE
+              ↓
+            FAILED
 ```
 
-- Illegal transitions raise `IllegalStateTransition`; dispose is idempotent and exception-safe.
-- Each fiber carries a monotonically increasing `generation`. Engine caches key on `(plugin id, generation)`, so a reload cannot be served from a stale cache.
-- Resources you register on `fiber.scope` are released in reverse creation order when the fiber disposes. A subscriber or thread that is not registered on the scope leaks past dispose.
-- Each engine turn captures the catalog and handlers at turn start. A mid-turn reload or disable cannot replace an in-flight handler.
+Loading may fail and require a retry. Disabling or unloading releases owned resources and removes the relevant tools. Reload replaces the operational instance without letting stale state replace an in-flight handler.
 
-## Trust: Progressive Trust
+Declare cleanup for background tasks, subscriptions, and connections. A resource that survives unload can continue observing or acting outside the expected lifecycle.
 
-```
-          ≥5 successes     ≥20 successes     ≥50 successes
-DRAFT ──→ CANDIDATE ──→ VERIFIED ──→ PRODUCTION
-  ▲           │ ≥3 failures   │ ≥3 failures  │ ≥3 failures
-  │           v               v              v
-  │        demote          demote         demote
-  └── internal_defect at any level → FREEZE until explicit reset
-```
+## Progressive trust
 
-The diagram shows constructor defaults: 5 / 20 / 50 consecutive successes and 3 consecutive failures. `PluginTrustLedger` accepts thresholds at construction. Trust is per plugin, with durable state in `plugin_trust_state` under the profile. A frozen plugin cannot regain trust through success alone; explicit `unfreeze()` resets it to `DRAFT` with cleared counters.
-
-Trust can support specific policy exemptions: a reload of a `PRODUCTION` plugin is auto-approved; anything below asks. Plugin trust, skill maturity, hardware-channel trust, and fiber lifecycle are independent. None substitutes for a physical skill's consent or a device channel's write policy.
-
-## Operational state
-
-| State | Mechanism | Enforced |
-|---|---|---|
-| enabled | Fiber `ACTIVE`, tools published | yes |
-| disabled | `plugin_disable` → fiber disposed, tools removed | yes |
-| disabled at boot | `Settings.disabled_plugins` skips registration | yes |
-| removed | `plugin_remove` → disposed, optional source file deleted | yes |
-| quarantined | Disabled + frozen trust + investigation flag | policy, human-driven |
-
-## Governance
-
-Every plugin-management mutation is `RiskLevel.HIGH` with `allow_permanent=False`, so no permanent grant can cover it. When no `plugin_approval_gate` is installed (non-daemon mode) all mutation tools fail closed. Read-only tools (`plugin_list`, `plugin_status`, `plugin_versions`, `plugin_propose`, `assess_compatibility`) never gate.
-
-| Action | Approval |
+| Level | Default promotion evidence |
 |---|---|
-| `plugin_install`, `plugin_rollback`, `plugin_disable`, `plugin_enable`, `plugin_remove` | Always human |
-| `plugin_reload` | Auto-approved only at `PRODUCTION` |
-| `/plugin generate` (user-invoked) | User invocation is consent; installs at DRAFT |
-| `plugin_generate` (agent tool) | Content approval; `plugin_generation_enabled` |
+| `DRAFT` | New or unproven plugin |
+| `CANDIDATE` | 5 consecutive successes |
+| `VERIFIED` | 20 consecutive successes |
+| `PRODUCTION` | 50 consecutive successes |
 
-## Admission is demand-driven
+Three consecutive failures cause demotion under the default thresholds. A software defect freezes the affected plugin until an explicit reset returns it to `DRAFT` with cleared counters. Success alone cannot restore a frozen plugin.
 
-With `agent.admission_policy: demand_driven` (default), registration does not make a tool callable. Discovery exposes `self_describe`, `tool_search`, `tool_describe`, and `capability_expand`; `tool_describe` activates the exact schema within the current turn. A session keeps disclosed the tools it has already called, and an unloaded tool returns a recoverable `capability_unavailable` result rather than a provider failure. Activation never bypasses approval or trust.
+Trust history is retained per plugin within the profile. Disabling a plugin does not erase that history. Skill maturity, hardware-channel trust, and operational state remain independent.
 
-{{< source "src/leapflow/domain/plugin_fiber.py" "src/leapflow/plugins/scoped_registry.py" "src/leapflow/security/risk.py" "src/leapflow/learning/plugin_trust.py" "src/leapflow/hardware/trust.py" "docs/plugins/plugin_lifecycle_management.md" >}}
+## Inspect and manage a plugin
+
+```text
+/plugin
+/plugin status PLUGIN_ID
+/plugin plan PLUGIN_ID
+```
+
+Inspect the available command help before a mutation. Management changes require daemon mode and high-risk approval; a permanent grant does not cover them.
+
+| Action | Behavior |
+|---|---|
+| Install, rollback, disable, enable, or remove | Governed management mutation |
+| Reload | An eligible `PRODUCTION` plugin has a specific approval exemption |
+| User-invoked generation | Reviewed generation workflow; installs at `DRAFT` |
+| Agent-requested generation | Applicable content approval and enabled generation service |
+
+A read-only status result does not enable a plugin or grant execution authority. Removing a plugin changes availability; check whether active tasks depend on it first.
+
+## Demand-driven admission
+
+With `agent.admission_policy: demand_driven`, registration exposes discovery before every tool becomes callable. `tool_search` and `tool_describe` can identify and disclose the exact interface needed for the current turn. A session retains disclosure for tools it has used.
+
+An unloaded capability returns an unavailable result. Discovery and schema activation do not bypass approval, trust, or input validation.
+
+## Physical consent is separate
+
+A reliable plugin can still request an irreversible action or a skill with consent required on each run. Review workcell state, operation-specific calibration, hardware-channel policy, and applicable permits independently.
+
+See [Approval and Recovery](../../architecture/safety/) and [Workcells](../../hardware/workcells/) for action boundaries, and [Validation and Change Management](../../reference/development/) before rollout.

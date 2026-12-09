@@ -3,7 +3,7 @@ title: CLI and TUI Commands
 weight: 1
 ---
 
-Run `leap --help` and `leap <command> --help` on your installed version; this page reflects the source snapshot and omits hidden flags.
+Use this page to select a command family, then run `leap --help` or `leap <command> --help` for the exact options supported by your installation.
 
 ## `leap` — entry point
 
@@ -18,7 +18,7 @@ Global flags (shared by `teach`, `run`, `skills`, `relearn`): `--mock-host` forc
 | `leap host` | `start` / `stop` / `status` ObservationDaemon; `doctor`, `install` cua-driver | |
 | `leap daemon` | `status`, `start`, `stop [--force]`, `restart [--force]` | |
 | `leap board [lens]` | Open LeapBoard; `stop` / `status` manage board servers | `--port`, `--bind`, `--no-open`, `--all` |
-| `leap evolve --session ID` | Run the learning boundary for one session | `--reason`, `--wait`, `--timeout`, `--json` |
+| `leap evolve --session ID` | Evaluate retained execution evidence for one session | `--reason`, `--wait`, `--timeout`, `--json` |
 | `leap hw ...` | Inspect and intervene in hardware (below) | |
 | `leap doctor` | System health diagnostics | `--fix`, `--section platform\|config\|connectivity\|state\|tools` |
 | `leap config ...` | View and update configuration (below) | |
@@ -63,7 +63,7 @@ Most commands accept `--json` for machine-readable output.
 
 ## TUI slash commands
 
-Every command is a `CommandDef` in `cli/commands/registry.py` with a declared effect (`read_only`, `session`, `host_control`, `external`, `destructive`) and execution class; the TUI renders hints from the same registry.
+Use `/help` for command descriptions and completion hints. Inspection, session controls, service management, and external actions have different effects; review the command's scope before invoking it.
 
 | Group | Commands |
 |---|---|
@@ -88,5 +88,3 @@ Plugin-management mutations require daemon mode and follow high-risk approval po
 |---|---|
 | `leap-bench` | `list`, `doctor`, `run`, `resume`, `report`, `gate` for the qualification suite |
 | `leap-calib` | Compute-only LeapCalib solver CLI (no device access) |
-
-{{< source "src/leapflow/cli/cli.py" "src/leapflow/cli/commands/registry.py" "src/leapflow/cli/commands/teach.py" "src/leapflow/learning/media_source.py" "src/leapflow/cli/commands/config.py" "src/benchmarks/cli.py" >}}

@@ -25,7 +25,7 @@ Inside the affected session, inspect `/status`, `/usage`, `/tool`, and `/gateway
 | CuaDriver not found / inaccessible | `leap host doctor`, OS permissions | Complete native desktop setup, or use mock host for non-desktop work |
 | MCP server unavailable | MCP fields, server lifecycle/authentication | Repair that integration; a host-driver check is not a universal MCP test |
 | Setting did not take effect | `config sources`, scope and reload metadata | Remove conflicting override or perform the required authorized reload |
-| Empty board / frozen context figures | Client session identity and runtime version | Check engine binding; report cross-session behavior as a defect |
+| Empty board / unchanged context figures | Selected session, connection, and runtime version | Compare session `/status` and `/usage`; report mismatched views |
 | Device visible but not writable | Verification digest, halt support, declared interlocks | Complete device verification; do not weaken admission |
 | `permit_required` | Issuer public key and node startup log | Configure the correct issuer; do not downgrade write mode |
 | Camera busy | Current stream/preview owner | Release only the intended owner's capture through its lifecycle |
@@ -44,8 +44,6 @@ After node exit, its remote control, monitoring, and deadman are unavailable. Ke
 
 ## Preserve useful evidence
 
-A good issue includes the source/runtime version, affected entry point, active scope, minimal steps, typed failure category, and a redacted traceback. Distinguish a refused operation from a failed operation and an uncertain side effect from a confirmed no-op.
+A useful issue includes the installed version, affected workflow, active scope, minimal reproduction steps, reported failure category, and a redacted traceback. Distinguish a refused operation from a failed operation and an uncertain side effect from a confirmed no-op.
 
-Do not open a writer-owned DuckDB from an unrelated process merely to inspect it. Prefer supported runtime query/reporting paths; direct database access can fail on locks or distort diagnosis.
-
-{{< source "src/leapflow/cli/doctor" "src/leapflow/engine/recovery" "src/leapflow/hardware/lhp/node_lifecycle.py" >}}
+Use supported status and reporting commands rather than opening runtime-managed storage directly. This preserves the active service's ownership and reduces the risk of lock conflicts or misleading diagnostics.
