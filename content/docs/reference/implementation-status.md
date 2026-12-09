@@ -21,11 +21,13 @@ These pages describe the source snapshot pinned in `data/implementation.yaml` â€
 | TUI, `leapd`, session isolation | Available | Concurrent TUIs in different workspaces are a supported scenario |
 | OODA engine, recovery coordinator, side-effect gating | Available | Internal defects freeze trust; every halt carries an `InteractionRequest` |
 | PCD, prefix cache, resume cache policy | Available | `session_resume_cache_policy: cache_priority` by default |
-| Skills, teach mode, hub sync | Available | Hub needs the `hub` or `huggingface` extra |
+| Skills, live teach mode, hub sync | Available | Live recording requires the appropriate observation backend; hub needs the `hub` or `huggingface` extra |
+| Finite media learning | Available, model- and evidence-bound | `learn_from_media`, `/teach import`, `leap teach --from-video`; primary multimodal model, admitted evidence, bounded analysis, advisory alignment, and DRAFT publication |
+| Retrospective teacher and document revisions | Available, service-dependent | Sealed session events feed durable evaluation; knowledge persists and document changes remain review proposals |
 | Gateway: Feishu, DingTalk, Telegram, webhook, API server | Available | Platform credentials and app setup required |
 | App connectors, MCP client | Available | MCP approval defaults to `mutating_only` |
 | LeapBoard | Available, on by default | `dashboard_enabled: true`; SDUI templates |
-| Evolution and capability proposals | Opt-in | `evolution_enabled: false` by default; resolution before acquisition |
+| Evolution and capability proposals | Opt-in | `evolution_enabled: false` by default; live resolution before acquisition, governed mutation, and separate effect verification |
 | Copilot | Opt-in | Disabled in journeys to keep replay deterministic |
 | HCP device declarations, `leap hw` | Available | Device declarations are human-authored; hardware enabled by default |
 | LHP node, node skills, leases, permits | Available, qualification-bound | Motion requires a commissioned device, write mode, and permits |
@@ -41,7 +43,9 @@ These pages describe the source snapshot pinned in `data/implementation.yaml` â€
 
 ## Known limitations
 
-- Trust promotion thresholds (5 / 20 / 50 consecutive successes) are fixed in code, not configuration.
+- Plugin trust defaults to 5 / 20 / 50 consecutive successes; its ledger accepts thresholds at construction. Hardware-channel thresholds have separate device `TrustConfig` overrides. Do not assume one configuration controls every trust model.
+- Sparse media can support an observed relation or ordering while leaving mechanics, force, calibrated geometry, and unseen intervals unresolved. A saved draft is not evidence of successful physical execution.
+- Teacher judgments and declaration matching do not establish empirical improvement. Report interface conformance, declared fitness, and observed effects separately.
 - Plugin fiber lifecycle assumes a single asyncio loop; multi-threaded lifecycle management would need a guarded generation counter.
 - Journeys replay deterministically only with memory integration and copilot disabled; live runs vary with ambient signals.
 - LeapBoard's device pages depend on declared channels; an undeclared peripheral is not shown.
@@ -49,6 +53,8 @@ These pages describe the source snapshot pinned in `data/implementation.yaml` â€
 
 ## Where this page comes from
 
-Every claim links to the file that owns it. When the snapshot moves, update `data/implementation.yaml` and re-run the build; the `source` footers re-point automatically.
+The architecture explanations are adapted from the system architecture wiki baseline `v0.0.3`, including its updated three-chain Learn & Evolve section, and checked against the committed source revision above. The wiki's historical code-baseline label is not a release identifier for the website. Uncommitted local runtime experiments are excluded from the source pin.
 
-{{< source "src/leapflow/config.py" "src/leapflow/version.py" "pyproject.toml" "README.md" >}}
+Every claim links to the file that owns it. When the snapshot moves, update `data/implementation.yaml` and re-run the build; the `source` footers re-point automatically. Source checks establish implementation coverage, not benchmark performance or live device qualification.
+
+{{< source "src/leapflow/config.py" "src/leapflow/version.py" "pyproject.toml" "src/leapflow/learning/media_import.py" "src/leapflow/learning/plugin_trust.py" "src/leapflow/hardware/trust.py" "src/leapflow/evolution/teacher_worker.py" >}}

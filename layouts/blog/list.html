@@ -15,7 +15,10 @@
 {{ if gt (len .Pages) 0 }}
 {{ $featured := index .Pages.ByDate.Reverse 0 }}
 {{ $c := "" }}
-{{ with $featured.Resources.ByType "image" }}{{ with .GetMatch "cover.*" }}{{ $c = (.Fill "1920x1080 webp").Permalink }}{{ end }}{{ end }}
+{{ with $featured.Resources.GetMatch "cover.*" }}
+  {{ $c = .Permalink }}
+  {{ if ne .MediaType.SubType "svg" }}{{ $c = (.Fill "1920x1080 webp").Permalink }}{{ end }}
+{{ end }}
 {{ $cat := "" }}{{ with $featured.Params.categories }}{{ $cat = index . 0 }}{{ end }}
 <section class="dm-blog-feature">
   <div class="dm-container">
@@ -29,7 +32,7 @@
           <span class="dm-card__more">Learn more →</span>
         </div>
       </div>
-      {{ with $c }}<div class="dm-feature__media"><img src="{{ . }}" alt="{{ $featured.Params.cover.alt | default $featured.Title }}" />{{ end }}</div>
+      {{ with $c }}<div class="dm-feature__media"><img src="{{ . }}" alt="{{ $featured.Params.cover.alt | default $featured.Title }}" /></div>{{ end }}
     </a>
   </div>
 </section>

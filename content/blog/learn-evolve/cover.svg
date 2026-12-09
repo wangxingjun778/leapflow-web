@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Learn and Evolve</title>
+  <desc id="desc">An original schematic illustration of three experience paths converging on an evidence-linked capability, with observed feedback returning to the starting point. This is conceptual artwork, not a performance plot.</desc>
+  <defs>
+    <radialGradient id="field"><stop stop-color="#164453"/><stop offset="1" stop-color="#0a1b29"/></radialGradient>
+    <linearGradient id="green" x1="0" x2="1"><stop stop-color="#8fe1c2"/><stop offset="1" stop-color="#41999e"/></linearGradient>
+    <linearGradient id="blue" x1="0" x2="1"><stop stop-color="#86baff"/><stop offset="1" stop-color="#41999e"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#efd095"/><stop offset="1" stop-color="#41999e"/></linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.4" fill="#bdd7e0" opacity=".13"/></pattern>
+    <marker id="feedback" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#81a7b2"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#field)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <g fill="none" stroke="#81a7b2" opacity=".13">
+    <circle cx="1100" cy="450" r="240"/><circle cx="1100" cy="450" r="305"/>
+  </g>
+  <text x="100" y="111" fill="#dbeaf0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27" letter-spacing="4">LEARN &amp; EVOLVE</text>
+  <g fill="none" stroke-width="5">
+    <path d="M348 244H465C681 244 700 376 966 411" stroke="url(#green)"/>
+    <path d="M348 450H966" stroke="url(#blue)"/>
+    <path d="M348 656H465C681 656 700 524 966 489" stroke="url(#gold)"/>
+  </g>
+  <g fill="#102c3b" stroke-width="2.5">
+    <rect x="248" y="194" width="100" height="100" rx="20" stroke="#8fe1c2"/>
+    <rect x="248" y="400" width="100" height="100" rx="20" stroke="#86baff"/>
+    <rect x="248" y="606" width="100" height="100" rx="20" stroke="#efd095"/>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M273 263V225H322V263ZM280 256L292 241L304 251L312 242" stroke="#8fe1c2"/>
+    <circle cx="311" cy="234" r="3" fill="#8fe1c2" stroke="none"/>
+    <path d="M273 458L288 443L301 451L322 431M273 474H322" stroke="#86baff"/>
+    <circle cx="288" cy="443" r="4" stroke="#86baff"/>
+    <path d="M278 647L297 636L317 647V671L297 682L278 671ZM278 647L297 659L317 647M297 659V682" stroke="#efd095"/>
+  </g>
+  <g fill="#0e2b39" stroke="#8fe1c2" stroke-width="3">
+    <path d="M966 370L1100 306L1234 370V530L1100 594L966 530Z"/>
+  </g>
+  <path d="M966 370L1100 434L1234 370M1100 434V594" fill="none" stroke="#8fe1c2" stroke-width="3"/>
+  <g fill="#d9f2ee">
+    <circle cx="1100" cy="434" r="8"/><circle cx="966" cy="370" r="6"/><circle cx="1234" cy="370" r="6"/>
+    <circle cx="1100" cy="306" r="6"/><circle cx="1100" cy="594" r="6"/>
+  </g>
+  <path d="M1238 520C1393 621 1285 759 1076 759H489C396 759 359 730 340 704" fill="none" stroke="#81a7b2" stroke-width="2.5" stroke-dasharray="9 10" marker-end="url(#feedback)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="23" letter-spacing="2" fill="#bdd7e0">
+    <text x="100" y="843">EVIDENCE</text><text x="680" y="843">FEEDBACK</text><text x="1280" y="843">ADAPTATION</text>
+  </g>
+</svg>

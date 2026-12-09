@@ -30,7 +30,15 @@ policy: {tick_hz: 50}
 
 With an episodes directory configured, every actuating skill run is recorded under `<profile>/hardware/episodes/`: state, commands, and camera frames. `hw_skill_label` records the outcome label on a recorded episode.
 
-Episodes are a curated dataset, not session cache. They do not expire with a session and are not scoped as sensitive session artifacts; review what they contain before training from or sharing them.
+Raw episode datasets, summarized `PhysicalEpisode` records, and short-lived image evidence have different owners and retention policies. `LearningBridge` persists summarized attempts in DuckDB with a default 90-day retention; raw dataset exports follow their own storage lifecycle. Review sensitivity and permitted use before retaining, training from, or sharing any of these artifacts.
+
+### Record a physical demonstration
+
+`episode.record` captures teleoperation evidence without issuing actuator commands. Its motion surface is read-only, but it holds the workcell device lease throughout the recording and requires `CONSENT_EACH_RUN`. The observed follower motion is recorded as demonstration evidence, not as commands issued by the recorder.
+
+`robot/episode_export.py` can export Parquet and MP4, falling back to JSON and individual frames when optional dependencies are missing. Offline training is separate. Retrospective teacher evaluation reads retained session events and does not require dataset export.
+
+See [Learning and Evolution](../../architecture/evolution/) for the demonstration, feedback, and capability-change boundaries.
 
 ## Native requirements
 
