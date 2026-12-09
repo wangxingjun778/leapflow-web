@@ -4,7 +4,10 @@
 .source-note ul { margin: .5rem 0 !important; }
 .source-note code { overflow-wrap: anywhere; }
 .doc-figure { margin: 2rem auto; }
-.doc-figure img { width: 100%; height: auto; border-radius: .75rem; }
+.doc-figure img { display: block; width: 100%; height: auto; margin: 0; border-radius: .75rem; }
+.doc-figure__viewport { max-width: 100%; overflow-x: auto; }
+.doc-figure__viewport--wide img { min-width: 40rem; }
+.doc-figure__viewport:focus-visible { outline: 2px solid var(--dm-accent); outline-offset: 4px; }
 .doc-figure figcaption { text-align: center; font-size: .85rem; margin-top: .75rem; color: #64748b; }
 .dark .doc-figure figcaption { color: #94a3b8; }
 .prose table { display: block; overflow-x: auto; }

@@ -7,12 +7,12 @@ sections:
 - block: cover-hero
   content:
     announcement:
-      text: 'Destination: Physical RSI — see what is already built'
+      text: 'Learn & Evolve — from demonstrations to governed adaptation'
       link:
-        text: The loop
-        url: '#loop'
+        text: Read the report
+        url: blog/learn-evolve/
     title: 'Signals to Skills.<br />Practice to Intelligence.'
-    text: 'An agent runtime for coding, collaboration, and governed physical AI — built as the infrastructure for Physical Recursive Self-Improvement: an agent that gets better at acting in the physical world from its own practice.'
+    text: 'An agent runtime for coding, collaboration, and governed physical AI. Demonstrations, execution evidence, and capability feedback provide the infrastructure for studying Physical Recursive Self-Improvement.'
     primary_action:
       text: Get Started
       url: docs/getting-started/
@@ -40,13 +40,13 @@ sections:
     text: 'A file change, a chat message, a camera frame, and a joint reading are the same kind of thing to LeapFlow: typed signals. One pipeline, one set of rules, one path to knowledge.'
     steps:
     - name: Unify
-      text: 'Virtual and physical sources become typed signals with a common envelope. The same filter, compression, and retrieval apply to a chat message and a camera frame.'
+      text: 'Virtual and physical sources share typed admission and provenance. Images, measurements, and messages retain their domain-specific payloads and processing.'
       chips: [typed signals, one pipeline, provenance]
     - name: Govern
-      text: 'Every signal is gated on entry, carries its origin, drives action under approval, and is retained as evidence. No source enters from a side channel.'
+      text: 'Admission checks privacy, scope, and classification. Actionable events may drive reasoning; private recording evidence stays scoped without broadcasting or automatically starting an LLM turn.'
       chips: [SNR gating, approval, audit]
     - name: Compound
-      text: 'Admitted signals persist as episodes, distill into skills, and settle as trust. Practice becomes a reusable asset instead of a log.'
+      text: 'Retained evidence can support draft skills, reviewed revisions, and retrospective knowledge. Verified execution contributes to trust within the relevant lifecycle.'
       chips: [episodes, skills, trust]
     closing: 'Physical RSI needs exactly this ground: practice that can be observed, acted on safely, and learned from. LeapFlow is built as the infrastructure that loop would run on.'
   design:
@@ -56,8 +56,8 @@ sections:
   id: loop
   content:
     eyebrow: 'The loop'
-    title: 'Six stations, every one already built'
-    text: 'An agent that improves from practice runs this loop. Select a station to see what it requires and what LeapFlow ships today.'
+    title: 'From observations to accountable adaptation'
+    text: 'Explore six runtime responsibilities. Learn & Evolve connects them through three distinct chains: demonstration learning, execution feedback, and capability evolution.'
     items:
     - name: Observe
       tagline: Everything enters as a signal
@@ -67,35 +67,35 @@ sections:
       url: docs/architecture/signals/
     - name: Act
       tagline: One governed path to hardware
-      why: 'An agent that improves will act more, not less. Every device action passes the same contract, approval, and permit — and halt never waits for the planner.'
-      foundation: 'LHP carries HCP requests to the fabric node. A device is declared once, a plan is approved by digest, and execution runs under single-use Ed25519 permits. Servo loops stay local.'
+      why: 'Physical actions need declared bounds, scoped consent, and prompt intervention. Reads, individual writes, and leased skills have different execution responsibilities.'
+      foundation: 'HCP defines device operations; LHP adds node routing and bounded observations. In permit-required mode, approved skills use signed single-use permits. Servo loops and halt stay local.'
       chips: [LHP, HCP, permits, local halt]
       url: docs/hardware/protocols/
     - name: Record
       tagline: Practice becomes evidence
-      why: 'What is not observed cannot compound. Every attempt — what was seen, what was done, and what came of it — persists as an episode.'
-      foundation: 'LearningBridge persists episodes and capability observations at session end. Robot-side export is preview-grade pending qualification.'
+      why: 'Useful feedback depends on retained observations, actions, outcomes, and explicit evidence gaps.'
+      foundation: 'ActionRecorder captures execution events; SessionFinalizer seals session windows for durable evaluation. LearningBridge can add physical-attempt records. Raw teleoperation datasets follow a separate export path.'
       chips: [episodes, LearningBridge, capability observation]
-      url: docs/architecture/ooda/
+      url: docs/architecture/evolution/
     - name: Distill
       tagline: Evidence becomes skill
-      why: 'Recorded practice must become something callable: a procedure matched by trigger, run as a tool, and improved by later evidence.'
-      foundation: 'The learning boundary segments trajectories, distils DistillationCandidates, and issues AdaptationVerdicts. Demonstrations enter the same path through teach mode.'
-      chips: [distillation, AdaptationVerdict, teach mode]
+      why: 'Demonstrations and attempted executions provide complementary evidence for procedures and improvements.'
+      foundation: 'Finite media import produces evidence-linked DRAFT skill and task artifacts. Durable teachers evaluate retained execution windows and propose knowledge or reviewed document revisions.'
+      chips: [media import, DRAFT artifacts, durable teacher]
       url: docs/architecture/evolution/
     - name: Trust
       tagline: Autonomy is earned
       why: 'Unattended action must be a fact about history, not a flag — and lost the way it was won.'
-      foundation: 'DRAFT → CANDIDATE → VERIFIED → PRODUCTION on consecutive successes; demotion on failure; an internal defect freezes a plugin permanently. Trust is persisted per plugin.'
-      chips: [DRAFT → PRODUCTION, per plugin, approval exemption]
+      foundation: 'Plugin trust rises on consecutive successes and falls on consecutive failures. Internal defects freeze it until explicit reset to DRAFT. Skill maturity, hardware-channel trust, and instance lifecycle remain separate.'
+      chips: [DRAFT → PRODUCTION, observed success, scoped policy]
       url: docs/extending/lifecycle/
     - name: Evolve
       tagline: Change stays explainable
       why: 'An observed change is a hypothesis, never an instruction. It must survive resolution, policy, approval, and validation.'
-      foundation: 'Requirements resolve against the live catalog first; proposals need dual approval and install at DRAFT; every step — including no-ops — lands in a causal chain with rollback.'
-      chips: [resolution first, dual approval, causal chain, rollback]
+      foundation: 'Resolve task-relevant requirements against the live catalog first. Govern unmet needs through policy, approval, and lifecycle control, then verify effects. No-op and rejected branches remain in the causal record.'
+      chips: [resolution first, governance, causal chain, effect verification]
       url: docs/architecture/evolution/
-    note: 'The stations are built; the loop is not yet closed. Evolution is off by default, every plugin mutation needs approval, and robot episode export is preview-grade.'
+    note: 'Learning infrastructure is implemented; sustained task improvement remains an empirical research question. Structural evolution is off by default. Model services, evidence coverage, optional dependencies, and workcell qualification determine availability.'
   design:
     spacing:
       padding: ['5rem', 0, '5rem', 0]
@@ -106,13 +106,13 @@ sections:
     text: 'Acting on hardware and earning autonomy are where self-improvement could turn into self-damage. Both are governed by mechanism, not by policy text.'
     steps:
     - name: DRAFT
-      description: 'Installed or generated by a user. Never runs unattended.'
+      description: 'New or unproven. Generated candidates begin here and require governed use.'
     - name: CANDIDATE
-      description: 'Some supervised success. Still asks before acting.'
+      description: 'A consecutive success record supports the first promotion. Applicable consent remains.'
     - name: VERIFIED
-      description: 'Consecutive successes across sessions. Fewer approvals.'
+      description: 'Further observed reliability. This level does not authorize physical writes.'
     - name: PRODUCTION
-      description: 'Sustained success. The only level exempt from reload approval.'
+      description: 'Sustained reliability; eligible for specific policy exemptions such as plugin reload.'
     stack_eyebrow: 'Station 02 · hardware path'
     stack_title: 'LHP over HCP, down to the device'
     stack:
@@ -162,11 +162,11 @@ sections:
       tagline: Plans, permits, and devices
       image: media/shots/physical.jpg
       alt: 'LeapFlow hardware approval panel beside a robot arm'
-      text: 'A device is declared once, a skill is planned and approved by digest, then runs on the node under a signed single-use permit.'
+      text: 'Declared devices support bounded observations and governed execution. In permit-required mode, approved node skills run under signed single-use permits.'
       points:
       - 'LHP over HCP with node-local skills'
       - 'Ed25519 single-use permits; halt never waits for the planner'
-      - 'Per-plugin trust decides what may run unattended'
+      - 'Hardware-channel trust and skill consent retain independent scopes'
       url: docs/hardware/
   design:
     spacing:
@@ -187,7 +187,7 @@ sections:
 - block: cta-card
   content:
     title: Start with the foundation.
-    text: 'Install LeapFlow, configure a model, and run a read-only task. The first episode is recorded before the first skill is earned.'
+    text: 'Install LeapFlow, configure a model, and run a read-only task. Explore admitted evidence and supervised skills before enabling structural evolution.'
     button:
       text: Follow the Quick Start
       url: docs/getting-started/
@@ -196,4 +196,4 @@ sections:
       css_class: bg-primary-700
 ---
 
-{{< source "AGENTS.md" "README.md" "docs/world_model_plugin_harness_evolution.md" >}}
+{{< source "src/leapflow/learning/media_import.py" "src/leapflow/evolution/session_finalizer.py" "src/leapflow/learning/plugin_trust.py" "docs/world_model_plugin_harness_evolution.md" >}}

@@ -42,7 +42,7 @@ Terms are defined as the code uses them. Where a term has a loose everyday meani
 | **PluginFiber** | Per-plugin runtime state machine (`PENDING → ACTIVE → DISPOSED`) owning an `EffectScope`. |
 | **EffectScope** | LIFO cleanup collector; resources registered on it are released on dispose. |
 | **Generation** | Monotonic fiber version; caches key on it to survive reloads. |
-| **Progressive Trust** | `DRAFT → CANDIDATE → VERIFIED → PRODUCTION` by consecutive successes; demotion on failures; permanent freeze on internal defect. |
+| **Progressive Trust** | `DRAFT → CANDIDATE → VERIFIED → PRODUCTION` by consecutive successes; demotion on failures; internal-defect freeze until explicit reset and renewed probation. |
 | **Demand-driven admission** | Registration does not make a tool callable; `tool_describe` activates the exact schema within a turn. |
 | **ScopedRegistry** | Registry wrapper binding fibers to plugins so dispose equals unregister. |
 
@@ -74,7 +74,22 @@ Terms are defined as the code uses them. Where a term has a loose everyday meani
 | **Gateway** | The signal boundary for IM and platform integrations; core is platform-neutral. |
 | **BackendEvent** | Raw inbound platform event before normalization and classification. |
 | **ExecutionBackend / BackendEventSource** | Short-lived action execution vs. long-running observation; separate objects. |
-| **Evolution** | Governed change of the plugin set from a validated environment delta; disabled by default. |
+| **Evolution** | Governed capability changes from validated, task-relevant requirements, resolved against the live catalog first; structural evolution is disabled by default. |
 | **LeapSpace** | Optional sandboxed app environment and evaluation harness. |
 
-{{< source "AGENTS.md" "src/leapflow/hardware/" "src/leapflow/plugins/" "src/leapflow/engine/" >}}
+## Learning and evolution
+
+| Term | Meaning |
+|---|---|
+| **Learn & Evolve** | Three evidence-driven responsibility chains: demonstration learning, execution feedback, and capability evolution. |
+| **`learn_from_media`** | Finite import of existing demonstrations for understanding, assessment, advisory alignment, and conditional draft publication; no physical execution. |
+| **`OwnedMediaEvidence`** | Privately admitted media and an immutable manifest; a digest identifies evidence without granting access. |
+| **`TaskSpec` / `task.json`** | Canonical task intent, subtasks, conditions, evidence, and unresolved requirements, digest-bound to the associated `SKILL.md`. |
+| **`PhysicalEpisode`** | A retained physical attempt summary with state, trajectory, verdict, and evidence references; distinct from raw dataset exports. |
+| **Durable teacher** | A worker that evaluates a sealed session event window retrospectively and retains knowledge, revision advice, and acquisition hypotheses. |
+| **`AdaptationVerdict`** | `absorb`, `rebind`, `acquire`, or `escalate`; each may carry knowledge, while acquisition requires further governance. |
+| **`EvolutionIntent` / `EvolutionTrace`** | An acquisition hypothesis versus an atomic record of what occurred. |
+| **Validation levels** | `CONFORMANCE` (interface), `DECLARED_FITNESS` (requirement match), and `OBSERVED_EFFECT` (measured or observed effectiveness) are reported separately. |
+| **Deferred sweep** | Session-boundary verification, governance, proposal expiry, and artifact reclamation; separate from the online execution path. |
+
+{{< source "src/leapflow/hardware/" "src/leapflow/plugins/" "src/leapflow/engine/" "src/leapflow/domain/task.py" "src/leapflow/domain/evolution_trace.py" "src/leapflow/evolution/teacher_worker.py" "src/leapflow/learning/" >}}

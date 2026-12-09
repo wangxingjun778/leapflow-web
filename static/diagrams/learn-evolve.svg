@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Learn and Evolve: three responsibility chains</title>
+  <desc id="desc">Three independent chains connect admitted media to drafts, retained execution events to teacher feedback, and validated requirements to governed changes with effect verification. Every chain can retain an unresolved or no-op result.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526576"/></marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #152c3b; }
+    .heading { font-size: 27px; font-weight: 650; }
+    .label { font-size: 21px; font-weight: 650; }
+    .body { font-size: 20px; }
+    .note { font-size: 18px; fill: #425969; }
+    .box { fill: #fff; stroke: #c3d0d9; stroke-width: 1.5; }
+    .link { fill: none; stroke: #526576; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <rect width="720" height="900" rx="18" fill="#f5f7fa"/>
+  <text class="heading" x="32" y="48">Learn &amp; Evolve</text>
+  <text class="body" x="32" y="79">Different inputs. Independent triggers. Retained evidence.</text>
+
+  <rect x="24" y="108" width="672" height="220" rx="12" fill="#e7f4ef"/>
+  <text class="label" x="44" y="145" fill="#0f766e">01 · Demonstration learning</text>
+  <rect class="box" x="44" y="165" width="194" height="100" rx="8"/>
+  <rect class="box" x="262" y="165" width="194" height="100" rx="8"/>
+  <rect class="box" x="480" y="165" width="194" height="100" rx="8"/>
+  <path class="link" d="M240 215H256"/>
+  <path class="link" d="M458 215H474"/>
+  <g class="body" text-anchor="middle">
+    <text x="141" y="202"><tspan x="141">Admit media</tspan><tspan x="141" dy="29">and inspect</tspan></text>
+    <text x="359" y="202"><tspan x="359">Understand</tspan><tspan x="359" dy="29">and align</tspan></text>
+    <text x="577" y="202"><tspan x="577">Draft or</tspan><tspan x="577" dy="29">review proposal</tspan></text>
+  </g>
+  <text class="note" x="44" y="298">Finite operation · advisory alignment · no actuation</text>
+
+  <rect x="24" y="350" width="672" height="220" rx="12" fill="#e9effb"/>
+  <text class="label" x="44" y="387" fill="#335994">02 · Execution feedback</text>
+  <rect class="box" x="44" y="407" width="194" height="100" rx="8"/>
+  <rect class="box" x="262" y="407" width="194" height="100" rx="8"/>
+  <rect class="box" x="480" y="407" width="194" height="100" rx="8"/>
+  <path class="link" d="M240 457H256"/>
+  <path class="link" d="M458 457H474"/>
+  <g class="body" text-anchor="middle">
+    <text x="141" y="444"><tspan x="141">Retain action</tspan><tspan x="141" dy="29">events</tspan></text>
+    <text x="359" y="444"><tspan x="359">Seal window</tspan><tspan x="359" dy="29">and evaluate</tspan></text>
+    <text x="577" y="444"><tspan x="577">Knowledge or</tspan><tspan x="577" dy="29">reviewed revision</tspan></text>
+  </g>
+  <text class="note" x="44" y="540">Durable teacher · retrospective information · session scope</text>
+
+  <rect x="24" y="592" width="672" height="220" rx="12" fill="#fcf0dc"/>
+  <text class="label" x="44" y="629" fill="#8b5d15">03 · Capability evolution</text>
+  <rect class="box" x="44" y="649" width="194" height="100" rx="8"/>
+  <rect class="box" x="262" y="649" width="194" height="100" rx="8"/>
+  <rect class="box" x="480" y="649" width="194" height="100" rx="8"/>
+  <path class="link" d="M240 699H256"/>
+  <path class="link" d="M458 699H474"/>
+  <g class="body" text-anchor="middle">
+    <text x="141" y="686"><tspan x="141">Validate</tspan><tspan x="141" dy="29">task need</tspan></text>
+    <text x="359" y="673"><tspan x="359">Resolve first;</tspan><tspan x="359" dy="27">govern unmet</tspan><tspan x="359" dy="27">requirements</tspan></text>
+    <text x="577" y="686"><tspan x="577">Verify effects</tspan><tspan x="577" dy="29">and close</tspan></text>
+  </g>
+  <text class="note" x="44" y="782">Opt-in mutation · scoped approval · lifecycle accountability</text>
+
+  <path d="M32 839H688" stroke="#c3d0d9"/>
+  <text class="note" x="32" y="870">Retained evidence, no-op, rejection, and uncertainty remain visible.</text>
+</svg>

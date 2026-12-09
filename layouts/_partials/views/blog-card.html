@@ -2,7 +2,10 @@
 {{/* Used by the blog list and by the home "Latest" collection block. */}}
 {{ $item := .item }}
 {{ $cover := "" }}
-{{ with $item.Resources.ByType "image" }}{{ with .GetMatch "cover.*" }}{{ $cover = (.Fill "960x540 webp").Permalink }}{{ end }}{{ end }}
+{{ with $item.Resources.GetMatch "cover.*" }}
+  {{ $cover = .Permalink }}
+  {{ if ne .MediaType.SubType "svg" }}{{ $cover = (.Fill "960x540 webp").Permalink }}{{ end }}
+{{ end }}
 {{ $category := "" }}
 {{ with $item.Params.categories }}{{ $category = index . 0 }}{{ end }}
 

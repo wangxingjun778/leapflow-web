@@ -5,7 +5,8 @@
 2. Every relative ``{{< card url=... >}}`` and Markdown link in ``content/``
    points at a page that was rendered.
 3. Every path cited in a ``{{< source ... >}}`` footer exists in the LeapFlow
-   checkout, so the footers never link to a file that is not there.
+   checkout and its pinned Git revision, so uncommitted files cannot validate
+   a broken source link.
 
 Usage: python3 scripts/check_site.py public --base-path /leapflow-web/
                                   [--source-root ../leapflow]
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
@@ -118,7 +120,27 @@ def check_content(site: Path, base: str, content: Path, report: Report) -> None:
                 report.error(f"{md.relative_to(content.parent)}: unresolved link {raw!r}")
 
 
-def check_sources(content: Path, source_root: Path, report: Report) -> None:
+def check_sources(content: Path, source_root: Path, report: Report, implementation: Path) -> None:
+    """Verify citations against both the checkout and the linked commit."""
+    try:
+        metadata = implementation.read_text(encoding="utf-8")
+    except OSError as exc:
+        report.error(f"cannot read implementation baseline: {exc}")
+        return
+    match = re.search(r"""(?m)^revision:\s*(["']?)([0-9a-f]{40})\1\s*(?:#.*)?$""", metadata)
+    if match is None:
+        report.error(f"{implementation}: revision must be a full Git commit hash")
+        return
+    revision = match.group(2)
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(source_root), "ls-tree", "-r", "-t", "--name-only", revision],
+            check=True, capture_output=True, text=True, timeout=30,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        report.error(f"cannot inspect pinned source revision {revision}: {exc}")
+        return
+    committed_paths = set(result.stdout.splitlines())
     for md in sorted(content.rglob("*.md")):
         text = md.read_text(encoding="utf-8")
         for match in SOURCE.finditer(text):
@@ -129,6 +151,8 @@ def check_sources(content: Path, source_root: Path, report: Report) -> None:
                 report.checked_sources += 1
                 if not (source_root / cited).exists():
                     report.error(f"{md.relative_to(content.parent)}: source not found {cited!r}")
+                if cited.rstrip("/") not in committed_paths:
+                    report.error(f"{md.relative_to(content.parent)}: source absent at {revision}: {cited!r}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -138,6 +162,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--content", type=Path, default=Path("content"))
     ap.add_argument("--source-root", type=Path, default=Path("../leapflow"),
                     help="LeapFlow checkout for source footers; skipped when absent")
+    ap.add_argument("--implementation", type=Path, default=Path("data/implementation.yaml"),
+                    help="metadata containing the committed source revision")
     args = ap.parse_args(argv)
 
     base = args.base_path if args.base_path.endswith("/") else args.base_path + "/"
@@ -148,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     check_html(args.site, base, report)
     check_content(args.site, base, args.content, report)
     if args.source_root.is_dir():
-        check_sources(args.content, args.source_root, report)
+        check_sources(args.content, args.source_root, report, args.implementation)
     else:
         print(f"note: source root {args.source_root} not found; skipping source footer check")
 

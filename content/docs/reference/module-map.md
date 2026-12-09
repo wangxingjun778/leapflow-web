@@ -26,8 +26,9 @@ LeapFlow is one distribution with three top-level packages under `src/`: `leapfl
 | `hardware/` | HCP (`context.py`, `transport.py`), LHP (`lhp/`), `transports/`, `skills/`, `drivers/`, `providers/` |
 | `robot/` | LeRobot-derived arm facade behind the `robot_arm` transport |
 | `security/` | Risk levels, approval gate, permits, policies |
-| `evolution/` | Environment delta observation, capability plans, governance, ledger |
-| `learning/`, `copilot/`, `world_model/` | Episode learning, copilot autonomy, world-model plugin harness |
+| `evolution/` | Action evidence, session finalization, durable teacher jobs, deferred effect verification, and causal ledger |
+| `learning/` | Media evidence and understanding, learnability, capability alignment, task artifacts, document revisions, physical episodes, and trust |
+| `copilot/`, `world_model/` | Copilot autonomy, retrospective trajectory evaluation, and task guidance |
 | `dashboard/` | LeapBoard server, SDUI templates, device pages |
 | `domain/` | `PluginFiber`, `EffectScope`, value types shared across packages |
 | `storage/`, `cache/`, `hub/`, `recording/`, `telemetry/`, `monitor/`, `scheduler/`, `analysis/`, `causal/`, `privacy/`, `performance.py` | Persistence, caching, skill hub, episode recording, telemetry, findings, scheduling |
@@ -38,7 +39,7 @@ LeapFlow is one distribution with three top-level packages under `src/`: `leapfl
 |---|---|---|
 | `ToolPlugin` | `plugins/protocol.py` | Profile install or built-in list |
 | `SelectionPolicyPlugin` | `plugins/selection_policy.py` | registry |
-| `LLMProviderPlugin` | `llm/provider_registry.py` | `leapflow.llm_providers` |
+| `LLMProviderPlugin` | `llm/provider_registry.py` | `leapflow.llm_providers`; the provider call base in `llm/base.py` is an ABC |
 | `GatewayAdapterPlugin` → `PlatformAdapter` | `gateway/adapter_registry.py`, `gateway/protocol.py` | `leapflow.gateway.adapters` |
 | `ExecutionBackend`, `BackendEventSource`, `ActionDiscovery`, `AppConnector`, `PlatformEventNormalizer` | `gateway/connectors/protocol.py` | action packs, adapters |
 | `SignalSource`, `ActiveSignalSource`, `CVProcessor` | `perception/` | registry |
@@ -48,6 +49,9 @@ LeapFlow is one distribution with three top-level packages under `src/`: `leapfl
 | `NodeSkill`, `PreparedPlanningSkill`, `PlanningAlternativesSkill`, `PlanConfirmationSkill`, `ProvidingSkill` | `hardware/skills/` | `leapflow.hardware.skills` |
 | `RecoveryStrategy`, `RecoveryAuditSink`, `CheckpointStore`, `DriftVerifier` | `engine/recovery/` | priority registration |
 | `HubBackend` | `hub/protocol.py` | registry |
+| `MediaSourceResolver` | `learning/media_source.py` | Resolver registry; resolves bytes without granting evidence access |
+| `MediaLearningOperation` | `learning/media_import.py` | Shared finite import operation for CLI, TUI, and tools |
+| `LearnabilityAssessor`, `FlowAligner` | `learning/learnability.py`, `learning/flow_alignment.py` | Assessment and advisory correspondence interfaces |
 
 ## Dependency rules the tests enforce
 

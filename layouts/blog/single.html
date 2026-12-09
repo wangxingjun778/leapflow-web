@@ -2,7 +2,10 @@
 
 {{ $page := . }}
 {{ $cover := "" }}
-{{ with .Resources.ByType "image" }}{{ with .GetMatch "cover.*" }}{{ $cover = (.Fill "1920x1080 webp").Permalink }}{{ end }}{{ end }}
+{{ with .Resources.GetMatch "cover.*" }}
+  {{ $cover = .Permalink }}
+  {{ if ne .MediaType.SubType "svg" }}{{ $cover = (.Fill "1920x1080 webp").Permalink }}{{ end }}
+{{ end }}
 {{ $category := "" }}
 {{ with .Params.categories }}{{ $category = index . 0 }}{{ end }}
 {{ $author_names := slice }}
@@ -61,7 +64,10 @@
         {{ $first := index . 0 }}
         {{ with $first }}
         {{ $c := "" }}
-        {{ with .Resources.ByType "image" }}{{ with .GetMatch "cover.*" }}{{ $c = (.Fill "1200x1200 webp").Permalink }}{{ end }}{{ end }}
+        {{ with .Resources.GetMatch "cover.*" }}
+          {{ $c = .Permalink }}
+          {{ if ne .MediaType.SubType "svg" }}{{ $c = (.Fill "1200x1200 webp").Permalink }}{{ end }}
+        {{ end }}
         {{ $cat := "" }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
         <a class="dm-related__feature" href="{{ .RelPermalink }}">
           <div class="dm-related__feature-body">
@@ -77,7 +83,10 @@
         <div class="dm-related__list">
           {{ range . }}
           {{ $c := "" }}
-          {{ with .Resources.ByType "image" }}{{ with .GetMatch "cover.*" }}{{ $c = (.Fill "400x400 webp").Permalink }}{{ end }}{{ end }}
+          {{ with .Resources.GetMatch "cover.*" }}
+            {{ $c = .Permalink }}
+            {{ if ne .MediaType.SubType "svg" }}{{ $c = (.Fill "400x400 webp").Permalink }}{{ end }}
+          {{ end }}
           <a class="dm-related__item" href="{{ .RelPermalink }}">
             {{ with $c }}<img src="{{ . }}" alt="" loading="lazy" decoding="async" />{{ end }}
             <span class="dm-related__item-body">

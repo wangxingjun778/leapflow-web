@@ -1,4 +1,6 @@
 <figure class="doc-figure">
-  <img src="{{ (printf "diagrams/%s.svg" (.Get "name")) | relURL }}" alt="{{ .Get "alt" }}" loading="lazy" />
+  <div class="doc-figure__viewport{{ if .Get "wide" }} doc-figure__viewport--wide{{ end }}"{{ if .Get "wide" }} tabindex="0" role="region" aria-label="Scrollable diagram: {{ .Get "alt" }}"{{ end }}>
+    <img src="{{ (printf "diagrams/%s.svg" (.Get "name")) | relURL }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async" />
+  </div>
   <figcaption>{{ .Get "caption" }}</figcaption>
 </figure>

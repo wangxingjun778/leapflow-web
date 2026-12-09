@@ -30,10 +30,12 @@ DRAFT ──→ CANDIDATE ──→ VERIFIED ──→ PRODUCTION
   ▲           │ ≥3 failures   │ ≥3 failures  │ ≥3 failures
   │           v               v              v
   │        demote          demote         demote
-  └── internal_defect at any level → FREEZE (permanent)
+  └── internal_defect at any level → FREEZE until explicit reset
 ```
 
-Trust is per plugin, persisted in `plugin_trust_state` (DuckDB under the profile) on level transitions only, and is the only legitimate source of an approval exemption: a reload of a `PRODUCTION` plugin is auto-approved; anything below asks.
+The diagram shows constructor defaults: 5 / 20 / 50 consecutive successes and 3 consecutive failures. `PluginTrustLedger` accepts thresholds at construction. Trust is per plugin, with durable state in `plugin_trust_state` under the profile. A frozen plugin cannot regain trust through success alone; explicit `unfreeze()` resets it to `DRAFT` with cleared counters.
+
+Trust can support specific policy exemptions: a reload of a `PRODUCTION` plugin is auto-approved; anything below asks. Plugin trust, skill maturity, hardware-channel trust, and fiber lifecycle are independent. None substitutes for a physical skill's consent or a device channel's write policy.
 
 ## Operational state
 
@@ -60,4 +62,4 @@ Every plugin-management mutation is `RiskLevel.HIGH` with `allow_permanent=False
 
 With `agent.admission_policy: demand_driven` (default), registration does not make a tool callable. Discovery exposes `self_describe`, `tool_search`, `tool_describe`, and `capability_expand`; `tool_describe` activates the exact schema within the current turn. A session keeps disclosed the tools it has already called, and an unloaded tool returns a recoverable `capability_unavailable` result rather than a provider failure. Activation never bypasses approval or trust.
 
-{{< source "src/leapflow/domain/plugin_fiber.py" "src/leapflow/plugins/scoped_registry.py" "src/leapflow/security/risk.py" "docs/plugins/plugin_lifecycle_management.md" >}}
+{{< source "src/leapflow/domain/plugin_fiber.py" "src/leapflow/plugins/scoped_registry.py" "src/leapflow/security/risk.py" "src/leapflow/learning/plugin_trust.py" "src/leapflow/hardware/trust.py" "docs/plugins/plugin_lifecycle_management.md" >}}

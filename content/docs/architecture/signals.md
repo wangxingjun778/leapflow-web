@@ -5,6 +5,15 @@ weight: 2
 
 A bespoke ingestion path is a design failure. Every event source must enter as a typed signal through the same boundary, where it is normalized, admitted, and routed before it can influence a decision.
 
+## Common metadata, independent payloads
+
+`SystemEvent` provides a common index through `source`, `event_type`, `timestamp`, and `priority`. Its payload can carry semantic actions, derived observations, or evidence references; raw images and high-rate measurements remain owned by their domain objects.
+
+- `InteractionSignal` and `Keyframe` link interactions to visual time anchors.
+- `Frameset` and `ImagePlane` represent capture cycles and image planes.
+- `Reading` preserves value, unit, quality, and sequence; `Channel` declares representation, rate, and operating limits.
+- Wall-clock time supports cross-source records and audit. Monotonic time measures local intervals and freshness; it is not compared directly across processes.
+
 ## Source kinds
 
 | Kind | Implementation | Constraint |
@@ -36,11 +45,12 @@ A `RecordScope` must carry profile, workspace, and session. Image bytes stay in 
 
 - `EventBus` → episodic and working memory → promotion to semantic memory.
 - `SignalBuffer` accumulates lightweight time anchors (click coordinates, app switches, clipboard) between frame captures and binds them to a `Keyframe` when drained, so a vision model knows what happened between frames.
-- `FrameHub` synchronizes multi-camera frames and bounds preview delivery.
+- `FrameHub` shares bounded capture frames. Synchronization follows the declared capture capability; arbitrary cameras are not guaranteed to be strictly synchronized. Remote capture stays on the device node.
+- In perception-learning paths, `CausalFusionPipeline` associates triggers, responses, and outcomes with frame references and confidence. Inferred relations still require semantic and evidence checks.
 - DuckDB holds sessions, trajectories, skill index, evolution, and plugin state. Device declarations, skill files, episode artifacts, and short-term image caches each have their own home.
 
 ## Inbound classification
 
 Platform events are classified before activation. Message and callback events may enter Decide. Signal and lifecycle events are stored or routed without an LLM call by default. Ignored events — self-messages, duplicates, blocked scopes — are explicit outcomes, not silent drops.
 
-{{< source "src/leapflow/platform/normalizer.py" "src/leapflow/platform/event_bus.py" "src/leapflow/monitor/signal_noise.py" "src/leapflow/gateway/event_bridge.py" "src/leapflow/perception/signals.py" >}}
+{{< source "src/leapflow/platform/normalizer.py" "src/leapflow/platform/event_bus.py" "src/leapflow/domain/events.py" "src/leapflow/monitor/signal_noise.py" "src/leapflow/gateway/event_bridge.py" "src/leapflow/perception/signals.py" "src/leapflow/hardware/vision/frames.py" "src/leapflow/causal/pipeline.py" >}}

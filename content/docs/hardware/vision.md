@@ -12,7 +12,7 @@ A camera is declared like any device. Its frame channels are binary; the transpo
 ## Frame ownership
 
 - The node that physically holds the camera captures frames. Remote capture does not run on the host.
-- `FrameHub` synchronizes multi-camera frames (`vision.sync_tolerance_ms`, `sync_attempts`) and bounds preview delivery.
+- `FrameHub` shares bounded frames and uses available capture synchronization (`vision.sync_tolerance_ms`, `sync_attempts`). Strict synchronization depends on the declared camera capability; it is not guaranteed across arbitrary devices.
 - Cross-node frame sharing requires both the workcell `share_frames` switch and the host `hardware.share_frames` switch.
 - `hw_read` on a frame channel returns metadata; image bytes stay in the caller's short-term cache.
 

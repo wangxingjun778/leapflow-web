@@ -3,7 +3,7 @@ title: Device Onboarding
 weight: 2
 ---
 
-Bring a device up in stages. Each stage is read-only until a person confirms the declaration matches the hardware.
+Bring a device up through declaration, discovery, admission, and inspection. Device confirmation is recorded separately from the YAML description and is evaluated by the admission boundary. Unverified writable channels are read-only under the default policy.
 
 ## Onboarding ladder
 
@@ -43,6 +43,14 @@ Commissioning is a controlled first write to confirm the write path. It is appro
 | Cap | `hardware_max_devices` (default 16) refuses a directory that suddenly lists hundreds of devices |
 | Discovery sources | `yaml,host,media` by default. Media enumerates cameras and microphones without opening them. Transmitters (bluetooth) and leavers (mdns) are opt-in |
 | Unknown fields | Refused, never ignored |
+
+`HardwareRegistry.load()` collects declarations from context providers without opening devices. Its admission boundary returns `AdmissionNote` records; `LoadReport` separates admitted and rejected devices and provides the reason and remedy.
+
+- **Reject:** unreadable or invalid declarations, duplicate identifiers, unsupported protocol versions, unknown transports, or device-count limits.
+- **Read-only downgrade:** missing stopping capability or confirmation, writable channels without operating limits, or an image channel declared writable.
+- **Warning / conditional refusal:** unresolved interlocks and privacy requirements; the associated write or read must satisfy its own policy.
+
+`declaration_digest` excludes node-private transport configuration so host and node can compare the same public declaration. The registry lazily opens admitted transports, and `reconcile()` makes declaration changes visible without a restart. Discovery and verification do not prove the physical effect of a later action.
 
 ## Read-only inspection
 

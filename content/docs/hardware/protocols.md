@@ -20,7 +20,9 @@ A device declaration (`hc.v1`) is a durable, human-authored asset under `<profil
 
 ## LHP — LeapFlow Hardware Protocol
 
-LHP is the wire data plane in `hardware/lhp/`. It serializes HCP requests over JSON Lines between a host and a fabric node. `protocol.py` is dependency-free. Version 2 is current; version 1 remains compatible.
+LHP is the wire data plane in `hardware/lhp/`. It serializes HCP requests over JSON Lines between a host and a node, carrying discovery, request routing, and status aggregation. Local deployment is the single-node case of this device network. `protocol.py` is dependency-free. Version 2 is current; version 1 remains compatible.
+
+HCP owns device descriptions and operation semantics; LHP locates the owning node; southbound adapters connect ROS 2, vendor SDKs, external services, and simulated devices. A supported adapter can admit a new device from its YAML declaration, subject to validation and confirmation. New protocols need an adapter plus registration, lifecycle management, and tests.
 
 Frames are bounded request/response exchanges, not infinite push streams. Freshness is tracked per frame. Cross-node frame sharing requires the workcell `share_frames` switch and the host `hardware.share_frames` switch.
 
@@ -51,8 +53,16 @@ The host sends goals; the node decomposes them locally. A skill is planned on th
 
 ## Leases and permits
 
-- **Execution permits** are Ed25519-signed, single-use, nonce-protected, TTL-limited, and bound to a request or run digest. The node verifies the permit and still re-runs local safety.
+- **Execution permits** are Ed25519-signed, single-use, nonce-protected, TTL-limited, and bound to a request or run digest. `permit_required` verifies them; `observe_only` refuses writes; the explicitly selected `trusted_v1` compatibility mode does not verify permits. Device limits still apply.
 - **Control sessions** are node-local with a lease deadman. The host `ControlBus` is forbidden over LHP.
-- **Write modes** are `permit_required` (default), `observe_only`, and `trusted_v1`. The latter two are labelled downgrades for isolated benches.
+- **Write modes** are `permit_required` (default), `observe_only` (read-only), and `trusted_v1` (explicit compatibility). Connection authentication, execution consent, and device confirmation serve separate purposes.
+
+### Single writes and node skills
+
+`hw_actuate` checks the device, channel, and feasibility, asks `WriteGovernor` to evaluate approval, then sends a write request. `WriteAuthority` rechecks the request under the node's write mode before the device transport acts.
+
+`hw_skill_run` uses `SkillService` to validate a plan or verified preview, parameters, and digest. The node checks the applicable run permit, plan cache, calibration, freshness, device occupancy, and local motion guards. Reusing a preview saves planning work; it does not bypass consent or admission. A dry run dispatches no action.
+
+Both paths return typed outcomes with the actual side-effect state. A timed-out or disconnected write may have taken effect; `UNKNOWN` requires verification before retry. A halt attempts controlled holding, without releasing torque. If no fresh state supports a hold target, it sends no speculative target and reports that limitation.
 
 {{< source "src/leapflow/hardware/context.py" "src/leapflow/hardware/transport.py" "src/leapflow/hardware/lhp/" "src/leapflow/hardware/transports/" >}}

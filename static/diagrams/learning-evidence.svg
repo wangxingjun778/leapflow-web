@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img" aria-labelledby="title desc">
+  <title id="title">Evidence roles and time in learned skills</title>
+  <desc id="desc">Historical media supports a draft procedure, declared capabilities support advisory alignment, and fresh observations support current execution checks. A past outcome or a declared operation is insufficient to verify a current postcondition.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526576"/></marker></defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill: #152c3b; }
+    .heading { font-size: 27px; font-weight: 650; }
+    .label { font-size: 21px; font-weight: 650; }
+    .body { font-size: 20px; }
+    .note { font-size: 18px; fill: #425969; }
+    .link { fill: none; stroke: #526576; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <rect width="720" height="720" rx="18" fill="#f5f7fa"/>
+  <text class="heading" x="32" y="48">Evidence has a role and a time</text>
+  <text class="body" x="32" y="80">A learned procedure keeps these distinctions intact.</text>
+  <text class="note" x="32" y="119">EVIDENCE</text>
+  <text class="note" x="472" y="119">SUPPORTED USE</text>
+
+  <rect x="32" y="140" width="386" height="140" rx="10" fill="#e7f4ef" stroke="#b5d8cd"/>
+  <text class="label" x="52" y="177">Historical media</text>
+  <text class="body" x="52" y="211"><tspan x="52">What was demonstrated?</tspan><tspan x="52" dy="29">Observed order and state relations</tspan></text>
+  <path class="link" d="M425 210H464"/>
+  <rect x="472" y="140" width="216" height="140" rx="10" fill="#fff" stroke="#c3d0d9"/>
+  <text class="label" text-anchor="middle" x="580" y="199"><tspan x="580">Draft procedure</tspan></text>
+  <text class="body" text-anchor="middle" x="580" y="231">Historical claims</text>
+
+  <rect x="32" y="307" width="386" height="140" rx="10" fill="#e9effb" stroke="#bacbe4"/>
+  <text class="label" x="52" y="344">Declared capabilities</text>
+  <text class="body" x="52" y="378"><tspan x="52">Which operations are available?</tspan><tspan x="52" dy="29">Interfaces, bounds, and topology</tspan></text>
+  <path class="link" d="M425 377H464"/>
+  <rect x="472" y="307" width="216" height="140" rx="10" fill="#fff" stroke="#c3d0d9"/>
+  <text class="label" text-anchor="middle" x="580" y="366">Advisory alignment</text>
+  <text class="body" text-anchor="middle" x="580" y="398">Declared fit</text>
+
+  <rect x="32" y="474" width="386" height="140" rx="10" fill="#fcf0dc" stroke="#e0ca9f"/>
+  <text class="label" x="52" y="511">Fresh observations</text>
+  <text class="body" x="52" y="545"><tspan x="52">What is true in this attempt?</tspan><tspan x="52" dy="29">Current conditions and outcomes</tspan></text>
+  <path class="link" d="M425 544H464"/>
+  <rect x="472" y="474" width="216" height="140" rx="10" fill="#fff" stroke="#c3d0d9"/>
+  <text class="label" text-anchor="middle" x="580" y="533">Execution checks</text>
+  <text class="body" text-anchor="middle" x="580" y="565">Current evidence</text>
+
+  <path d="M32 647H688" stroke="#c3d0d9"/>
+  <text class="body" x="32" y="680">Current postconditions require current evidence.</text>
+</svg>
