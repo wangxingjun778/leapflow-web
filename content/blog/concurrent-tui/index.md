@@ -5,9 +5,9 @@ date: '2026-11-26'
 authors: [LeapFlow Team]
 categories: [Engineering]
 tags: [sessions, daemon, tui, governance]
+diagram: leapflow-system-lite
 cover:
-  image: 'cover.jpg'
-  alt: 'Abstract signal streams splitting into isolated channels'
+  alt: 'Runtime responsibilities from signals through context, decisions, actions, and experience'
 ---
 
 A shared daemon can reduce duplicated services without combining the conversations that use them. For an agent runtime, this separation includes more than message history: task scope, workspace, context usage, pending actions, and approvals must remain associated with the originating session.

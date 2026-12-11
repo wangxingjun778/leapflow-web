@@ -1,0 +1,155 @@
+{{/* Language-aware Pagefind search, using the theme's existing Alpine search store. */}}
+<div x-data="searchModal()" x-show="$store.search.open" x-cloak style="display:none"
+  @keydown.escape.window="$store.search.open = false"
+  @keydown.cmd.k.window.prevent="$store.search.open = !$store.search.open"
+  @keydown.ctrl.k.window.prevent="$store.search.open = !$store.search.open"
+  @keydown.window="navigate($event)"
+  class="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm" data-pagefind-ignore>
+  <div class="absolute inset-0" @click="$store.search.open = false"></div>
+  <section role="dialog" aria-modal="true" aria-label="{{ i18n "site_search" }}"
+    @keydown.tab="trapFocus($event)"
+    class="relative mx-4 mt-[10vh] max-w-3xl sm:mx-auto rounded-2xl bg-white dark:bg-gray-900 shadow-2xl overflow-hidden">
+    <div class="flex items-center gap-3 border-b border-gray-200 dark:border-gray-800 px-4 py-3">
+      <input x-ref="searchInput" x-model="query" type="search" autocomplete="off"
+        @input="requestId++; loading = !!query.trim(); hasSearched = false; error = false"
+        @input.debounce.300ms="search()"
+        placeholder="{{ i18n "search_placeholder" }}" aria-label="{{ i18n "site_search" }}"
+        class="min-w-0 flex-1 bg-transparent text-lg outline-none text-gray-900 dark:text-gray-100" />
+      <button type="button" @click="$store.search.open = false" aria-label="{{ i18n "search_close" }}"
+        class="rounded px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">Esc</button>
+    </div>
+    <div x-show="query && availableFilters.length" class="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-800 px-4 py-3">
+      <button type="button" @click="activeFilter = null; search()" :aria-pressed="activeFilter === null"
+        class="rounded-full border px-3 py-1 text-sm">{{ i18n "search_all" }}</button>
+      <template x-for="filter in availableFilters" :key="filter.key">
+        <button type="button" @click="activeFilter = filter; search()" :aria-pressed="activeFilter?.key === filter.key"
+          class="rounded-full border px-3 py-1 text-sm" x-text="filter.label + ' (' + filter.count + ')'"></button>
+      </template>
+    </div>
+    <div class="max-h-[60vh] overflow-y-auto">
+      <div x-show="!query" class="p-6">
+        <h2 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-300">{{ i18n "search_suggestions" }}</h2>
+        <div class="flex flex-wrap gap-2">
+          {{ range site.Params.hugoblox.search.suggestions }}
+          <button type="button" data-query="{{ . }}" @click="query = $el.dataset.query; search()"
+            class="rounded-full border px-4 py-2 text-sm">{{ . }}</button>
+          {{ end }}
+        </div>
+      </div>
+      <div class="divide-y divide-gray-200 dark:divide-gray-800">
+        <template x-for="(result, index) in results" :key="result.url">
+          <a :href="result.url" @mouseenter="selectedIndex = index" @click="$store.search.open = false"
+            :class="selectedIndex === index ? 'bg-primary-50 dark:bg-primary-900/20' : ''"
+            class="search-result block px-6 py-4 hover:bg-gray-50 dark:hover:bg-gray-800">
+            <div class="mb-2 flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400">
+              <span x-text="typeLabels[result.filters?.type?.[0]] || ''"></span>
+              <span x-text="result.filters?.category?.[0] || ''"></span>
+            </div>
+            <h3 class="mb-2 text-lg font-semibold" x-text="result.meta.title || text.untitled"></h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300" x-html="result.excerpt"></p>
+          </a>
+        </template>
+      </div>
+      <div role="status" aria-live="polite" class="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
+        <p x-show="query && loading">{{ i18n "search_loading" }}</p>
+        <p x-show="query && hasSearched && !loading && !error && !results.length">{{ i18n "search_empty" }}</p>
+        <p x-show="error">{{ i18n "search_error" }}</p>
+        <button type="button" x-show="query && hasSearched && !loading && !results.length" @click="query = ''; search(); $refs.searchInput.focus()"
+          class="mt-3 text-primary-600 dark:text-primary-400">{{ i18n "search_clear" }}</button>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 px-4 py-3 text-xs text-gray-500 dark:text-gray-400">
+      <span>↑↓ {{ i18n "search_navigate" }}</span><span class="ml-4">↵ {{ i18n "search_select" }}</span>
+    </div>
+  </section>
+</div>
+<script>
+function searchModal() {
+  return {
+    query: '', results: [], loading: false, hasSearched: false, error: false,
+    selectedIndex: -1, activeFilter: null, availableFilters: [], requestId: 0,
+    pagefind: null, ready: null, previousFocus: null, previousOverflow: '',
+    text: {untitled: {{ i18n "search_untitled" }}},
+    typeLabels: {docs: {{ i18n "docs" }}, blog: {{ i18n "blog_label" }}},
+    init() {
+      this.$watch('$store.search.open', (open) => {
+        if (open) {
+          this.previousFocus = document.activeElement;
+          this.previousOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          this.$nextTick(() => this.$refs.searchInput.focus());
+        } else {
+          document.body.style.overflow = this.previousOverflow;
+          this.requestId++;
+          this.query = ''; this.results = []; this.loading = false;
+          this.hasSearched = false; this.error = false; this.selectedIndex = -1;
+          this.activeFilter = null; this.availableFilters = [];
+          this.previousFocus?.focus();
+        }
+      });
+    },
+    async loadIndex() {
+      if (!this.ready) {
+        this.ready = (async () => {
+          const path = window.hbb?.assetPaths?.pagefind ?? {{ "pagefind/pagefind.js" | relURL }};
+          this.pagefind = await import(path);
+          await this.pagefind.init();
+          return this.pagefind;
+        })().catch((error) => { this.ready = null; throw error; });
+      }
+      return this.ready;
+    },
+    async search() {
+      const request = ++this.requestId;
+      if (!this.query.trim()) {
+        this.results = []; this.loading = false; this.hasSearched = false; this.error = false;
+        this.selectedIndex = -1; this.activeFilter = null; this.availableFilters = [];
+        return;
+      }
+      this.loading = true; this.hasSearched = false; this.error = false;
+      try {
+        const index = await this.loadIndex();
+        const options = this.activeFilter ? {filters: {[this.activeFilter.category]: this.activeFilter.value}} : {};
+        const response = await index.search(this.query, options);
+        const results = await Promise.all(response.results.slice(0, 10).map((result) => result.data()));
+        if (request !== this.requestId) return;
+        this.results = results;
+        this.availableFilters = Object.entries(response.totalFilters || response.filters || {})
+          .filter(([category]) => category === 'type' || category === 'category')
+          .flatMap(([category, values]) => Object.entries(values).map(([value, count]) => ({
+            category, value, count, key: category + ':' + value,
+            label: category === 'type' ? (this.typeLabels[value] || value) : value
+          })));
+        this.selectedIndex = results.length ? 0 : -1;
+      } catch (error) {
+        if (request !== this.requestId) return;
+        console.error('Pagefind search failed:', error);
+        this.results = []; this.error = true;
+      } finally {
+        if (request === this.requestId) { this.loading = false; this.hasSearched = true; }
+      }
+    },
+    navigate(event) {
+      if (!this.$store.search.open || this.loading || event.isComposing || !this.results.length) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        this.selectedIndex = (this.selectedIndex + step + this.results.length) % this.results.length;
+        this.$nextTick(() => this.$root.querySelectorAll('.search-result')[this.selectedIndex]?.scrollIntoView({block: 'nearest'}));
+      } else if (event.key === 'Enter' && event.target === this.$refs.searchInput && this.selectedIndex >= 0) {
+        event.preventDefault();
+        window.location.href = this.results[this.selectedIndex].url;
+        this.$store.search.open = false;
+      }
+    },
+    trapFocus(event) {
+      const items = [...this.$root.querySelectorAll('a[href], button, input')].filter((item) => item.offsetParent !== null);
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    }
+  };
+}
+document.addEventListener('alpine:init', () => { Alpine.store('search', {open: false}); });
+</script>
+<style>[x-cloak] { display: none !important; }</style>

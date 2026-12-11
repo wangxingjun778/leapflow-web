@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+<marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#25505c"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b2d26"/></marker>
+</defs>
+<rect width="1400" height="800" fill="#ffffff"/>
+<text x="40" y="52" font-size="24" font-weight="700" fill="#1f2933" text-anchor="start" font-family="'Source Serif 4','Source Serif Pro',Georgia,'Songti SC','Noto Serif CJK SC',serif">Write Governance: Tool Invocation to Device Write</text>
+<text x="40" y="78" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Single writes and node skills have distinct entry points; pre-dispatch refusal differs from failure after dispatch.</text>
+<rect x="24" y="156" width="1352" height="214" rx="10" ry="10" fill="#fffcf5" stroke="#e2ddd2" stroke-width="1.2" opacity="1.0"/>
+<text x="46" y="186" font-size="17" font-weight="700" fill="#b45309" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Host</text>
+<text x="46" y="206" font-size="9.4" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="0.6">HOST / GOVERNANCE</text>
+<rect x="24" y="442" width="1352" height="214" rx="10" ry="10" fill="#f5fbf9" stroke="#e2ddd2" stroke-width="1.2" opacity="1.0"/>
+<text x="46" y="472" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Node</text>
+<text x="46" y="492" font-size="9.4" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="0.6">NODE / RECHECK &amp; EXECUTE</text>
+<rect x="200" y="222" width="212" height="128" rx="6" ry="6" fill="#ffffff" stroke="#b45309" stroke-width="1.1" opacity="1.0"/>
+<text x="306.0" y="243.648" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">① Channel / plan</text>
+<text x="306.0" y="263.488" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">checks</text>
+<text x="306.0" y="286.038" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">HardwareTools /</text>
+<text x="306.0" y="303.17400000000004" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SkillService</text>
+<text x="306.0" y="320.31" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Check channels / obtain</text>
+<text x="306.0" y="337.446" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">node plan</text>
+<rect x="434" y="222" width="212" height="128" rx="6" ry="6" fill="#ffffff" stroke="#b45309" stroke-width="1.1" opacity="1.0"/>
+<text x="540.0" y="253.56799999999998" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">② Safety constraints</text>
+<text x="540.0" y="276.11799999999994" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Evaluate path-specific</text>
+<text x="540.0" y="293.25399999999996" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">safety policy</text>
+<text x="540.0" y="310.38999999999993" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Device limits constrain</text>
+<text x="540.0" y="327.52599999999995" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">node execution</text>
+<path d="M414,228 L430,228" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="430.0,228.0 422.0,232.0 422.0,224.0" fill="#52606d"/>
+<rect x="668" y="222" width="212" height="128" rx="6" ry="6" fill="#ffffff" stroke="#b45309" stroke-width="1.1" opacity="1.0"/>
+<text x="774.0" y="252.216" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">③ Risk / execution</text>
+<text x="774.0" y="272.056" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">scope</text>
+<text x="774.0" y="294.606" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Feasibility and plan digest</text>
+<text x="774.0" y="311.742" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Feasibility · execution</text>
+<text x="774.0" y="328.878" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">approval</text>
+<path d="M648,228 L664,228" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="664.0,228.0 656.0,232.0 656.0,224.0" fill="#52606d"/>
+<rect x="902" y="222" width="212" height="128" rx="6" ry="6" fill="#ffffff" stroke="#b45309" stroke-width="1.1" opacity="1.0"/>
+<text x="1008.0" y="253.56799999999998" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">④ Approval / trust</text>
+<text x="1008.0" y="276.11799999999994" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Default: reversible</text>
+<text x="1008.0" y="293.25399999999996" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">VERIFIED+ exemption</text>
+<text x="1008.0" y="310.38999999999993" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Explicit policy / skill</text>
+<text x="1008.0" y="327.52599999999995" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">consent</text>
+<path d="M882,228 L898,228" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="898.0,228.0 890.0,232.0 890.0,224.0" fill="#52606d"/>
+<rect x="1136" y="222" width="212" height="128" rx="6" ry="6" fill="#ffffff" stroke="#b45309" stroke-width="1.1" opacity="1.0"/>
+<text x="1242.0" y="262.136" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">⑤ Execution permit</text>
+<text x="1242.0" y="284.68600000000004" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Enforced under</text>
+<text x="1242.0" y="301.82200000000006" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">permit_required</text>
+<text x="1242.0" y="318.958" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">digest · nonce · TTL</text>
+<path d="M1116,228 L1132,228" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1132.0,228.0 1124.0,232.0 1124.0,224.0" fill="#52606d"/>
+<rect x="200" y="508" width="356" height="122" rx="6" ry="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" opacity="1.0"/>
+<text x="378.0" y="553.704" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">⑥ WriteAuthority recheck</text>
+<text x="378.0" y="576.254" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Evaluate write_mode; permit_required verifies</text>
+<text x="378.0" y="593.39" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">signatures and an independent digest</text>
+<rect x="586" y="508" width="356" height="122" rx="6" ry="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" opacity="1.0"/>
+<text x="764.0" y="545.136" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">⑦ Exclusion / leases</text>
+<text x="764.0" y="567.686" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Expired requests halt; unresolved dispatch</text>
+<text x="764.0" y="584.822" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">retains devices; halt again after delayed</text>
+<text x="764.0" y="601.9580000000001" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">effects</text>
+<path d="M558,518 L582,518" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="582.0,518.0 574.0,522.0 574.0,514.0" fill="#52606d"/>
+<rect x="972" y="508" width="356" height="122" rx="6" ry="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.1" opacity="1.0"/>
+<text x="1150.0" y="553.704" font-size="15.5" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">⑧ HCP write</text>
+<text x="1150.0" y="576.254" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">write returns WriteOutcome; failure preserves</text>
+<text x="1150.0" y="593.39" font-size="12.6" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">effects already incurred</text>
+<path d="M944,518 L968,518" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="968.0,518.0 960.0,522.0 960.0,514.0" fill="#52606d"/>
+<path d="M306.0,132 L306.0,218" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="306.0,218.0 302.0,210.0 310.0,210.0" fill="#52606d"/>
+<text x="318.0" y="126" font-size="12.6" font-weight="400" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Task decision: single write / node skill</text>
+<path d="M1312,350 L1312,386 L378.0,386 L378.0,502" fill="none" stroke="#4338ca" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="378.0,502.0 374.0,494.0 382.0,494.0" fill="#52606d"/>
+<text x="1298" y="411" font-size="12.4" font-weight="400" fill="#4338ca" text-anchor="end" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">LHP: JSON Lines, ≤ 1 MiB; write mode determines permit attachment</text>
+<text x="1298" y="432" font-size="11.6" font-weight="400" fill="#7b8794" text-anchor="end" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Nodes recheck authority and plans before execution; halt reports actual stopping effects</text>
+<rect x="24" y="692" width="1352" height="52" rx="8" ry="8" fill="#ffffff" stroke="#d9d4c9" stroke-width="1.2" opacity="1.0"/>
+<text x="46" y="716" font-size="14" font-weight="700" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Pre-execution refusal → side_effect_state=none</text>
+<text x="46" y="734" font-size="12" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">After dispatch, preserve none / committed / partial / unknown; non-none blocks automatic replay</text>
+<text x="1354" y="722" font-size="12.4" font-weight="400" fill="#7b8794" text-anchor="end" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">halt bypasses approval; remote reachability still applies</text>
+</svg>

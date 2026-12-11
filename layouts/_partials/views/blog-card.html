@@ -1,11 +1,7 @@
 {{/* Blog card: 16:9 cover, category chip, title, summary, Learn more. */}}
 {{/* Used by the blog list and by the home "Latest" collection block. */}}
 {{ $item := .item }}
-{{ $cover := "" }}
-{{ with $item.Resources.GetMatch "cover.*" }}
-  {{ $cover = .Permalink }}
-  {{ if ne .MediaType.SubType "svg" }}{{ $cover = (.Fill "960x540 webp").Permalink }}{{ end }}
-{{ end }}
+{{ $cover := partial "dm/cover-src" $item }}
 {{ $category := "" }}
 {{ with $item.Params.categories }}{{ $category = index . 0 }}{{ end }}
 
@@ -17,6 +13,6 @@
     {{ with $category }}<span class="dm-chip">{{ . }}</span>{{ end }}
     <h3 class="dm-card__title">{{ $item.Title }}</h3>
     {{ with $item.Params.summary }}<p class="dm-card__text">{{ . | plainify | truncate 160 }}</p>{{ end }}
-    <span class="dm-card__more">Learn more →</span>
+    <span class="dm-card__more">{{ i18n "read_more" }} →</span>
   </div>
 </a>

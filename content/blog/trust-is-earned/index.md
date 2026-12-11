@@ -5,9 +5,9 @@ date: '2026-11-19'
 authors: [LeapFlow Team]
 categories: [Safety]
 tags: [trust, plugins, approval, governance]
+diagram: leapflow-learn-evolve
 cover:
-  image: 'cover.jpg'
-  alt: 'Abstract four-step ladder of light against a dark background'
+  alt: 'Independent evidence chains for demonstration learning, execution feedback, and capability evolution'
 ---
 
 A plugin can be installed and enabled before its reliability is established. An agent runtime therefore needs to distinguish capability availability from evidence about its behavior, and both from permission to perform a particular action.

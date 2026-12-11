@@ -5,7 +5,7 @@ hugoblox:
     organization: LeapFlow
     type: organization
     tagline: Learning and Evolving from Actual Practice
-    description: A signal-driven agent runtime for coding, desktop workflows, collaboration, and governed physical AI. Learn LeapFlow's OODA engine, plugin lifecycle, and hardware fabric.
+    description: A signal-driven agent runtime connecting task context, plugin capabilities, hardware execution, and evidence-based learning.
   theme:
     mode: system
     pack: default
@@ -24,14 +24,14 @@ hugoblox:
     align: center
     search: true
     theme_toggle: true
-    language_switcher: false
+    language_switcher: true
     cta:
       enable: true
       text: GitHub
       url: https://github.com/modelscope/leapflow
   footer:
     style: minimal
-    language_switcher: false
+    language_switcher: true
     text: 'Learning and Evolving from Actual Practice.'
   copyright:
     notice: '© {year} LeapFlow. Apache License 2.0.'

@@ -1,0 +1,73 @@
+{{ define "main" }}
+<article class="lf-home" data-pagefind-body>
+  {{ with .Params.hero }}
+  <section class="lf-hero">
+    <div class="dm-container">
+      <p class="dm-eyebrow">{{ .eyebrow }}</p>
+      <h1>{{ .title | safeHTML }}</h1>
+      <p class="lf-hero__text">{{ .text }}</p>
+      <div class="lf-actions">
+        <a class="lf-button" href="{{ .primary.url | relLangURL }}">{{ .primary.text }} <span aria-hidden="true">→</span></a>
+        <a class="lf-text-link" href="{{ .secondary.url | relLangURL }}">{{ .secondary.text }} <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="lf-note">{{ .note }}</p>
+    </div>
+  </section>
+  {{ end }}
+  {{ with .Params.overview }}
+  <section class="lf-section lf-overview">
+    <div class="dm-container lf-split">
+      <div>
+        <p class="dm-eyebrow">{{ .eyebrow }}</p>
+        <h2>{{ .title | safeHTML }}</h2>
+        <p class="dm-section-text">{{ .text }}</p>
+        <div class="lf-responsibilities">
+          {{ range .items }}
+          <div><h3><a href="{{ .url | relLangURL }}">{{ .title }} <span aria-hidden="true">↗</span></a></h3><p>{{ .text }}</p></div>
+          {{ end }}
+        </div>
+      </div>
+      {{ partial "dm/home-figure" (dict "section" . "page" $) }}
+    </div>
+  </section>
+  {{ end }}
+  {{ with .Params.learning }}
+  <section class="lf-section lf-learning">
+    <div class="dm-container">
+      <p class="dm-eyebrow">{{ .eyebrow }}</p>
+      <h2>{{ .title }}</h2>
+      <p class="dm-section-text lf-measure">{{ .text }}</p>
+      {{ partial "dm/home-figure" (dict "section" . "page" $) }}
+      <div class="lf-grid">
+        {{ range .items }}<div><h3><a href="{{ .url | relLangURL }}">{{ .title }} <span aria-hidden="true">↗</span></a></h3><p>{{ .text }}</p></div>{{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+  {{ with .Params.surfaces }}
+  <section class="lf-section">
+    <div class="dm-container">
+      <p class="dm-eyebrow">{{ .eyebrow }}</p>
+      <h2>{{ .title }}</h2>
+      <div class="lf-grid lf-surface-grid">
+        {{ range .items }}<a class="lf-surface" href="{{ .url | relLangURL }}"><h3>{{ .title }} <span aria-hidden="true">↗</span></h3><p>{{ .text }}</p></a>{{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+  {{ with .Params.articles }}
+  <section class="lf-section lf-articles">
+    <div class="dm-container">
+      <p class="dm-eyebrow">{{ .eyebrow }}</p>
+      <div class="lf-heading-row"><h2>{{ .title }}</h2><a class="lf-text-link" href="{{ .link.url | relLangURL }}">{{ .link.text }} →</a></div>
+      <div class="dm-card-grid">
+        {{ range first 3 (where $.Site.RegularPages "Type" "blog").ByDate.Reverse }}{{ partial "views/blog-card" (dict "item" .) }}{{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+  {{ with .Params.start }}
+  <section class="lf-section lf-start"><div class="dm-container"><h2>{{ .title }}</h2><p class="dm-section-text lf-measure">{{ .text }}</p><a class="lf-button" href="{{ .link.url | relLangURL }}">{{ .link.text }} →</a></div></section>
+  {{ end }}
+</article>
+{{ end }}

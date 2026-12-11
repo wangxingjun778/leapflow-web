@@ -2,3 +2,36 @@ en:
   languageCode: en-us
   languageName: English
   weight: 1
+zh:
+  languageCode: zh-CN
+  languageName: 简体中文
+  hasCJKLanguage: true
+  weight: 2
+  menus:
+    main:
+      - {name: 首页, url: /, weight: 10}
+      - {name: 文档, url: docs/, weight: 20}
+      - {name: 系统架构, url: docs/architecture/, weight: 30}
+      - {name: 硬件, url: docs/hardware/, weight: 40}
+      - {name: 博客, url: blog/, weight: 45}
+      - {name: 社区, url: community/, weight: 50}
+    sidebar:
+      - identifier: more
+        name: 资源
+        params: {type: separator}
+        weight: 1
+      - {identifier: source, name: 'GitHub ↗', url: 'https://github.com/modelscope/leapflow', weight: 2}
+      - {identifier: issues, name: '报告问题 ↗', url: 'https://github.com/modelscope/leapflow/issues', weight: 3}
+  params:
+    hugoblox:
+      identity:
+        tagline: 从实际实践中学习与演化
+        description: 基于信号的智能体运行时，连接任务上下文、插件能力、硬件执行与可追溯的学习反馈。
+      footer:
+        text: 从实际实践中学习与演化。
+      copyright:
+        notice: '© {year} LeapFlow。Apache License 2.0。'
+      search:
+        suggestions: [快速开始, HCP, LHP, 渐进信任, 标定]
+      locale:
+        date_format: '2006年1月2日'

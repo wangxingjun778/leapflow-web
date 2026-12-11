@@ -5,6 +5,8 @@ weight: 2
 
 Bring a device up through declaration, discovery, admission, and inspection. Device confirmation is recorded separately from the YAML description and is evaluated by the admission boundary. Unverified writable channels are read-only under the default policy.
 
+{{< diagram name="leapflow-device-onboarding" wide="true" alt="Declaration, discovery, admission, reports, and governed use, with independent operator confirmation." caption="Discovery does not connect to devices. Admission is the shared fail-closed decision point; reports retain refusals, read-only downgrades, and remedies." >}}
+
 ## Declare and inspect
 
 ```bash

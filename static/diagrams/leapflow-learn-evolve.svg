@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="972" viewBox="0 0 1280 972" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+<marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#25505c"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b2d26"/></marker>
+</defs>
+<rect width="1280" height="972" fill="#ffffff"/>
+<text x="32" y="46" font-size="30" font-weight="700" fill="#1f2933" text-anchor="start" font-family="'Source Serif 4','Source Serif Pro',Georgia,'Songti SC','Noto Serif CJK SC',serif">学习与演化：证据、知识与能力</text>
+<path d="M34,78 L66,78" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="66.0,78.0 58.0,82.0 58.0,74.0" fill="#25505c"/>
+<text x="78" y="83" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">主要处理关系</text>
+<path d="M250,78 L282,78" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="282.0,78.0 274.0,82.0 274.0,74.0" fill="#25505c"/>
+<text x="294" y="83" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">条件性需求与跨会话反馈</text>
+<rect x="32" y="108" width="1180" height="200" rx="8" ry="8" fill="#eef3f4" stroke="#9db3b9" stroke-width="1.2" opacity="1.0"/>
+<text x="56" y="136" font-size="17" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">演示学习</text>
+<text x="270" y="136" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">已有视频或录制 → 任务语义与技能草稿</text>
+<rect x="56" y="158" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="184.0" y="197.21999999999997" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">证据获取</text>
+<text x="184.0" y="221.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">media_import.py</text>
+<text x="184.0" y="240.67999999999998" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">来源准入 · 保留可核验证据</text>
+<path d="M312,214 L346,214" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="346.0,214.0 338.0,218.0 338.0,210.0" fill="#25505c"/>
+<rect x="348" y="158" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="476.0" y="197.21999999999997" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">任务理解与评估</text>
+<text x="476.0" y="221.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">media_analysis.py</text>
+<text x="476.0" y="240.67999999999998" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">learnability.py · 可学习性</text>
+<path d="M604,214 L638,214" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="638.0,214.0 630.0,218.0 630.0,210.0" fill="#25505c"/>
+<rect x="640" y="158" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="768.0" y="197.21999999999997" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">能力对齐</text>
+<text x="768.0" y="221.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">flow_alignment.py</text>
+<text x="768.0" y="240.67999999999998" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">对照当前能力 · 保留未解问题</text>
+<path d="M896,214 L930,214" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="930.0,214.0 922.0,218.0 922.0,210.0" fill="#25505c"/>
+<rect x="932" y="158" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="1060.0" y="187.7" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">草稿发布</text>
+<text x="1060.0" y="212.12" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">media_draft.py ·</text>
+<text x="1060.0" y="231.16" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">task_artifact.py</text>
+<text x="1060.0" y="250.20000000000002" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SKILL.md + task.json · DRAFT</text>
+<rect x="32" y="336" width="1180" height="200" rx="8" ry="8" fill="#eef3f4" stroke="#9db3b9" stroke-width="1.2" opacity="1.0"/>
+<text x="56" y="364" font-size="17" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">执行反馈</text>
+<text x="270" y="364" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">工具与物理任务的执行事实 → 回顾评价与改进建议</text>
+<rect x="56" y="386" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="184.0" y="425.21999999999997" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">执行证据</text>
+<text x="184.0" y="449.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">ActionRecorder</text>
+<text x="184.0" y="468.68" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">动作过程 · 结果与失败</text>
+<path d="M312,442 L346,442" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="346.0,442.0 338.0,446.0 338.0,438.0" fill="#25505c"/>
+<rect x="348" y="386" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="476.0" y="425.21999999999997" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">会话归档</text>
+<text x="476.0" y="449.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SessionFinalizer</text>
+<text x="476.0" y="468.68" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">归档新增证据 · 排队评估</text>
+<path d="M604,442 L638,442" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="638.0,442.0 630.0,446.0 630.0,438.0" fill="#25505c"/>
+<rect x="640" y="386" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="768.0" y="425.21999999999997" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">回顾评价</text>
+<text x="768.0" y="449.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">DurableTeacherWorker</text>
+<text x="768.0" y="468.68" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">TrajectoryGrader</text>
+<path d="M896,442 L930,442" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="930.0,442.0 922.0,446.0 922.0,438.0" fill="#25505c"/>
+<rect x="932" y="386" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="1060.0" y="415.7" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">知识与技能反馈</text>
+<text x="1060.0" y="440.12" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">蒸馏知识</text>
+<text x="1060.0" y="459.16" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">DocumentRevisionService</text>
+<text x="1060.0" y="478.2" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">待审阅的技能修订</text>
+<path d="M768,498 L768,562 L184,562 L184,640" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="184.0,640.0 180.0,632.0 188.0,632.0" fill="#25505c"/>
+<text x="476" y="551" font-size="14" font-weight="400" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">教师提出的能力获取假设</text>
+<rect x="32" y="594" width="1180" height="200" rx="8" ry="8" fill="#eef3f4" stroke="#9db3b9" stroke-width="1.2" opacity="1.0"/>
+<text x="56" y="622" font-size="17" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">能力演化</text>
+<text x="270" y="622" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">任务相关的环境变化或能力缺口 → 复用、变更或人工处理</text>
+<rect x="56" y="644" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="184.0" y="683.22" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">证据支持的需求</text>
+<text x="184.0" y="707.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">CapabilityRequirement</text>
+<text x="184.0" y="726.68" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">任务相关性 · 证据校验</text>
+<path d="M312,700 L346,700" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="346.0,700.0 338.0,704.0 338.0,696.0" fill="#25505c"/>
+<rect x="348" y="644" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="476.0" y="683.22" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">实时能力解析</text>
+<text x="476.0" y="707.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">CapabilityResolver</text>
+<text x="476.0" y="726.68" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">已满足：复用 · 无新增能力</text>
+<path d="M604,700 L638,700" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="638.0,700.0 630.0,704.0 630.0,696.0" fill="#25505c"/>
+<text x="622" y="690" font-size="11" font-weight="400" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">未满足</text>
+<rect x="640" y="644" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="768.0" y="683.22" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">受治理变更</text>
+<text x="768.0" y="707.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">AdaptivePluginLoop</text>
+<text x="768.0" y="726.68" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">策略 · 验证 · 审批 · 生命周期</text>
+<path d="M896,700 L930,700" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="930.0,700.0 922.0,704.0 922.0,696.0" fill="#25505c"/>
+<rect x="932" y="644" width="256" height="112" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="1060.0" y="683.22" font-size="17" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">效果验证</text>
+<text x="1060.0" y="707.64" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">CapabilityEffectVerifier</text>
+<text x="1060.0" y="726.68" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">观测效果 → 信任与隔离</text>
+<text x="672" y="783" font-size="14" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">策略拒绝或需人工处理：保留结论，停止自主变更</text>
+<path d="M1188,214 L1240,214 L1240,894 L1212,894" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="1212.0,894.0 1220.0,890.0 1220.0,898.0" fill="#25505c"/>
+<path d="M1188,442 L1240,442" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M1060,756 L1060,840" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="1060.0,840.0 1056.0,832.0 1064.0,832.0" fill="#25505c"/>
+<rect x="32" y="844" width="1180" height="96" rx="8" ry="8" fill="#eef3f4" stroke="#9db3b9" stroke-width="1.2" opacity="1.0"/>
+<text x="56" y="869" font-size="17" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">持续积累与因果追溯</text>
+<text x="56" y="896" font-size="15" font-weight="400" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">技能库 · 蒸馏知识 · 能力目录与信任</text>
+<text x="56" y="921" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">能力演化因果记录 · EvolutionLedger：证据 → 决策 → 变更或无操作 → 观测效果</text>
+<path d="M32,894 L12,894 L12,442 L56,442" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="56.0,442.0 48.0,446.0 48.0,438.0" fill="#25505c"/>
+</svg>

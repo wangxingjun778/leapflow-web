@@ -5,9 +5,9 @@ date: '2026-11-12'
 authors: [LeapFlow Team]
 categories: [Physical AI]
 tags: [hardware, lhp, hcp, deployment, robotics]
+diagram: leapflow-hardware-stack
 cover:
-  image: 'cover.jpg'
-  alt: 'Abstract robotic arm reaching through streams of signal light'
+  alt: 'Device declarations, HCP interfaces, and the multi-node LHP fabric'
 ---
 
 Physical control and model-driven planning operate at different timescales. A device needs bounded commands, current state, and local intervention even when a host sleeps, a model stalls, or the network disconnects. LeapFlow's host-plus-node deployment separates these responsibilities.
@@ -21,6 +21,8 @@ Physical control and model-driven planning operate at different timescales. A de
 | Node only | Edge node operates independently |
 
 Choose a mode according to device ownership and the required autonomy. Host-plus-node is the recommended arrangement for remotely connected equipment: planning, context, and approval stay on the host; device access and node-local skills stay near the hardware.
+
+{{< diagram name="hardware" wide="true" alt="The host connects through LHP to nodes that own device access through HCP" caption="Responsibilities of device declarations, the node fabric, and device access. The diagram does not certify cross-device timing or successful execution." >}}
 
 ## Why split them
 

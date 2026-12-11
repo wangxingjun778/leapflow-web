@@ -5,9 +5,9 @@ date: '2026-12-09'
 authors: [LeapFlow Team]
 categories: [Research]
 tags: [learning, evolution, skills, physical-ai, evidence]
+diagram: leapflow-learn-evolve
 cover:
-  image: 'cover.svg'
-  alt: 'Three independent paths converge on an evidence-linked capability, with a return path for observed feedback.'
+  alt: 'Demonstration learning, execution feedback, and capability evolution retain independent responsibility chains.'
 ---
 
 An agent can complete a task without retaining a useful explanation of how it succeeded. It can also save a plausible procedure without establishing that the procedure will work in a different environment. Connecting these two activities requires more than additional memory: it requires a way to relate observations, proposed procedures, actual attempts, and subsequent changes.
@@ -70,7 +70,13 @@ Three evidence classes matter here:
 
 A declaration that an arm can grasp does not establish that the current object is graspable. A historical image of a completed transfer does not establish that a later attempt reached its destination. Keeping these classes separate gives the draft useful guidance without granting it execution authority.
 
-{{< diagram name="learning-evidence" wide="true" alt="Historical media answers what was demonstrated; declared capabilities answer what operations are available; fresh observations answer what is true now. Their joint contribution supports a reviewed task whose current postconditions require verification." caption="Figure 2. Evidence has a role and a time. Historical states support a learned account; declarations support capability matching; fresh observations support current checks. None substitutes for the other two." >}}
+| Evidence class | Supported question | Limitation |
+|---|---|---|
+| Historical media | What was demonstrated? | Does not establish current conditions |
+| Capability declarations | Which operations are available? | Do not establish task success |
+| Fresh observations | What is true in this attempt? | Do not fill gaps in the historical demonstration |
+
+Evidence has a role and a time. None of these classes substitutes for the other two.
 
 ### Publish a reviewable artifact
 

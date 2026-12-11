@@ -49,7 +49,9 @@ Inspect the available command help before a mutation. Management changes require
 | Install, rollback, disable, enable, or remove | Governed management mutation |
 | Reload | An eligible `PRODUCTION` plugin has a specific approval exemption |
 | User-invoked generation | Reviewed generation workflow; installs at `DRAFT` |
-| Agent-requested generation | Applicable content approval and enabled generation service |
+| Agent-requested generation | Enabled generation service and applicable workflow policy; generation and installation have distinct outcomes |
+
+Review the installed command help for generation behavior. Installation approval binds the exact artifact; changed source cannot reuse that grant.
 
 A read-only status result does not enable a plugin or grant execution authority. Removing a plugin changes availability; check whether active tasks depend on it first.
 

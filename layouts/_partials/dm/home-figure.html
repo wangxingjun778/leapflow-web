@@ -1,0 +1,5 @@
+{{ $src := partial "dm/figure-src" (dict "name" .section.diagram "page" .page) }}
+<figure class="doc-figure lf-figure">
+  <a href="{{ $src }}" aria-label="{{ i18n "open_diagram" }}: {{ .section.alt }}"><img src="{{ $src }}" alt="{{ .section.alt }}" loading="lazy" decoding="async"></a>
+  <figcaption>{{ .section.caption }} <a href="{{ $src }}">{{ i18n "open_diagram" }} ↗</a></figcaption>
+</figure>

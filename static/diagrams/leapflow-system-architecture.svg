@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1456" viewBox="0 0 1880 1456" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+<marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#25505c"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b2d26"/></marker>
+</defs>
+<rect width="1880" height="1456" fill="#ffffff"/>
+<text x="40" y="50" font-size="32" font-weight="700" fill="#1f2933" text-anchor="start" font-family="'Source Serif 4','Source Serif Pro',Georgia,'Songti SC','Noto Serif CJK SC',serif">LeapFlow 系统架构</text>
+<text x="40" y="76" font-size="14.5" font-weight="400" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Everything is a signal · Physical RSI Infrastructure</text>
+<line x1="1280" y1="44" x2="1308" y2="44" stroke="#52606d" stroke-width="1.4"/>
+<text x="1314" y="48" font-size="12" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">热路径（单回合）</text>
+<line x1="1444" y1="44" x2="1472" y2="44" stroke="#25505c" stroke-width="1.3" stroke-dasharray="6 5"/>
+<text x="1478" y="48" font-size="12" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">冷路径（会话末学习 · 回写）</text>
+<text x="40" y="160" font-size="14.6" font-weight="700" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">信号源</text>
+<text x="40" y="177" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">SIGNAL SOURCES</text>
+<rect x="160" y="100" width="1540" height="150" rx="8" ry="8" fill="#f4f5f7" stroke="#c9ced6" stroke-width="1.0" opacity="1.0"/>
+<rect x="172" y="112" width="498" height="126" rx="6" ry="6" fill="#ffffff" stroke="#d5dae0" stroke-width="1.0" opacity="1.0"/>
+<text x="186" y="134" font-size="12.6" font-weight="700" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">虚拟信号</text>
+<text x="246.4" y="134" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.2">VIRTUAL</text>
+<rect x="186" y="144" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="298.0" y="165.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">OS / 文件系统事件</text>
+<rect x="424" y="144" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="536.0" y="165.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">剪贴板 · UI · 窗口焦点</text>
+<rect x="186" y="188" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="298.0" y="209.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">IM 平台 飞书 / 钉钉 / Slack</text>
+<rect x="424" y="188" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="536.0" y="209.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Web / CUA 桌面操作</text>
+<rect x="681" y="112" width="498" height="126" rx="6" ry="6" fill="#ffffff" stroke="#d5dae0" stroke-width="1.0" opacity="1.0"/>
+<text x="695" y="134" font-size="12.6" font-weight="700" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">物理信号</text>
+<text x="755.4" y="134" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.2">PHYSICAL</text>
+<rect x="695" y="144" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="807.0" y="165.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">具身设备 机械臂 / 移动平台</text>
+<rect x="933" y="144" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1045.0" y="165.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">科学仪器 · 实验室设备</text>
+<rect x="695" y="188" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="807.0" y="209.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">IoT 设备 · 传感器网络</text>
+<rect x="933" y="188" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1045.0" y="209.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">消费级 AI 硬件 · 智能终端</text>
+<rect x="1190" y="112" width="498" height="126" rx="6" ry="6" fill="#ffffff" stroke="#d5dae0" stroke-width="1.0" opacity="1.0"/>
+<text x="1204" y="134" font-size="12.6" font-weight="700" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">人类信号</text>
+<text x="1264.4" y="134" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.2">HUMAN</text>
+<rect x="1204" y="144" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1316.0" y="165.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">演示视频 / teach 录制</text>
+<rect x="1442" y="144" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1554.0" y="165.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">TUI / CLI 指令</text>
+<rect x="1204" y="188" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1316.0" y="209.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">IM 对话消息</text>
+<rect x="1442" y="188" width="224" height="36" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1554.0" y="209.47199999999998" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">审批与显式反馈</text>
+<text x="40" y="332" font-size="14.6" font-weight="700" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">接入 · 归一化</text>
+<text x="40" y="349" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">INGEST &amp;</text>
+<text x="40" y="361" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">NORMALIZE</text>
+<rect x="160" y="282" width="1540" height="140" rx="8" ry="8" fill="#f4f5f7" stroke="#c9ced6" stroke-width="1.0" opacity="1.0"/>
+<rect x="172" y="294" width="363" height="66" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="353.5" y="320.74" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">ActiveSignalSource</text>
+<text x="353.5" y="340.608" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">资源型源 · EffectScope / PluginFiber</text>
+<rect x="553" y="294" width="363" height="66" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="734.5" y="320.74" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SignalSource</text>
+<text x="734.5" y="340.608" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">无状态变换 → InteractionSignal</text>
+<rect x="934" y="294" width="363" height="66" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1115.5" y="320.74" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Gateway Adapter</text>
+<text x="1115.5" y="340.608" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">BackendEvent → 规范领域事件</text>
+<rect x="1315" y="294" width="363" height="66" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1496.5" y="320.74" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">HardwareObservationProducer</text>
+<text x="1496.5" y="340.608" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">定时采样 · FrameHub 帧 / 读数</text>
+<rect x="172" y="368" width="1516" height="24" rx="4" ry="4" fill="#ffffff" stroke="none" opacity="1.0"/>
+<text x="930" y="385" font-size="12.6" font-weight="400" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">EventNormalizer → SystemEvent（单一入口 · 类型化 · 优先级 · 重排缓冲）</text>
+<rect x="172" y="396" width="1516" height="24" rx="4" ry="4" fill="#ffffff" stroke="none" opacity="1.0"/>
+<text x="930" y="413" font-size="12.6" font-weight="400" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">边界分流：隐私准入 · 记忆去重 · 展示 SNR Gate · 硬件事件分类 · 私有 RECORD 回执</text>
+<text x="40" y="514" font-size="14.6" font-weight="700" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">总线 · 状态</text>
+<text x="40" y="531" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">BUS &amp; STATE</text>
+<rect x="160" y="464" width="1540" height="112" rx="8" ry="8" fill="#f4f5f7" stroke="#c9ced6" stroke-width="1.0" opacity="1.0"/>
+<rect x="172" y="476" width="288" height="88" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="316.0" y="506.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">EventBus</text>
+<text x="316.0" y="526.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">发布 / 订阅</text>
+<text x="316.0" y="540.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">慢订阅隔离 · 重排</text>
+<rect x="478" y="476" width="288" height="88" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="622.0" y="506.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">分层记忆</text>
+<text x="622.0" y="526.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Episodic → Working</text>
+<text x="622.0" y="540.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">→ Semantic 晋升</text>
+<rect x="784" y="476" width="288" height="88" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="928.0" y="506.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SignalBuffer + Keyframe</text>
+<text x="928.0" y="526.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">时间锚点</text>
+<text x="928.0" y="540.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">绑定到关键帧</text>
+<rect x="1090" y="476" width="288" height="88" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1234.0" y="506.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">FrameHub</text>
+<text x="1234.0" y="526.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">多相机帧同步</text>
+<text x="1234.0" y="540.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">有界预览</text>
+<rect x="1396" y="476" width="288" height="88" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1540.0" y="506.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">DuckDB 状态与索引</text>
+<text x="1540.0" y="526.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">会话 · 技能 · 演化 · 插件</text>
+<text x="1540.0" y="540.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">文件产物与缓存另存</text>
+<text x="40" y="654" font-size="14.6" font-weight="700" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">上下文管线</text>
+<text x="40" y="671" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">CONTEXT PIPELINE</text>
+<text x="40" y="683" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">(PCD)</text>
+<rect x="160" y="614" width="1540" height="128" rx="8" ry="8" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.3" opacity="1.0"/>
+<rect x="172" y="626" width="236" height="74" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="290.0" y="656.7399999999999" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">① Filter 过滤</text>
+<text x="290.0" y="676.608" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">信号相关度 · 降噪</text>
+<path d="M409,663 L419,663" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="419.0,663.0 411.0,667.0 411.0,659.0" fill="#52606d"/>
+<rect x="426" y="626" width="236" height="74" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="544.0" y="649.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">② Compress 压缩</text>
+<text x="544.0" y="669.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Summarize / Drop</text>
+<text x="544.0" y="683.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">冻结段只增</text>
+<path d="M663,663 L673,663" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="673.0,663.0 665.0,667.0 665.0,659.0" fill="#52606d"/>
+<rect x="680" y="626" width="236" height="74" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="798.0" y="649.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">③ Store 存储</text>
+<text x="798.0" y="669.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">多层记忆</text>
+<text x="798.0" y="683.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">单一事实源</text>
+<path d="M917,663 L927,663" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="927.0,663.0 919.0,667.0 919.0,659.0" fill="#52606d"/>
+<rect x="934" y="626" width="236" height="74" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1052.0" y="649.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">④ Retrieve 检索</text>
+<text x="1052.0" y="669.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">目标相关检索</text>
+<text x="1052.0" y="683.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">BM25 工具检索</text>
+<path d="M1171,663 L1181,663" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1181.0,663.0 1173.0,667.0 1173.0,659.0" fill="#52606d"/>
+<rect x="1188" y="626" width="236" height="74" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1306.0" y="649.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">⑤ Assemble 组装</text>
+<text x="1306.0" y="669.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">PromptAssemblyPlan</text>
+<text x="1306.0" y="683.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">PCD 渐进披露</text>
+<path d="M1425,663 L1435,663" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1435.0,663.0 1427.0,667.0 1427.0,659.0" fill="#52606d"/>
+<rect x="1442" y="626" width="236" height="74" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1560.0" y="649.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">⑥ Cache 前缀</text>
+<text x="1560.0" y="669.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">字节稳定</text>
+<text x="1560.0" y="683.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">前缀承诺</text>
+<text x="930" y="722" font-size="12" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">易变上下文隔离（_volatile_context）· 缓存命中率（每轮 / 累积 / 稳态）· 会话恢复冻结前缀</text>
+<text x="40" y="830" font-size="14.6" font-weight="700" fill="#2f5d3a" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">OODA 决策循环</text>
+<text x="40" y="847" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">OODA DECISION</text>
+<text x="40" y="859" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">LOOP</text>
+<rect x="160" y="764" width="1540" height="170" rx="8" ry="8" fill="#eef4ee" stroke="#2f5d3a" stroke-width="1.8" opacity="1.0"/>
+<text x="178" y="789" font-size="13.6" font-weight="700" fill="#2f5d3a" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">OODA Decision Loop · OODA 决策循环</text>
+<text x="455.1199999999999" y="789" font-size="11.4" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Observe → Orient → Decide → Act ｜ 单一执行循环（run / run_stream 同源）｜ OutputSink = BufferSink | StreamSink</text>
+<rect x="172" y="798" width="496" height="40" rx="6" ry="6" fill="#ffffff" stroke="#a9c2ab" stroke-width="1.1" opacity="1.0"/>
+<text x="420.0" y="811.9" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">PromptAssembler</text>
+<text x="420.0" y="831.2439999999999" font-size="10.4" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">提示组装 · 上下文计划执行</text>
+<rect x="680" y="798" width="496" height="40" rx="6" ry="6" fill="#ffffff" stroke="#a9c2ab" stroke-width="1.1" opacity="1.0"/>
+<text x="928.0" y="811.9" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">CalibrationManager</text>
+<text x="928.0" y="831.2439999999999" font-size="10.4" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">预算校准 · 前缀承诺 · 阈值</text>
+<rect x="1188" y="798" width="496" height="40" rx="6" ry="6" fill="#ffffff" stroke="#a9c2ab" stroke-width="1.1" opacity="1.0"/>
+<text x="1436.0" y="811.9" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SkillDispatcher</text>
+<text x="1436.0" y="831.2439999999999" font-size="10.4" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">技能匹配 · teach 指令 · 演化动作</text>
+<rect x="172" y="844" width="496" height="40" rx="6" ry="6" fill="#ffffff" stroke="#a9c2ab" stroke-width="1.1" opacity="1.0"/>
+<text x="420.0" y="857.9" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SessionPersistence</text>
+<text x="420.0" y="877.2439999999999" font-size="10.4" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">会话读写 · 消息持久化</text>
+<rect x="680" y="844" width="496" height="40" rx="6" ry="6" fill="#ffffff" stroke="#a9c2ab" stroke-width="1.1" opacity="1.0"/>
+<text x="928.0" y="857.9" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">LearningBridge</text>
+<text x="928.0" y="877.2439999999999" font-size="10.4" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">episode 持久化 · 能力观测 · 共演化</text>
+<rect x="1188" y="844" width="496" height="40" rx="6" ry="6" fill="#ffffff" stroke="#a9c2ab" stroke-width="1.1" opacity="1.0"/>
+<text x="1436.0" y="857.9" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">ToolDispatchEngine</text>
+<text x="1436.0" y="877.2439999999999" font-size="10.4" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">工具执行 · 并发 · 护栏 · 目录</text>
+<rect x="172" y="890" width="496" height="38" rx="6" ry="6" fill="#ffffff" stroke="#a9c2ab" stroke-width="1.1" opacity="1.0"/>
+<text x="420.0" y="902.9" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Planner / task_planning</text>
+<text x="420.0" y="922.2439999999999" font-size="10.4" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">任务图 · 计划 · 调度</text>
+<rect x="680" y="890" width="496" height="38" rx="6" ry="6" fill="#ffffff" stroke="#a9c2ab" stroke-width="1.1" opacity="1.0"/>
+<text x="928.0" y="902.9" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">RecoveryCoordinator</text>
+<text x="928.0" y="922.2439999999999" font-size="10.4" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">FailureEnvelope → Decision → Strategy</text>
+<rect x="1188" y="890" width="496" height="38" rx="6" ry="6" fill="#ffffff" stroke="#a9c2ab" stroke-width="1.1" opacity="1.0"/>
+<text x="1436.0" y="902.9" font-size="12.4" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">ApprovalOrchestrator</text>
+<text x="1436.0" y="922.2439999999999" font-size="10.4" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">风险分级 · 渐进信任 · 交互请求</text>
+<text x="40" y="1008" font-size="14.6" font-weight="700" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">行动层</text>
+<text x="40" y="1025" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">ACT</text>
+<rect x="160" y="964" width="1540" height="104" rx="8" ry="8" fill="#f4f5f7" stroke="#c9ced6" stroke-width="1.0" opacity="1.0"/>
+<rect x="172" y="976" width="288" height="80" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="316.0" y="1002.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">内置工具</text>
+<text x="316.0" y="1022.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">code · file · shell</text>
+<text x="316.0" y="1036.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">web · git · test</text>
+<rect x="478" y="976" width="288" height="80" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="622.0" y="1002.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">技能面</text>
+<text x="622.0" y="1022.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SKILL.md · MCP</text>
+<text x="622.0" y="1036.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">生成技能 · 节点技能</text>
+<rect x="784" y="976" width="288" height="80" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="928.0" y="1002.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">插件子系统</text>
+<text x="928.0" y="1022.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Protocol · Fiber</text>
+<text x="928.0" y="1036.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Sandbox · 市场</text>
+<rect x="1090" y="976" width="288" height="80" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1234.0" y="1002.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Gateway 出站</text>
+<text x="1234.0" y="1022.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">IM 发送 · 回调</text>
+<text x="1234.0" y="1036.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">会话隔离</text>
+<rect x="1396" y="976" width="288" height="80" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="1540.0" y="1002.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">硬件工具</text>
+<text x="1540.0" y="1022.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">hw_* · hw_skill_*</text>
+<text x="1540.0" y="1036.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">审批门控</text>
+<text x="40" y="1168" font-size="14.6" font-weight="700" fill="#7b2d26" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">硬件协议与接入</text>
+<text x="40" y="1185" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">PROTOCOLS &amp;</text>
+<text x="40" y="1197" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">ACCESS</text>
+<rect x="160" y="1098" width="1540" height="184" rx="8" ry="8" fill="#f8f1ee" stroke="#7b2d26" stroke-width="1.8" opacity="1.0"/>
+<text x="178" y="1123" font-size="13.6" font-weight="700" fill="#7b2d26" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Hardware Protocols &amp; Access · 硬件协议与接入</text>
+<text x="517.6800000000001" y="1123" font-size="11.4" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">宿主治理 → 跨节点数据面 → 节点执行 → 设备描述 → 南向实现</text>
+<rect x="172" y="1134" width="288" height="86" rx="6" ry="6" fill="#ffffff" stroke="#c89a91" stroke-width="1.1" opacity="1.0"/>
+<text x="316.0" y="1163.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">接入治理（宿主）</text>
+<text x="316.0" y="1183.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">HardwareTools / SkillService</text>
+<text x="316.0" y="1197.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">WriteGovernor · ExecutionPermit</text>
+<path d="M461,1177 L471,1177" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="471.0,1177.0 463.0,1181.0 463.0,1173.0" fill="#52606d"/>
+<rect x="478" y="1134" width="288" height="86" rx="6" ry="6" fill="#ffffff" stroke="#c89a91" stroke-width="1.1" opacity="1.0"/>
+<text x="622.0" y="1163.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">LHP 数据面</text>
+<text x="622.0" y="1183.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">JSON Lines · hello 能力协商</text>
+<text x="622.0" y="1197.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">1 MiB 帧 · 类型化错误码</text>
+<path d="M767,1177 L777,1177" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="777.0,1177.0 769.0,1181.0 769.0,1173.0" fill="#52606d"/>
+<rect x="784" y="1134" width="288" height="86" rx="6" ry="6" fill="#ffffff" stroke="#c89a91" stroke-width="1.1" opacity="1.0"/>
+<text x="928.0" y="1163.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">节点运行时（S1.5）</text>
+<text x="928.0" y="1183.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">LhpNodeServer → SkillRuntime</text>
+<text x="928.0" y="1197.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">WriteAuthority · HardwareRegistry</text>
+<path d="M1073,1177 L1083,1177" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1083.0,1177.0 1075.0,1181.0 1075.0,1173.0" fill="#52606d"/>
+<rect x="1090" y="1134" width="288" height="86" rx="6" ry="6" fill="#ffffff" stroke="#c89a91" stroke-width="1.1" opacity="1.0"/>
+<text x="1234.0" y="1163.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">HCP 设备描述</text>
+<text x="1234.0" y="1183.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">context.py 设备信息 · transport.py 操作接口</text>
+<text x="1234.0" y="1197.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">六方法 · WriteOutcome</text>
+<path d="M1379,1177 L1389,1177" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1389.0,1177.0 1381.0,1181.0 1381.0,1173.0" fill="#52606d"/>
+<rect x="1396" y="1134" width="288" height="86" rx="6" ry="6" fill="#ffffff" stroke="#c89a91" stroke-width="1.1" opacity="1.0"/>
+<text x="1540.0" y="1163.396" font-size="12.8" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">南向传输与驱动</text>
+<text x="1540.0" y="1183.264" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">transports/ 工厂表</text>
+<text x="1540.0" y="1197.952" font-size="10.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">drivers/ · ROS 2 · 机械臂</text>
+<rect x="172" y="1230" width="1516" height="40" rx="6" ry="6" fill="#ffffff" stroke="#c89a91" stroke-width="1.0" opacity="1.0"/>
+<text x="930" y="1255" font-size="12.2" font-weight="400" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">控制分层：S2 事件驱动 → S1.5 技能配置（policy tick 默认 50 Hz，须准入）→ S1 设备 / 驱动周期　｜　无统一实时频率保证；halt 不等审批</text>
+<text x="40" y="1362" font-size="14.6" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">学习 · 演化</text>
+<text x="40" y="1379" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.3">LEARN &amp; EVOLVE</text>
+<rect x="160" y="1312" width="1540" height="124" rx="8" ry="8" fill="#eef3f4" stroke="#25505c" stroke-width="1.2" stroke-dasharray="7 5" opacity="1.0"/>
+<rect x="172" y="1324" width="492" height="100" rx="6" ry="6" fill="#ffffff" stroke="#d5dae0" stroke-width="1.0" opacity="1.0"/>
+<text x="186" y="1346" font-size="12.6" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">证据 Evidence</text>
+<text x="284.2" y="1346" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.2"></text>
+<rect x="184" y="1362" width="150" height="50" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="259.0" y="1374.42" font-size="11.6" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">执行证据</text>
+<text x="259.0" y="1392.906" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">ActionRecorder</text>
+<text x="259.0" y="1406.234" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">会话边界</text>
+<rect x="340" y="1362" width="150" height="50" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="415.0" y="1381.084" font-size="11.6" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">遥操作 episode</text>
+<text x="415.0" y="1399.57" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">episode.record</text>
+<rect x="496" y="1362" width="150" height="50" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="571.0" y="1381.084" font-size="11.6" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">演示视频</text>
+<text x="571.0" y="1399.57" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">learn_from_media</text>
+<rect x="678" y="1324" width="492" height="100" rx="6" ry="6" fill="#ffffff" stroke="#d5dae0" stroke-width="1.0" opacity="1.0"/>
+<text x="692" y="1346" font-size="12.6" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">学习 Learn</text>
+<text x="769.788" y="1346" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.2"></text>
+<rect x="690" y="1362" width="150" height="50" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="765.0" y="1381.084" font-size="11.6" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">分析 · 融合 · 蒸馏</text>
+<text x="765.0" y="1399.57" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">MHMS-SF</text>
+<rect x="846" y="1362" width="150" height="50" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="921.0" y="1374.42" font-size="11.6" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">媒体草稿</text>
+<text x="921.0" y="1392.906" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">理解 · 对齐 → 草稿</text>
+<text x="921.0" y="1406.234" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SKILL.md + task.json</text>
+<rect x="1002" y="1362" width="150" height="50" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="1077.0" y="1381.084" font-size="11.6" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">教师评分</text>
+<text x="1077.0" y="1399.57" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">TrajectoryGrader</text>
+<rect x="1184" y="1324" width="492" height="100" rx="6" ry="6" fill="#ffffff" stroke="#d5dae0" stroke-width="1.0" opacity="1.0"/>
+<text x="1198" y="1346" font-size="12.6" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">演化 Evolve</text>
+<text x="1282.592" y="1346" font-size="9.2" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" letter-spacing="1.2"></text>
+<rect x="1196" y="1362" width="150" height="50" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="1271.0" y="1381.084" font-size="11.6" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">能力缺口</text>
+<text x="1271.0" y="1399.57" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">实时解析 → 受治理变更</text>
+<rect x="1352" y="1362" width="150" height="50" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="1427.0" y="1381.084" font-size="11.6" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">效果验证 · 回收</text>
+<text x="1427.0" y="1399.57" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">冷路径巡检</text>
+<rect x="1508" y="1362" width="150" height="50" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="1583.0" y="1381.084" font-size="11.6" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">演化账本 · 信任</text>
+<text x="1583.0" y="1399.57" font-size="9.8" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">因果链可追溯</text>
+<path d="M421,250 L421,276" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="421.0,276.0 417.0,268.0 425.0,268.0" fill="#52606d"/>
+<path d="M930,250 L930,276" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="930.0,276.0 926.0,268.0 934.0,268.0" fill="#52606d"/>
+<path d="M1439,250 L1439,276" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1439.0,276.0 1435.0,268.0 1443.0,268.0" fill="#52606d"/>
+<path d="M353,360 L353,364" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="353.0,364.0 349.0,356.0 357.0,356.0" fill="#52606d"/>
+<path d="M734,360 L734,364" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="734.0,364.0 730.0,356.0 738.0,356.0" fill="#52606d"/>
+<path d="M1115,360 L1115,364" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1115.0,364.0 1111.0,356.0 1119.0,356.0" fill="#52606d"/>
+<path d="M1496,360 L1496,364" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1496.0,364.0 1492.0,356.0 1500.0,356.0" fill="#52606d"/>
+<path d="M930,392 L930,392" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M930,420 L930,470" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="930.0,470.0 926.0,462.0 934.0,462.0" fill="#52606d"/>
+<path d="M930,564 L930,608" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="930.0,608.0 926.0,600.0 934.0,600.0" fill="#52606d"/>
+<path d="M930,726 L930,758" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="930.0,758.0 926.0,750.0 934.0,750.0" fill="#52606d"/>
+<path d="M930,934 L930,970" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="930.0,970.0 926.0,962.0 934.0,962.0" fill="#52606d"/>
+<path d="M930,1056 L930,1092" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="930.0,1092.0 926.0,1084.0 934.0,1084.0" fill="#52606d"/>
+<path d="M930,1282 L930,1308" fill="none" stroke="#25505c" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="930.0,1308.0 926.0,1300.0 934.0,1300.0" fill="#25505c"/>
+<path d="M1700,1016 L1750,1016 L1750,1374 L1702,1374" fill="none" stroke="#25505c" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="1702.0,1374.0 1710.0,1370.0 1710.0,1378.0" fill="#25505c"/>
+<text x="1742" y="1210" font-size="11.2" fill="#7b8794" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" transform="rotate(-90 1742 1210)">执行证据 · 观测 · episode</text>
+<path d="M1700,1336 L1820,1336 L1820,850 L1702,850" fill="none" stroke="#25505c" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="1702.0,850.0 1710.0,846.0 1710.0,854.0" fill="#25505c"/>
+<text x="1832" y="1120" font-size="11.2" fill="#7b8794" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" transform="rotate(-90 1832 1120)">技能 · 知识 · 信任 · 选择偏好回写</text>
+</svg>

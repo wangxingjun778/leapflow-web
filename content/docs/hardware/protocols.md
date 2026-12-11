@@ -5,7 +5,7 @@ weight: 1
 
 Two protocols separate a device's declared operations from network routing. HCP describes what can be observed or commanded; LHP reaches the node that owns the device. This distinction lets local and remote devices share an operational interface.
 
-{{< diagram name="hardware" alt="Host reasons and approves; the LHP node owns skills, leases, local safety and vendor drivers; HCP declares the device contract; servo loops stay on firmware." caption="Hardware ownership. The host sends goals; the node decomposes and executes them locally." >}}
+{{< diagram name="leapflow-hardware-stack" wide="true" alt="YAML device declarations connect through HCP to local and multi-node LHP networks." caption="Device descriptions and multi-node networking. Each node manages its device group; local deployment is the single-node case." >}}
 
 ## HCP — Hardware Context Protocol
 
@@ -25,6 +25,8 @@ LHP carries HCP requests as JSON Lines between a host and a node, with discovery
 HCP owns device descriptions and operation semantics; LHP locates the owning node; southbound adapters connect ROS 2, vendor SDKs, external services, and simulated devices. A supported adapter can admit a new device from its YAML declaration, subject to validation and confirmation. New protocols need an adapter plus registration, lifecycle management, and tests.
 
 Frames are bounded request/response exchanges, not infinite push streams. Freshness is tracked per frame. Cross-node frame sharing requires the workcell `share_frames` switch and the host `hardware.share_frames` switch.
+
+{{< diagram name="leapflow-hardware-access" wide="true" alt="Checked task requests become HCP operations, execute at the owning LHP node, and return observations and results." caption="Device operation flow. Nodes independently recheck execution conditions; task-relevant observations return to cognition." >}}
 
 ## Southbound transports
 

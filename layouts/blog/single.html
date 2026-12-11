@@ -1,11 +1,7 @@
 {{ define "main" }}
 
 {{ $page := . }}
-{{ $cover := "" }}
-{{ with .Resources.GetMatch "cover.*" }}
-  {{ $cover = .Permalink }}
-  {{ if ne .MediaType.SubType "svg" }}{{ $cover = (.Fill "1920x1080 webp").Permalink }}{{ end }}
-{{ end }}
+{{ $cover := partial "dm/cover-src" . }}
 {{ $category := "" }}
 {{ with .Params.categories }}{{ $category = index . 0 }}{{ end }}
 {{ $author_names := slice }}
@@ -36,7 +32,7 @@
         <div class="dm-post__meta">
           {{ with $author_names }}<span>{{ delimit . ", " }}</span>{{ end }}
           <span aria-hidden="true">·</span>
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format site.Params.hugoblox.locale.date_format }}</time>
         </div>
       </div>
     </div>
@@ -57,24 +53,20 @@
   </div>
 
   {{ with first 4 $related }}
-  <aside class="dm-related" aria-label="Related posts">
+  <aside class="dm-related" aria-label="{{ i18n "related_posts" }}">
     <div class="dm-container">
-      <p class="dm-eyebrow">Related posts</p>
+      <p class="dm-eyebrow">{{ i18n "related_posts" }}</p>
       <div class="dm-related__grid">
         {{ $first := index . 0 }}
         {{ with $first }}
-        {{ $c := "" }}
-        {{ with .Resources.GetMatch "cover.*" }}
-          {{ $c = .Permalink }}
-          {{ if ne .MediaType.SubType "svg" }}{{ $c = (.Fill "1200x1200 webp").Permalink }}{{ end }}
-        {{ end }}
+        {{ $c := partial "dm/cover-src" . }}
         {{ $cat := "" }}{{ with .Params.categories }}{{ $cat = index . 0 }}{{ end }}
         <a class="dm-related__feature" href="{{ .RelPermalink }}">
           <div class="dm-related__feature-body">
             {{ with $cat }}<span class="dm-chip">{{ . }}</span>{{ end }}
             <h2 class="dm-related__feature-title">{{ .Title }}</h2>
             {{ with .Params.summary }}<p class="dm-related__feature-text">{{ . | plainify | truncate 180 }}</p>{{ end }}
-            <span class="dm-card__more">Learn more →</span>
+            <span class="dm-card__more">{{ i18n "read_more" }} →</span>
           </div>
           {{ with $c }}<div class="dm-related__feature-media"><img src="{{ . }}" alt="" loading="lazy" decoding="async" /></div>{{ end }}
         </a>
@@ -82,16 +74,12 @@
         {{ with after 1 . }}
         <div class="dm-related__list">
           {{ range . }}
-          {{ $c := "" }}
-          {{ with .Resources.GetMatch "cover.*" }}
-            {{ $c = .Permalink }}
-            {{ if ne .MediaType.SubType "svg" }}{{ $c = (.Fill "400x400 webp").Permalink }}{{ end }}
-          {{ end }}
+          {{ $c := partial "dm/cover-src" . }}
           <a class="dm-related__item" href="{{ .RelPermalink }}">
             {{ with $c }}<img src="{{ . }}" alt="" loading="lazy" decoding="async" />{{ end }}
             <span class="dm-related__item-body">
               <span class="dm-related__item-title">{{ .Title }}</span>
-              <span class="dm-card__more">Learn more →</span>
+              <span class="dm-card__more">{{ i18n "read_more" }} →</span>
             </span>
           </a>
           {{ end }}

@@ -1,0 +1,10 @@
+{{/* Resolve a diagram pair by page language; never fall back to another language. */}}
+{{ $name := .name }}
+{{ $aliases := dict "system" "leapflow-system-architecture" "hardware" "leapflow-hardware-stack" "learn-evolve" "leapflow-learn-evolve" }}
+{{ $name = index $aliases $name | default $name }}
+{{ $suffix := cond (eq .page.Language.Lang "en") ".en" "" }}
+{{ $path := printf "diagrams/%s%s.svg" $name $suffix }}
+{{ if not (fileExists (printf "static/%s" $path)) }}
+  {{ errorf "Missing %s diagram for %s: %s" .page.Language.Lang .page.RelPermalink $path }}
+{{ end }}
+{{ return ($path | relURL) }}

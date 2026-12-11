@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+<marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#25505c"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b2d26"/></marker>
+</defs>
+<rect width="1200" height="716" fill="#ffffff"/>
+<text x="40" y="52" font-size="25" font-weight="700" fill="#1f2933" text-anchor="start" font-family="'Source Serif 4','Source Serif Pro',Georgia,'Songti SC','Noto Serif CJK SC',serif">信号模型：统一事件语义，独立模态载荷</text>
+<text x="40" y="78" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">来源与时间建立公共索引，领域对象独立持有载荷；虚线表示语义关联</text>
+<text x="32" y="112" font-size="14" font-weight="600" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">观测来源</text>
+<text x="340" y="112" font-size="14" font-weight="600" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">公共事件模型</text>
+<text x="780" y="112" font-size="14" font-weight="600" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">领域载荷</text>
+<rect x="32" y="132" width="244" height="100" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="154.0" y="174.61999999999998" font-size="19" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">虚拟信号</text>
+<text x="154.0" y="200.70999999999998" font-size="15" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">OS · 文件 · IM · Web</text>
+<path d="M276,182 L308,182" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="32" y="264" width="244" height="100" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="154.0" y="306.62" font-size="19" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">物理信号</text>
+<text x="154.0" y="332.71" font-size="15" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">相机 · 关节 · 传感器</text>
+<path d="M276,314 L308,314" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="32" y="396" width="244" height="100" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="154.0" y="438.62" font-size="19" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">人类信号</text>
+<text x="154.0" y="464.71" font-size="15" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">指令 · 演示 · 审批</text>
+<path d="M276,446 L308,446" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M308,182 L308,446" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M308,314 L336,314" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="336.0,314.0 328.0,318.0 328.0,310.0" fill="#52606d"/>
+<text x="306" y="510" font-size="13" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">来源适配 · 派生观测</text>
+<rect x="340" y="132" width="388" height="364" rx="6" ry="6" fill="#f4f5f7" stroke="#52606d" stroke-width="1.4" opacity="1.0"/>
+<text x="358" y="169" font-size="24" font-weight="700" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">SystemEvent</text>
+<text x="358" y="197" font-size="15" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">跨来源的语义与时间索引</text>
+<text x="358" y="244" font-size="17" font-weight="600" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">来源</text>
+<text x="358" y="269" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">source</text>
+<text x="546" y="244" font-size="17" font-weight="600" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">语义类型</text>
+<text x="546" y="269" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">event_type</text>
+<text x="358" y="313" font-size="17" font-weight="600" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">观测时间</text>
+<text x="358" y="338" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">timestamp</text>
+<text x="546" y="313" font-size="17" font-weight="600" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">处理优先级</text>
+<text x="546" y="338" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">priority</text>
+<line x1="358" y1="355" x2="710" y2="355" stroke="#c9ced6" stroke-width="1.0"/>
+<text x="358" y="389" font-size="17" font-weight="600" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">payload</text>
+<text x="358" y="416" font-size="15" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">语义动作 · 派生观测 · 证据引用</text>
+<text x="358" y="452" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">platform_hint：平台提示</text>
+<text x="358" y="478" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">大块媒体与高频读数按各自边界持有</text>
+<rect x="780" y="132" width="388" height="100" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="974.0" y="164.82" font-size="18" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">交互 · InteractionSignal</text>
+<text x="974.0" y="190.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">类型 · 应用 · 位置 · 描述</text>
+<text x="974.0" y="209.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">两次取帧之间的轻量时间锚点</text>
+<path d="M754,182 L776,182" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="776.0,182.0 768.0,186.0 768.0,178.0" fill="#52606d"/>
+<rect x="780" y="264" width="388" height="100" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="974.0" y="296.82" font-size="18" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">视觉 · Keyframe / Frameset</text>
+<text x="974.0" y="322.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">关键帧引用 · 采集周期 · 图像平面</text>
+<text x="974.0" y="341.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">保留帧序号与同次采集关系</text>
+<path d="M754,314 L776,314" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="776.0,314.0 768.0,318.0 768.0,310.0" fill="#52606d"/>
+<rect x="780" y="396" width="388" height="100" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="974.0" y="428.82" font-size="18" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">设备 · Reading / Channel</text>
+<text x="974.0" y="454.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">读数：值 · 单位 · 质量 · 序号</text>
+<text x="974.0" y="473.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">声明：通道表示 · 采样率 · 安全包络</text>
+<path d="M754,446 L776,446" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="776.0,446.0 768.0,450.0 768.0,442.0" fill="#52606d"/>
+<path d="M728,314 L754,314" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<path d="M754,182 L754,446" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<rect x="32" y="552" width="552" height="116" rx="6" ry="6" fill="#f4f5f7" stroke="#c9ced6" stroke-width="1.2" opacity="1.0"/>
+<text x="50" y="582" font-size="18" font-weight="700" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">双时钟，区分关联与间隔</text>
+<text x="50" y="614" font-size="15.5" font-weight="400" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">墙钟：跨源记录与审计</text>
+<text x="50" y="645" font-size="15.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">单调钟：本进程间隔 · 速率 · 陈旧度</text>
+<rect x="616" y="552" width="552" height="116" rx="6" ry="6" fill="#f8f1ee" stroke="#c89a91" stroke-width="1.2" opacity="1.0"/>
+<text x="634" y="582" font-size="18" font-weight="700" fill="#7b2d26" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">采样节奏与认知节奏分离</text>
+<text x="634" y="614" font-size="15.5" font-weight="400" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">原始帧 / 读数</text>
+<path d="M860,610 L938,610" fill="none" stroke="#7b2d26" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="938.0,610.0 930.0,614.0 930.0,606.0" fill="#7b2d26"/>
+<text x="966" y="614" font-size="15.5" font-weight="400" fill="#1f2933" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">派生事件</text>
+<text x="634" y="645" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">设备 / 缓存侧有界持有</text>
+<text x="966" y="645" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">进入事件路径</text>
+<text x="32" y="698" font-size="13" font-weight="400" fill="#7b8794" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">单调时钟不跨进程直接比较；设备原始读数不进入交互信号缓冲或因果图。</text>
+</svg>

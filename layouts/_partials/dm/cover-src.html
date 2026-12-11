@@ -1,0 +1,9 @@
+{{ $src := "" }}
+{{ with .Params.diagram }}
+  {{ $src = partial "dm/figure-src" (dict "name" . "page" $) }}
+{{ else }}
+  {{ with .Resources.GetMatch "cover.*" }}
+    {{ $src = .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ return $src }}

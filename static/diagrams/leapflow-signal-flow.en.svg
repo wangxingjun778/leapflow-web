@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="886" viewBox="0 0 1360 886" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+<marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#25505c"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b2d26"/></marker>
+</defs>
+<rect width="1360" height="886" fill="#ffffff"/>
+<text x="40" y="52" font-size="25" font-weight="700" fill="#1f2933" text-anchor="start" font-family="'Source Serif 4','Source Serif Pro',Georgia,'Songti SC','Noto Serif CJK SC',serif">Signal Flow: Purpose-based Routing and Task Evidence</text>
+<text x="40" y="78" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Solid: admission and turn processing. Dashed: cross-turn feedback. Routing depends on purpose and invocation context.</text>
+<text x="340" y="125" font-size="15" font-weight="600" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Ordinary delivery · conditional decisions</text>
+<rect x="32" y="176" width="208" height="126" rx="6" ry="6" fill="#f4f5f7" stroke="#52606d" stroke-width="1.1" opacity="1.0"/>
+<text x="136.0" y="212.52" font-size="20" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Shared admission</text>
+<text x="136.0" y="238.495" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">EventBus</text>
+<text x="136.0" y="258.21500000000003" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Normalization · privacy</text>
+<text x="136.0" y="277.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">policy</text>
+<rect x="340" y="150" width="222" height="112" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="451.0" y="178.96" font-size="18" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Event delivery</text>
+<text x="451.0" y="204.215" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Memory · subscribers ·</text>
+<text x="451.0" y="223.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">batches</text>
+<text x="451.0" y="243.655" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Purpose-based activation</text>
+<rect x="610" y="150" width="222" height="112" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="721.0" y="170.476" font-size="17.28" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Evidence / context</text>
+<text x="721.0" y="194.92079999999999" font-size="13.92" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Filter · compress ·</text>
+<text x="721.0" y="213.85199999999998" font-size="13.92" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">layered storage</text>
+<text x="721.0" y="232.7832" font-size="13.92" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Goal retrieval ·</text>
+<text x="721.0" y="251.71439999999998" font-size="13.92" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">sufficient assembly</text>
+<rect x="880" y="150" width="222" height="112" rx="6" ry="6" fill="#eef4ee" stroke="#2f5d3a" stroke-width="1.6" opacity="1.0"/>
+<text x="991.0" y="188.82" font-size="18" font-weight="600" fill="#2f5d3a" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">OODA decision loop</text>
+<text x="991.0" y="214.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Observe · Orient</text>
+<text x="991.0" y="233.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Decide · Act</text>
+<rect x="1150" y="150" width="178" height="112" rx="6" ry="6" fill="#f8f1ee" stroke="#7b2d26" stroke-width="1.1" opacity="1.0"/>
+<text x="1239.0" y="179.9416" font-size="17.28" font-weight="600" fill="#7b2d26" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Governed actions</text>
+<text x="1239.0" y="204.38639999999998" font-size="13.92" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Tools · skills</text>
+<text x="1239.0" y="223.31759999999997" font-size="13.92" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Execution-side</text>
+<text x="1239.0" y="242.2488" font-size="13.92" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">rechecking</text>
+<path d="M240,239 L286,239 L286,206 L336,206" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="336.0,206.0 328.0,210.0 328.0,202.0" fill="#52606d"/>
+<path d="M562,206 L606,206" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="606.0,206.0 598.0,210.0 598.0,202.0" fill="#52606d"/>
+<path d="M832,206 L876,206" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="876.0,206.0 868.0,210.0 868.0,202.0" fill="#52606d"/>
+<path d="M1102,206 L1146,206" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1146.0,206.0 1138.0,210.0 1138.0,202.0" fill="#52606d"/>
+<text x="340" y="286" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Memory deduplicates; SignalNoiseGate controls display and activation</text>
+<text x="610" y="316" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Expand disclosure when evidence is insufficient; keep volatile context separate</text>
+<path d="M286,239 L286,379 L336,379" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="336.0,379.0 328.0,383.0 328.0,375.0" fill="#52606d"/>
+<rect x="340" y="346" width="222" height="66" rx="6" ry="6" fill="#f8f1ee" stroke="#c89a91" stroke-width="1.1" opacity="1.0"/>
+<text x="451.0" y="372.52" font-size="18" font-weight="600" fill="#7b2d26" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">REFLEX: safety</text>
+<text x="451.0" y="395.56" font-size="18" font-weight="600" fill="#7b2d26" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">response</text>
+<path d="M562,379 L606,379" fill="none" stroke="#7b2d26" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="606.0,379.0 598.0,383.0 598.0,375.0" fill="#7b2d26"/>
+<text x="634" y="375" font-size="17" font-weight="600" fill="#7b2d26" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Stop or degrade without an LLM</text>
+<text x="634" y="402" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">DELIBERATIVE assesses re-entry when enabled; writes remain governed</text>
+<path d="M286,379 L286,493 L336,493" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="336.0,493.0 328.0,497.0 328.0,489.0" fill="#52606d"/>
+<rect x="340" y="450" width="222" height="86" rx="6" ry="6" fill="#eef3f4" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="451.0" y="475.82" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Private RECORD</text>
+<text x="451.0" y="501.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">admit_record · scoped</text>
+<text x="451.0" y="520.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">admission</text>
+<rect x="610" y="450" width="222" height="86" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="721.0" y="485.68" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">RecordAdmission</text>
+<text x="721.0" y="510.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Receipt / metadata only</text>
+<path d="M562,493 L606,493" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="606.0,493.0 598.0,497.0 598.0,489.0" fill="#25505c"/>
+<text x="866" y="475" font-size="16" font-weight="600" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">No broadcast · no global memory · no LLM</text>
+<text x="866" y="505" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Caller-bound profile / workspace / session</text>
+<text x="340" y="562" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Ordinary RECORD may be stored and displayed, without decisions. Private RECORD also requires scoped admission.</text>
+<text x="32" y="349" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Adapters parse platform semantics</text>
+<text x="32" y="377" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Raw samples stay near devices</text>
+<text x="32" y="405" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Refusals return receipts / logs</text>
+<rect x="32" y="610" width="1296" height="210" rx="6" ry="6" fill="#eef3f4" stroke="#9db3b9" stroke-width="1.2" stroke-dasharray="7 5" opacity="1.0"/>
+<text x="52" y="642" font-size="18" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Learning: associate, assess, and feed back recorded evidence</text>
+<rect x="52" y="674" width="284" height="98" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="194.0" y="715.6800000000001" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Execution evidence</text>
+<text x="194.0" y="740.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Trajectories · episodes · media</text>
+<path d="M336,723 L370,723" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="370.0,723.0 362.0,727.0 362.0,719.0" fill="#25505c"/>
+<rect x="374" y="674" width="284" height="98" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="516.0" y="705.8199999999999" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Association / fusion</text>
+<text x="516.0" y="731.0749999999999" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Trigger → response → outcome</text>
+<text x="516.0" y="750.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Keyframes · confidence</text>
+<path d="M658,723 L692,723" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="692.0,723.0 684.0,727.0 684.0,719.0" fill="#25505c"/>
+<rect x="696" y="674" width="284" height="98" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="838.0" y="715.6800000000001" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Teacher evaluation</text>
+<text x="838.0" y="740.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Full trajectories · verdicts</text>
+<path d="M980,723 L1014,723" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="1014.0,723.0 1006.0,727.0 1006.0,719.0" fill="#25505c"/>
+<rect x="1018" y="674" width="284" height="98" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="1160.0" y="705.8199999999999" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Governed feedback</text>
+<text x="1160.0" y="731.0749999999999" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Knowledge · preferences ·</text>
+<text x="1160.0" y="750.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">capabilities</text>
+<path d="M1239,262 L1342,262 L1342,594 L42,594 L42,723 L48,723" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="48.0,723.0 40.0,727.0 40.0,719.0" fill="#25505c"/>
+<text x="1035" y="585" font-size="13" font-weight="400" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Recorded execution results</text>
+<path d="M1302,723 L1316,723 L1316,844 L16,844 L16,100 L990,100 L990,146" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="990.0,146.0 986.0,138.0 994.0,138.0" fill="#25505c"/>
+<text x="680" y="838" font-size="13" font-weight="400" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Knowledge and preferences inform later turns; lifecycle governance controls capability changes</text>
+<text x="52" y="802" font-size="13" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Learning tasks use their own evidence paths; fusion is task-specific and execution authority is checked separately.</text>
+<text x="32" y="874" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Temporal anchors: interactions → Keyframe.signals_since_prev. Causality: CausalChain + frame references; inferred edges retain confidence.</text>
+</svg>

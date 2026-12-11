@@ -1,47 +1,42 @@
 ---
-title: Signal Boundary
+title: Signals and Purpose-Based Routing
 weight: 2
 ---
 
-Signals connect messages, desktop activity, device measurements, and demonstrations to the current task. Admission establishes source, time, scope, and privacy conditions before an observation can influence a decision.
+Unified signals mean shared event semantics, not a single representation for every payload. `SystemEvent` indexes source, type, observation time, and priority. Interaction records, images, and device readings retain independent domain ownership.
 
-## Shared metadata, distinct evidence
+{{< diagram name="leapflow-signal-model" wide="true" alt="Shared event metadata links interaction records, images, and device readings without merging their payloads." caption="Event metadata provides a common index. Modality payloads preserve units, quality, image planes, and their own lifecycles." >}}
 
-An observation carries source identity, event type, timestamp, and priority. Its content remains appropriate to the domain:
+## Collection and ownership
 
-- Messages preserve conversation context and semantic actions.
-- Images preserve capture cycles, image planes, and relevant interaction anchors.
-- Measurements preserve value, unit, quality, and sequence.
-- Device declarations describe representation, rates, and operating bounds.
+| Source | Lifecycle |
+|---|---|
+| Stateless transform | Maps an event and payload into an interaction signal; owns no subscription |
+| Active source | Registers connections and background work in an `EffectScope`, released in reverse order |
+| Collaboration platform | Normalizes vendor events in adapters and keeps SDKs and wire formats outside gateway core |
+| Physical device | Acquires frames and readings in the device-owning process; loads vendor SDKs lazily |
+| Human demonstration | Retains observations under recording scope and annotates suspected noise |
 
-Wall-clock timestamps support cross-source records. Monotonic time supports local intervals and freshness checks; values from separate processes cannot be directly compared as a shared clock.
+## Admission is distinct from activation
 
-## Admission and routing
+{{< diagram name="leapflow-signal-flow" wide="true" alt="Purpose-based routing separates ordinary delivery, decision activation, hardware responses, and private recording." caption="Signals share normalization and privacy boundaries. Their classification determines whether they enter memory, presentation, local response, private recording, or decision-making." >}}
 
-| Evidence or event | Route | Consequence |
-|---|---|---|
-| Task-relevant message or callback | Classified decision input | May activate reasoning within its permitted scope |
-| Display or monitoring update | Filtered presentation | Can update a view without starting a model call |
-| Time-critical hardware condition | Local safety handling | Intervention remains close to the device |
-| Private recording observation | Scoped retention | No broadcast, global memory promotion, or automatic reasoning turn |
-| Ignored or refused input | Recorded classification outcome | The reason remains distinguishable from an absent event |
+Ordinary bus delivery normalizes events and applies configured privacy admission before memory and subscriber delivery. Memory deduplication and subscriber delivery have different semantics: a subscriber can receive a duplicate that memory does not store again.
 
-Normalization, privacy checks, noise filtering, and deduplication apply at their respective boundaries. A display filter does not determine which raw evidence was captured, and a retained private record does not become a public event.
+`SignalNoiseGate` filters presentation and activation paths by workspace paths, transient files, and bursts. It does not replace the event bus's admission or memory policy.
 
-## Scope and storage
+Hardware events use three purposes:
 
-Private records are associated with a profile, workspace, and session. Raw image data remains in its owned evidence store or short-term cache; shared metadata links the observation to the appropriate evidence.
+- `REFLEX`: a local response without model inference.
+- `DELIBERATIVE`: conditional decision re-entry when enabled and relevant.
+- `RECORD`: retained or displayed evidence without automatically invoking the model.
 
-Admitted events can support episodic and working memory, with selected knowledge retained longer. Recording artifacts, skill documents, device declarations, and image caches have separate retention responsibilities.
+Private RECORD admission binds profile, workspace, and session. It returns a `RecordAdmission` receipt without broadcasting, entering global memory, or activating a model. Image bytes remain in caller-owned short-lived storage.
 
-## Time and visual anchoring
+## Sampling and temporal association
 
-Interaction anchors connect actions such as clicks or application switches to captured frames. Bounded frame sharing preserves capture readiness and health information. Synchronization depends on the declared capture capability; unrelated cameras are not assumed to share a synchronized clock.
+High-rate raw readings stay in bounded hardware-plane storage. Derived events can enter the cognitive path. `SignalBuffer` associates interactions between frames with the next keyframe; causal fusion can reorder observations and infer trigger–response–outcome relationships within a learning task. An inferred relationship still needs semantic and evidence validation.
 
-Inferred causal relations need semantic and evidence checks. A frame reference can identify an observation without establishing what caused the observed change.
+Wall-clock time supports cross-source records and audit. Monotonic clocks measure local intervals and staleness; values from separate processes cannot be compared directly. Remote freshness needs explicit age, sequence, or other declared evidence.
 
-## What to inspect
-
-Before using an observation for a task, confirm its source, scope, age, quality, and coverage. For physical work, use fresh observations that match the current workcell and operation.
-
-See [Observe a Workcell](../../recipes/observe-workcell/) for a read-only workflow and [Signals and Gateways](../../extending/signals-and-gateways/) for adding sources.
+See [Context construction](../context/) and [Signal and gateway extensions](../../extending/signals-and-gateways/).

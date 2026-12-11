@@ -1,0 +1,50 @@
+switch_language:
+  other: Switch language
+open_menu:
+  other: Open menu
+close_menu:
+  other: Close menu
+site_search:
+  other: Search the site
+appearance:
+  other: Change appearance
+read_more:
+  other: Read more
+related_posts:
+  other: Related articles
+blog_label:
+  other: LeapFlow Blog
+scroll_diagram:
+  other: Scrollable diagram
+open_diagram:
+  other: Open full-size diagram
+mechanism:
+  other: Mechanism
+status_label:
+  other: Availability
+practice_stations:
+  other: Runtime responsibilities
+surfaces:
+  other: Application surfaces
+search_placeholder:
+  other: Search documentation and articles…
+search_close:
+  other: Close search
+search_all:
+  other: All results
+search_suggestions:
+  other: Suggested searches
+search_loading:
+  other: Searching…
+search_empty:
+  other: No results found. Try another term.
+search_error:
+  other: Search is unavailable. Try again or browse the documentation.
+search_clear:
+  other: Clear search
+search_navigate:
+  other: Navigate
+search_select:
+  other: Open result
+search_untitled:
+  other: Untitled

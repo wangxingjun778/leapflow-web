@@ -6,7 +6,7 @@
 
 <section class="dm-blog-head">
   <div class="dm-container">
-    <p class="dm-eyebrow">LeapFlow Blog</p>
+    <p class="dm-eyebrow">{{ i18n "blog_label" }}</p>
     <h1 class="dm-blog-title">{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="dm-section-text">{{ . }}</p>{{ end }}
   </div>
@@ -14,11 +14,7 @@
 
 {{ if gt (len .Pages) 0 }}
 {{ $featured := index .Pages.ByDate.Reverse 0 }}
-{{ $c := "" }}
-{{ with $featured.Resources.GetMatch "cover.*" }}
-  {{ $c = .Permalink }}
-  {{ if ne .MediaType.SubType "svg" }}{{ $c = (.Fill "1920x1080 webp").Permalink }}{{ end }}
-{{ end }}
+{{ $c := partial "dm/cover-src" $featured }}
 {{ $cat := "" }}{{ with $featured.Params.categories }}{{ $cat = index . 0 }}{{ end }}
 <section class="dm-blog-feature">
   <div class="dm-container">
@@ -28,8 +24,8 @@
         <h2 class="dm-feature__title">{{ $featured.Title }}</h2>
         {{ with $featured.Params.summary }}<p class="dm-feature__text">{{ . | plainify }}</p>{{ end }}
         <div class="dm-feature__meta">
-          <time datetime="{{ $featured.Date.Format "2006-01-02" }}">{{ $featured.Date.Format "January 2, 2006" }}</time>
-          <span class="dm-card__more">Learn more →</span>
+          <time datetime="{{ $featured.Date.Format "2006-01-02" }}">{{ $featured.Date | time.Format site.Params.hugoblox.locale.date_format }}</time>
+          <span class="dm-card__more">{{ i18n "read_more" }} →</span>
         </div>
       </div>
       {{ with $c }}<div class="dm-feature__media"><img src="{{ . }}" alt="{{ $featured.Params.cover.alt | default $featured.Title }}" /></div>{{ end }}
@@ -40,7 +36,8 @@
 
 <section class="dm-blog-list">
   <div class="dm-container">
-    {{ $rest := $pages | after 1 }}
+    {{ $rest := $paginator.Pages }}
+    {{ if eq $paginator.PageNumber 1 }}{{ $rest = after 1 $rest }}{{ end }}
     {{ if gt (len $rest) 0 }}
     {{ partial "functions/render_view" (dict "fragment" "start" "page" . "item" . "view" "blog-card" "config" $config) }}
     {{ range $index, $item := $rest }}

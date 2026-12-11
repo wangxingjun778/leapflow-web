@@ -4,7 +4,9 @@
 1. Every internal ``href``/``src`` in the rendered HTML resolves to a file.
 2. Every relative ``{{< card url=... >}}`` and Markdown link in ``content/``
    points at a page that was rendered.
-3. Content and published text assets contain no internal provenance or
+3. Every English/Chinese content pair renders with the matching language,
+   translation link, and diagram assets.
+4. Content and published text assets contain no internal provenance or
    source-citation disclosures. No runtime checkout is required.
 
 Usage: python3 scripts/check_site.py public --base-path /leapflow-web/
@@ -17,6 +19,7 @@ import gzip
 import re
 import sys
 import zlib
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from html import unescape
 from html.parser import HTMLParser
@@ -29,6 +32,7 @@ DISCLOSURES = {
     "source metadata shortcode": r"\{\{[<%]\s*(?:source|impl-field)\b",
     "implementation evidence footer": r"implementation (?:evidence|sources)",
     "internal wiki provenance": r"\b(?:repository wiki|architecture wiki|wiki v\d|temp_leapflow_wiki)\b",
+    "internal section citation": r"\b(?:refer(?:ence)?\s+(?:from|form|to)\s+section|(?:wiki|internal document)\s+(?:section|chapter))\b|(?:内部文档|内部维基|内部\s*wiki)[^。\n]{0,40}(?:章节|第.{1,8}章)",
     "source baseline": r"\b(?:source snapshot|source baseline|committed.source.baseline)\b",
     "runtime source path": r"\bsrc/(?:leapflow|leapcalib|leapspace|benchmarks)(?:/|\b)",
     "implementation module path": r"\b(?:engine|hardware|learning|cli|robot|perception|storage|gateway)/[\w./-]+\.py\b",
@@ -49,6 +53,8 @@ class Report:
     errors: list[str] = field(default_factory=list)
     checked_links: int = 0
     checked_documents: int = 0
+    checked_pairs: int = 0
+    checked_figures: int = 0
 
     def error(self, msg: str) -> None:
         self.errors.append(msg)
@@ -58,8 +64,21 @@ class LinkCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.refs: list[str] = []
+        self.ids: set[str] = set()
+        self.language = ""
+        self.switches: list[str] = []
+        self.images: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if values.get("id"):
+            self.ids.add(values["id"])
+        if tag == "html":
+            self.language = values.get("lang") or ""
+        if tag == "a" and "data-language-switch" in values and values.get("href"):
+            self.switches.append(values["href"])
+        if tag == "img" and values.get("src"):
+            self.images.append(values["src"])
         for name, value in attrs:
             if value and SRC_HREF.match(name):
                 self.refs.append(value)
@@ -85,25 +104,94 @@ def resolve(site: Path, path: str, base: str) -> Path | None:
     return candidate
 
 
+def collect(page: Path) -> LinkCollector:
+    parser = LinkCollector()
+    parser.feed(page.read_text(encoding="utf-8", errors="replace"))
+    return parser
+
+
 def check_html(site: Path, base: str, report: Report) -> None:
-    for page in sorted(site.rglob("*.html")):
-        parser = LinkCollector()
-        parser.feed(page.read_text(encoding="utf-8", errors="replace"))
+    pages = {page.resolve(): collect(page) for page in sorted(site.rglob("*.html"))}
+    for page, parser in pages.items():
         for raw in parser.refs:
-            if raw.startswith(("#", *EXTERNAL)):
+            if raw.startswith((*EXTERNAL, "//", "data:", "javascript:")) or raw == "#":
                 continue
-            path, _ = strip_query(raw)
-            if path == "":
+            path, fragment = strip_query(raw)
+            if not path and not fragment:
                 continue
             report.checked_links += 1
-            if path.startswith("/"):
+            if not path:
+                target = page
+            elif path.startswith("/"):
                 target = resolve(site, path, base)
             else:
                 target = (page.parent / path).resolve()
                 if target.is_dir():
                     target = target / "index.html"
             if target is None or not target.exists():
-                report.error(f"{page.relative_to(site)}: broken link {raw!r}")
+                report.error(f"{page.relative_to(site.resolve())}: broken link {raw!r}")
+            elif fragment and target.resolve() in pages:
+                if unquote(fragment) not in pages[target.resolve()].ids:
+                    report.error(f"{page.relative_to(site.resolve())}: missing anchor {raw!r}")
+        for raw in parser.images:
+            path, _ = strip_query(raw)
+            filename = Path(path).name
+            if "/diagrams/" not in path or not filename.startswith("leapflow-"):
+                continue
+            english = parser.language.lower().startswith("en")
+            if english != filename.endswith(".en.svg"):
+                report.error(f"{page.relative_to(site.resolve())}: wrong-language diagram {raw!r}")
+
+
+def content_route(md: Path, content: Path) -> Path:
+    """Map native Hugo translation names to their language-scoped page directory."""
+    rel = md.relative_to(content)
+    chinese = md.stem.endswith(".zh")
+    stem = md.stem.removesuffix(".zh")
+    route = rel.parent if stem in {"index", "_index"} else rel.parent / stem
+    return Path("zh") / route if chinese else route
+
+
+def check_bilingual(site: Path, base: str, content: Path, report: Report) -> None:
+    for md in sorted(content.rglob("*.md")):
+        chinese = md.stem.endswith(".zh")
+        counterpart = md.with_name(md.stem.removesuffix(".zh") + ".md") if chinese else md.with_suffix(".zh.md")
+        if not counterpart.exists():
+            report.error(f"{md.relative_to(content)}: missing translation {counterpart.name}")
+            continue
+        page = site / content_route(md, content) / "index.html"
+        if not page.exists():
+            report.error(f"{md.relative_to(content)}: missing rendered page")
+            continue
+        parser = collect(page)
+        expected_language = "zh-cn" if chinese else "en-us"
+        if parser.language.lower() != expected_language:
+            report.error(f"{md.relative_to(content)}: wrong HTML language {parser.language!r}")
+        route = content_route(counterpart, content).as_posix().strip(".")
+        expected_switch = base + (route + "/" if route else "")
+        if expected_switch not in parser.switches:
+            report.error(f"{md.relative_to(content)}: missing translation switch to {expected_switch}")
+        if not chinese:
+            report.checked_pairs += 1
+    for figure in sorted((site / "diagrams").glob("leapflow-*.svg")):
+        english = figure.stem.endswith(".en")
+        counterpart = figure.with_name(figure.stem.removesuffix(".en") + ".svg") if english else figure.with_suffix(".en.svg")
+        if not counterpart.exists():
+            report.error(f"{figure.name}: missing diagram translation")
+        try:
+            root = ET.fromstring(figure.read_bytes())
+        except (OSError, ET.ParseError) as exc:
+            report.error(f"{figure.name}: invalid SVG: {exc}")
+            continue
+        visible = " ".join(root.itertext())
+        has_chinese = bool(re.search(r"[\u3400-\u9fff]", visible))
+        if english == has_chinese:
+            report.error(f"{figure.name}: unexpected diagram text language")
+        if root.tag != "{http://www.w3.org/2000/svg}svg" or any(
+            node.tag.rsplit("}", 1)[-1] in {"script", "foreignObject"} for node in root.iter()
+        ):
+            report.error(f"{figure.name}: non-SVG or executable diagram")
+        report.checked_figures += 1
 
 
 def check_content(site: Path, base: str, content: Path, report: Report) -> None:
@@ -123,8 +211,7 @@ def check_content(site: Path, base: str, content: Path, report: Report) -> None:
             report.checked_links += 1
             # Hugo renders `foo.md` at `foo/index.html`; `_index.md` and leaf-bundle
             # `index.md` render at `./index.html`. Relative links resolve from the page URL.
-            rel = md.relative_to(content)
-            page_dir = site / rel.parent if md.stem in ("_index", "index") else site / rel.parent / md.stem
+            page_dir = site / content_route(md, content)
             target_dir = (page_dir / path).resolve()
             candidates = [target_dir / "index.html", target_dir.with_suffix(".html"), target_dir]
             if path.endswith("/"):
@@ -179,11 +266,13 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     check_html(args.site, base, report)
     check_content(args.site, base, args.content, report)
+    check_bilingual(args.site, base, args.content, report)
     check_disclosures(args.content, args.site, report)
 
     for line in report.errors:
         print("error:", line)
-    print(f"checked {report.checked_links} links and {report.checked_documents} documents/assets for disclosures; "
+    print(f"checked {report.checked_links} links, {report.checked_pairs} bilingual page pairs, "
+          f"{report.checked_figures} diagrams, and {report.checked_documents} documents/assets for disclosures; "
           f"{len(report.errors)} problem(s)")
     return 1 if report.errors else 0
 

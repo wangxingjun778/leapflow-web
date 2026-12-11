@@ -1,197 +1,67 @@
 ---
 title: LeapFlow
-type: landing
-design:
-  spacing: '0rem'
-sections:
-- block: cover-hero
-  content:
-    announcement:
-      text: 'Learn & Evolve — from demonstrations to governed adaptation'
-      link:
-        text: Read the report
-        url: blog/learn-evolve/
-    title: 'Signals to Skills.<br />Practice to Intelligence.'
-    text: 'An agent runtime for coding, collaboration, and physical AI. Learn procedures from demonstrations, evaluate execution evidence, and adapt capabilities through explicit governance.'
-    primary_action:
-      text: Get Started
-      url: docs/getting-started/
-    secondary_action:
-      text: Explore the Architecture
-      url: docs/architecture/
-- block: video-feature
-  content:
-    eyebrow: 'Watch'
-    title: 'Physical AI in motion'
-    text: 'Physical execution connects a reviewed plan to bounded node-local actions and observable outcomes. Consent, device limits, and current evidence remain part of the workflow.'
-    poster: media/shots/video-poster.jpg
-    label: 'Video placeholder'
-    caption: 'Illustrative workcell view. This placeholder is not a recorded experiment.'
-    link:
-      text: 'See how the loop works'
-      url: '#loop'
-  design:
-    spacing:
-      padding: ['3rem', 0, '5rem', 0]
-- block: signal-thesis
-  content:
-    eyebrow: 'Design principle'
-    title: 'One signal space, from the desktop to the robot arm'
-    text: 'Files, conversations, camera frames, and device readings share typed admission and scope controls. Their payloads retain the domain-specific evidence needed for each task.'
-    steps:
-    - name: Unify
-      text: 'Virtual and physical sources share typed admission and provenance. Images, measurements, and messages retain their domain-specific payloads and processing.'
-      chips: [typed signals, one pipeline, provenance]
-    - name: Govern
-      text: 'Admission checks privacy, scope, and classification. Actionable events may drive reasoning; private recording evidence stays scoped without broadcasting or automatically starting an LLM turn.'
-      chips: [SNR gating, approval, audit]
-    - name: Compound
-      text: 'Retained evidence can support draft skills, reviewed revisions, and retrospective knowledge. Verified execution contributes to trust within the relevant lifecycle.'
-      chips: [episodes, skills, trust]
-    closing: 'Observed practice can inform future decisions when evidence, conclusions, and authority remain distinguishable.'
-  design:
-    spacing:
-      padding: ['6rem', 0, '5rem', 0]
-- block: loop
-  id: loop
-  content:
-    eyebrow: 'The loop'
-    title: 'From observations to accountable adaptation'
-    text: 'Explore six runtime responsibilities. Learn & Evolve connects them through three distinct chains: demonstration learning, execution feedback, and capability evolution.'
-    items:
-    - name: Observe
-      tagline: Everything enters as a signal
-      why: 'A camera frame, a joint reading, a file change, and a chat message must become observations in one space — gated and deduplicated before anything reasons about them.'
-      foundation: 'Typed signals through one pipeline. Frames arrive via a frame hub with readiness and health checks; only admitted signals feed the OODA loop or compound into knowledge.'
-      chips: [typed signals, SNR gating, frame hub, provenance]
+type: editorial
+summary: A signal-driven runtime for observation, task context, governed action, and evidence-based learning.
+hero:
+  eyebrow: Signal-driven agent runtime
+  title: Learning and Evolving<br>from Actual Practice
+  text: LeapFlow connects observations, task context, and actions across digital and physical environments. Procedures and capabilities are revised from retained evidence, with execution authority and observed effects evaluated separately.
+  primary: {text: Get started, url: docs/getting-started/}
+  secondary: {text: Read the architecture, url: docs/architecture/overview/}
+  note: An open-source research and engineering project. Availability depends on the installed runtime, model services, and device configuration.
+overview:
+  eyebrow: Architecture
+  title: Continuous observation.<br>Selective reasoning.
+  text: Files, conversations, images, and device readings share event semantics without losing their domain-specific payloads. Purpose-based routing keeps high-rate sampling, private recording, and model-driven decisions on distinct schedules.
+  diagram: leapflow-system-lite
+  alt: Signals and context connect to the OODA decision loop, actions, hardware protocols, and learning.
+  caption: A responsibility map. Solid connections describe observations and actions within a turn; dashed connections describe evidence and knowledge across turns.
+  items:
+    - title: Signals and context
+      text: Typed admission and layered memory supply task-relevant evidence. Progressive Context Disclosure selects sufficient tools and context while preserving stable prompt prefixes.
       url: docs/architecture/signals/
-    - name: Act
-      tagline: One governed path to hardware
-      why: 'Physical actions need declared bounds, scoped consent, and prompt intervention. Reads, individual writes, and leased skills have different execution responsibilities.'
-      foundation: 'HCP defines device operations; LHP adds node routing and bounded observations. In permit-required mode, approved skills use signed single-use permits. Servo loops and halt stay local.'
-      chips: [LHP, HCP, permits, local halt]
+    - title: One decision loop
+      text: Observe, Orient, Decide, and Act separate continuous perception from model invocation. Streaming and buffered output reuse one execution and recovery path.
+      url: docs/architecture/ooda/
+    - title: Governed hardware access
+      text: HCP describes devices and operations. LHP connects their owning nodes. Device limits, consent, and the declared write mode are enforced where actions take effect.
       url: docs/hardware/protocols/
-    - name: Record
-      tagline: Practice becomes evidence
-      why: 'Useful feedback depends on retained observations, actions, outcomes, and explicit evidence gaps.'
-      foundation: 'Retained actions and observations form session windows for retrospective evaluation. Physical-attempt summaries and raw demonstration datasets have separate retention and export workflows.'
-      chips: [attempt records, session evidence, outcome labels]
+learning:
+  eyebrow: Learning and evolution
+  title: Three paths from evidence to change
+  text: A demonstration, an execution attempt, and an environmental change provide different information. Their processing paths share evidence and governance, but retain independent triggers and lifecycles.
+  diagram: leapflow-learn-evolve
+  alt: Demonstration learning, execution feedback, and capability evolution retain independent stages and causal records.
+  caption: Demonstrations produce drafts; execution feedback produces knowledge and reviewable revisions; capability evolution resolves requirements before governing changes and verifying effects.
+  items:
+    - title: Demonstration learning
+      text: Historical media supports task understanding, capability alignment, and evidence-linked DRAFT skills. Missing coverage remains explicit; importing media does not actuate hardware.
+      url: docs/guide/skills/
+    - title: Execution feedback
+      text: Retained actions and outcomes form a session-scoped window for retrospective evaluation. Knowledge projections and reviewed document revisions remain distinct from execution authority.
       url: docs/architecture/evolution/
-    - name: Distill
-      tagline: Evidence becomes skill
-      why: 'Demonstrations and attempted executions provide complementary evidence for procedures and improvements.'
-      foundation: 'Finite media import produces evidence-linked DRAFT skill and task artifacts. Durable teachers evaluate retained execution windows and propose knowledge or reviewed document revisions.'
-      chips: [media import, DRAFT artifacts, durable teacher]
-      url: docs/architecture/evolution/
-    - name: Trust
-      tagline: Autonomy is earned
-      why: 'Unattended action must be a fact about history, not a flag — and lost the way it was won.'
-      foundation: 'Plugin trust rises on consecutive successes and falls on consecutive failures. Internal defects freeze it until explicit reset to DRAFT. Skill maturity, hardware-channel trust, and instance lifecycle remain separate.'
-      chips: [DRAFT → PRODUCTION, observed success, scoped policy]
-      url: docs/extending/lifecycle/
-    - name: Evolve
-      tagline: Change stays explainable
-      why: 'An observed change is a hypothesis, never an instruction. It must survive resolution, policy, approval, and validation.'
-      foundation: 'Resolve task-relevant requirements against the live catalog first. Govern unmet needs through policy, approval, and lifecycle control, then verify effects. No-op and rejected branches remain in the causal record.'
-      chips: [resolution first, governance, causal chain, effect verification]
-      url: docs/architecture/evolution/
-    note: 'Sustained task improvement requires empirical evaluation. Structural evolution is off by default. Availability depends on model services, evidence coverage, optional dependencies, and workcell qualification.'
-  design:
-    spacing:
-      padding: ['5rem', 0, '5rem', 0]
-- block: trust-ladder
-  content:
-    eyebrow: 'Zoom in: stations 02 and 05'
-    title: 'The two stations that make practice safe to repeat'
-    text: 'Execution authority and reliability evidence answer different questions. Hardware actions follow their declared scope; plugin trust records observed reliability without replacing physical consent.'
-    steps:
-    - name: DRAFT
-      description: 'New or unproven. Generated candidates begin here and require governed use.'
-    - name: CANDIDATE
-      description: 'A consecutive success record supports the first promotion. Applicable consent remains.'
-    - name: VERIFIED
-      description: 'Further observed reliability. This level does not authorize physical writes.'
-    - name: PRODUCTION
-      description: 'Sustained reliability; eligible for specific policy exemptions such as plugin reload.'
-    stack_eyebrow: 'Station 02 · hardware path'
-    stack_title: 'LHP over HCP, down to the device'
-    stack:
-    - code: LHP
-      name: LeapFlow Hardware Protocol
-      description: 'Wire data plane between host and fabric node: bounded frames with per-frame freshness.'
-      items: [leases, configured write mode, local skills, node-local halt]
-    - code: HCP
-      name: Hardware Context Protocol
-      description: 'Per-device contract: a declarative half (channels, units, envelopes, interlocks) and six executable methods.'
-      items: [open, close, read, write, probe, halt]
-    - code: Southbound
-      name: Transports and vendor drivers
-      description: 'Adapters that make a sidecar, an arm, a camera, or a model server appear as an HCP device.'
-      items: [lhp, ros2, robot_arm, model_service, mcp, media · host, Piper, RealSense]
-  design:
-    css_class: 'dm-trust'
-    spacing:
-      padding: ['5rem', 0, '5rem', 0]
-- block: practice-tabs
-  content:
-    eyebrow: 'In practice'
-    title: 'One runtime, three surfaces'
-    text: 'The same loop in a terminal, a group chat, and a workcell. Each surface adds signals and capabilities; none gets its own path to hardware or to trust.'
-    items:
-    - name: Coding and Research
-      tagline: Files, repositories, shell, and web
-      image: media/shots/coding.jpg
-      alt: 'LeapFlow terminal session'
-      text: 'A TUI session with streaming output, queued commands, and approvals — every tool under one context and recovery model.'
-      points:
-      - 'One context and approval model for every tool'
-      - 'Progressive disclosure keeps provider-cache prefixes stable'
-      - 'Recovery is typed, budgeted, and audited'
+    - title: Capability evolution
+      text: Resolve requirements against the live catalog first. Only applicable unmet needs may enter governed acquisition. Changes, no-ops, refusals, and unverified effects retain causal records.
+      url: docs/architecture/harness-evolution/
+surfaces:
+  eyebrow: Use and deployment
+  title: A shared runtime across environments
+  items:
+    - title: Terminal and repositories
+      text: Streaming feedback, task queues, and isolated workspace sessions support coding and investigation. The quick start begins with a bounded read-only request.
       url: docs/recipes/repository/
-    - name: Collaboration
-      tagline: IM platforms as signal sources
-      image: media/shots/collab.jpg
-      alt: 'LeapFlow in a group chat'
-      text: 'Platform events enter as typed signals scoped to a conversation. Replies and other outbound actions follow their declared approval and recovery policies.'
-      points:
-      - 'Conversations stay isolated per chat and workspace'
-      - 'Inbound events are classified before they activate the agent'
-      - 'Outbound effects follow the same approval and audit path'
+    - title: Collaboration
+      text: Platform adapters normalize inbound events and classify whether they should activate a decision. Outbound actions retain their own consent, audit, and uncertain-effect semantics.
       url: docs/extending/signals-and-gateways/
-    - name: Physical AI
-      tagline: Plans, permits, and devices
-      image: media/shots/physical.jpg
-      alt: 'LeapFlow hardware approval panel beside a robot arm'
-      text: 'Declared devices support bounded observations and governed execution. In permit-required mode, approved node skills run under signed single-use permits.'
-      points:
-      - 'LHP over HCP with node-local skills'
-      - 'Ed25519 single-use permits; halt never waits for the planner'
-      - 'Hardware-channel trust and skill consent retain independent scopes'
+    - title: Workcells and devices
+      text: Local and multi-node deployments share device declarations and operation contracts. Node skills keep perception, motion feedback, and controlled stopping close to devices.
       url: docs/hardware/
-  design:
-    spacing:
-      padding: ['5rem', 0, '5rem', 0]
-- block: collection
-  content:
-    title: 'Latest from the Blog'
-    page_type: blog
-    count: 3
-    archive:
-      enable: true
-      text: 'See all posts →'
-  design:
-    view: blog-card
-    css_class: 'dm-latest'
-    spacing:
-      padding: ['4rem', 0, '5rem', 0]
-- block: cta-card
-  content:
-    title: Start with the foundation.
-    text: 'Install LeapFlow, configure a model, and run a read-only task. Explore admitted evidence and supervised skills before enabling structural evolution.'
-    button:
-      text: Follow the Quick Start
-      url: docs/getting-started/
-  design:
-    card:
-      css_class: bg-primary-700
+articles:
+  eyebrow: Technical articles
+  title: Methods, boundaries, and trade-offs
+  link: {text: All articles, url: blog/}
+start:
+  title: Begin with a task you can inspect.
+  text: Install the runtime, configure an available model, and examine a repository. Add integrations or hardware only when the task needs them.
+  link: {text: Follow the quick start, url: docs/getting-started/}
 ---

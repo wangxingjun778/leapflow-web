@@ -1,55 +1,37 @@
 ---
-title: Context, Memory, and Cache
+title: Progressive Context Disclosure
 weight: 3
 ---
 
-Context selection determines which observations, instructions, and capabilities a model can use for the current decision. LeapFlow progressively discloses relevant information within the configured context budget and retains useful knowledge across turns.
+Progressive Context Disclosure (PCD) selects the smallest sufficient context for each model invocation. Tools, history, memory, reasoning, streaming, and risk are planned together. Observable insufficiency can justify expansion; every turn does not start with the full catalog.
 
-## How context is assembled
+## Pipeline
 
-| Stage | Purpose |
+| Stage | Responsibility |
 |---|---|
-| Select | Identify task-relevant tools, instructions, and evidence |
-| Compress | Summarize retained material while preserving the information needed for the task |
-| Store | Apply retention and capacity limits to memory layers |
-| Retrieve | Bring relevant knowledge into the current decision |
-| Assemble | Combine stable instructions with current task context |
-| Cache | Reuse a stable prompt prefix where the provider supports it |
+| Filter | Select relevant admitted evidence rather than forwarding all raw observations |
+| Compress | Preserve intent and marked, frozen summary segments |
+| Store | Separate working, episodic, semantic, and narrative retention |
+| Retrieve | Select goal-dependent evidence and tools; preserve the base prompt when retrieval fails |
+| Assemble | Execute a `PromptAssemblyPlan` appropriate to the current decision |
+| Cache | Keep stable prefixes byte-identical and volatile context outside them |
 
-Progressive Context Disclosure limits unnecessary detail. The selected context may expand when a task requires additional evidence or capabilities. Summaries are bounded representations; consult underlying evidence when exact observations or action outcomes matter.
+## Prefix stability
 
-## Memory and retention
+A stable prefix consists of the static system body, tool catalog text, and frozen append-only summaries. Retrieved memory, semantic focus, and changing session summaries belong in a separate volatile-context message. Moving such content into the stable head can increase cost and time to first token without producing a visible exception.
 
-| Layer | Role |
-|---|---|
-| Episodic | Recent events, subject to retention and entry limits |
-| Working | Task-relevant material within a token budget |
-| Semantic | Retained general knowledge |
-| Narrative | Consolidated accounts of activity |
-| Evolution | Capability history and adaptation records |
+Static prompt anchors are structural contracts. Changes to known static headings and the terminal anchor require corresponding cache-split updates. Compression must not mutate, remove, or reorder frozen summaries.
 
-A memory entry is evidence for what was retained at a particular time. Current scene conditions, credentials, and device readiness still require live checks.
+Commitment is monotonic within a task: `UNCOMMITTED → COMMITTED`. Enforcement is revocable. A posture change, tool error, slash command, or transform retry can invalidate the frozen disclosure snapshot; stabilization rebuilds it without reversing commitment.
 
-## Configure capacity
+## Measuring behavior
 
-```bash
-leap config show memory.working_max_tokens
-leap config list memory
-leap config llm show
-```
+`/usage` reports provider-supplied usage and cache metrics. Per-turn, token-weighted cumulative, and cold-start-excluded steady-state hit rates answer different questions. A provider that omits cached-token fields makes these measurements incomplete.
 
-`memory.working_max_tokens = 0` derives capacity from the active context window; a positive value sets an explicit cap. Configure the model's context length to its supported limit. Retrieval is also bounded by the installed prefetch settings and timeout.
+Resume policy can retain the system prompt and tool schema to favor a stable first resumed prefix. Other policies may prioritize fresh context. Neither policy guarantees a provider cache hit, since cache retention and eligibility are provider-dependent.
 
-## Prompt caching
+## Trade-off
 
-Stable instructions and retained summary segments form a reusable prefix. Changing task structure, tools, or model configuration can invalidate that prefix. Per-turn observations and retrieved knowledge remain separate from stable content where the provider format supports this distinction.
+Insufficient disclosure can reduce answer quality without an explicit error; excessive disclosure adds cost and weakens prefix reuse. Inspect assembly plans, task outcomes, and provider metrics together. A low token count alone does not establish a sufficient prompt.
 
-Caching improves reuse of compatible prompt content. It does not enlarge the provider's context window or establish that the selected information is sufficient for the task.
-
-## Inspect usage and resume behavior
-
-Use `/usage` and `/status` in the active session to inspect context consumption and available cache metrics. Cache reporting depends on the provider; missing metrics should be treated as unavailable measurements.
-
-The default `session_resume_cache_policy: cache_priority` preserves compatible prompt and tool information for resume. A provider change or structural task change may still prevent cache reuse.
-
-See [Models](../../guide/models/) for provider configuration and [Sessions](../../guide/sessions/) for workspace-bound resume.
+See [Adaptive deliberation](../adaptive-depth/) and [Model configuration](../../guide/models/).

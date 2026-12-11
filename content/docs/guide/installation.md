@@ -12,13 +12,12 @@ python -m pip install leapflow
 leap --help
 ```
 
-The distribution requires Python 3.10+. The base installation includes the OpenAI-compatible client, MCP client support, DuckDB, the TUI, and the `aiohttp` LeapBoard server. Optional package availability does not imply desktop or hardware readiness.
+The distribution requires Python 3.10+. The base installation includes both the OpenAI-compatible and native Anthropic Messages clients, MCP client support, DuckDB, the TUI, and the `aiohttp` LeapBoard server. Optional package availability does not imply desktop or hardware readiness.
 
 ## Optional dependencies
 
 | Extra | Purpose | Boundary |
 |---|---|---|
-| `anthropic` | Native Anthropic Messages API | Different wire format from OpenAI compatibility |
 | `web` | Improved main-content extraction | Basic web fetching already exists |
 | `hub` | ModelScope skill hub integration | Optional external service |
 | `huggingface` | Hugging Face hub integration | Optional external service |
@@ -30,7 +29,7 @@ The distribution requires Python 3.10+. The base installation includes the OpenA
 | `dev` | Pytest, Ruff, xdist, coverage | Development only |
 
 ```bash
-python -m pip install 'leapflow[anthropic,web]'
+python -m pip install 'leapflow[web]'
 ```
 
 The package exposes `leap`, `leap-bench`, and `leap-calib`. The latter two have their own command contracts; they are not subcommands of `leap`.

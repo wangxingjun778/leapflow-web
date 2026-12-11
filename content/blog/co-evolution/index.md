@@ -5,9 +5,9 @@ date: '2026-11-05'
 authors: [LeapFlow Team]
 categories: [Research]
 tags: [evolution, capability, governance]
+diagram: leapflow-learn-evolve
 cover:
-  image: 'cover.jpg'
-  alt: 'Abstract branching paths of light converging into a single thread'
+  alt: 'Capability evolution from evidence through requirements, resolution, governance, and verification'
 ---
 
 An agent's environment changes over time. Services become unavailable, dependencies differ, and devices are replaced. Useful adaptation requires an explanation of how a change affects the current task, which capability is needed, and whether a proposed intervention improves the outcome.

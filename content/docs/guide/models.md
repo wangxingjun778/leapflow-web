@@ -7,7 +7,7 @@ The primary chat model drives the agent loop. Optional specialist services provi
 
 ## Primary providers
 
-The base install uses an OpenAI-compatible transport. Native Anthropic Messages API support is available through the `anthropic` extra and provider discovery. Matching a model name does not prove an endpoint speaks a particular API format.
+The base install carries an OpenAI-compatible transport and a native Anthropic Messages transport; provider discovery selects one from the endpoint. Matching a model name does not prove an endpoint speaks a particular API format.
 
 ```bash
 leap config llm show

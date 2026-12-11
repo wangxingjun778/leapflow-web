@@ -1,59 +1,47 @@
 ---
-title: System Overview
+title: System Architecture
 weight: 1
 ---
 
-LeapFlow connects observations, task context, and governed actions. Its learning workflows retain evidence from demonstrations and execution so that later procedures and capability changes can be reviewed and evaluated.
+LeapFlow is a signal-driven agent runtime for open-ended digital and physical environments. It connects continuous observation to task-dependent reasoning, governed action, and learning from retained evidence. The architecture separates what was observed, what is declared available, what is authorized, and what has been verified in execution.
 
-This section explains the responsibilities that span terminal tasks, collaboration, and physical workflows. Start with the [Quick Start](../../getting-started/) when you need a runnable first task.
+## Responsibility map
 
-{{< diagram name="system" alt="Sources enter typed admission, feed context and the session OODA engine, act through governed surfaces, and return outcome evidence." caption="Runtime responsibilities. The boundaries support several workflows; they do not prescribe a single sequence for every task." >}}
+{{< diagram name="leapflow-system-architecture" wide="true" alt="Layered architecture from signal sources and admission to context, OODA, actions, hardware, and learning." caption="The layers describe responsibilities, not fixed invocation timing. Solid connections indicate the per-turn path; dashed connections indicate deferred learning and feedback." >}}
 
-## From an observation to an action
-
-| Responsibility | Input | Result |
-|---|---|---|
-| Capture | Messages, file changes, images, measurements, and demonstrations | Observations that preserve source and time |
-| Admit | An observation and its scope | Classified, privacy-checked evidence |
-| Assemble context | The task and relevant admitted evidence | Bounded context for a model call |
-| Decide | Context, available capabilities, and task constraints | An answer, a plan, an action request, or a request for intervention |
-| Execute | A validated action and applicable approval | A bounded effect and its outcome |
-| Retain feedback | Demonstration or execution evidence | Reviewable skills, knowledge, and change proposals |
-
-Images and measurements retain their domain-specific content. Shared metadata supports routing and attribution without converting every observation into the same representation. Private recording evidence can be retained without broadcasting it or starting a reasoning turn.
-
-## Decisions and feedback have different scopes
-
-The execution loop uses Observe, Orient, Decide, and Act to address the current task. Learning and adaptation operate over wider evidence windows:
-
-- **Demonstration learning** extracts a supported procedure from scoped media or live practice.
-- **Execution feedback** evaluates retained attempts and proposes knowledge or document revisions.
-- **Capability evolution** resolves a validated need against the live catalog, then governs any unmet requirement.
-
-These workflows have independent triggers. Importing a demonstration does not start physical execution or change an installed plugin. See [Learning and Evolution](../evolution/) for their inputs, outputs, and review boundaries.
-
-## Process boundaries
-
-| Process | Responsibility |
+| Responsibility | Contract |
 |---|---|
-| TUI client | User input, conversation display, and session identity |
-| `leapd` | Profile-owned runtime with isolated conversation sessions |
-| Hardware node | Connected devices, local skills, leases, and bounded observations |
-| Plugin sandbox | Isolation for third-party code under the applicable policy |
-| Device controller | Local control loops and time-critical safety behavior |
+| Signal sources | Produce typed observations; resource-owning sources register connections and tasks for disposal |
+| Admission and normalization | Preserve event semantics while applying privacy, scope, and purpose-specific controls |
+| Bus and memory | Coordinate delivery and separate episodic, working, semantic, and narrative retention |
+| Context construction | Select sufficient tools, history, and evidence while preserving a byte-stable prompt prefix |
+| Decision and action | Use one execution loop with structured recovery and declared execution policies |
+| Hardware | Separate device descriptions, node routing, and execution-side enforcement |
+| Learning and evolution | Retain evidence, revise knowledge, resolve requirements, and govern necessary changes |
+| Presentation | Report the named session's state; add no parallel decision or approval path |
 
-Multiple clients may share a daemon while retaining separate workspaces and conversations. Physical control stays on the device-owning node; safety intervention does not wait for a model response.
+## Three processing paths
 
-## Governance and evidence
+**Turn execution** assembles context, invokes the model, dispatches tools, and delivers output under turn and token budgets. Stable prompt segments must remain byte-identical within a committed task; retrieval and model responses need not be deterministic.
 
-Actions are bounded by declared effects, scope, risk, and applicable consent. Recovery checks known side effects before replay. Trust records reliability within a specific lifecycle; it does not grant general action authority.
+**Deferred learning** evaluates retained session windows, historical demonstrations, and capability observations. Teacher evaluation and lifecycle cleanup normally run outside online execution. Auxiliary recording or telemetry failures must not invalidate a completed turn.
 
-The architecture supports research into improvement through repeated practice. Demonstrating improvement requires a defined task, controlled comparisons, independent outcome checks, and repeated trials. Artifact creation, declared suitability, and observed effectiveness remain separate conclusions.
+**Execution governance** evaluates risk, approval, trust, and applicable permits before action dispatch. Approval can suspend dispatch, but neither approval nor retrospective learning participates in servo control.
 
-## Explore a boundary
+## Deployment configurations
 
-- [Signals](../signals/) for observation admission and routing.
-- [Context and Memory](../context/) for information selection and retention.
-- [OODA and Execution Depth](../ooda/) for task progression.
-- [Approval and Recovery](../safety/) for consent, failures, and replay.
-- [Hardware Protocols](../../hardware/protocols/) for device and node responsibilities.
+| Configuration | Ownership boundary |
+|---|---|
+| In-process TUI | One interactive process composes the engine and its dependencies |
+| Daemon with multiple TUIs | Each session owns an engine; workspace and client identity remain isolated |
+| Host with hardware nodes | The host governs plans; nodes own device I/O, local feedback, and execution rechecks |
+| Standalone edge runtime | Local skills use the same contracts with the capabilities installed on that node |
+| LeapBoard and LeapSpace | Presentation and sandbox assessment use existing runtime interfaces rather than a separate control plane |
+
+Local hardware is the single-node case, not a different safety architecture. Cross-node communication does not set the device's control rate or prove that a disconnected device has stopped.
+
+## Scope and limitations
+
+This is a structural account, not an empirical performance result. Availability depends on the live catalog, configuration, credentials, dependencies, and device conditions. A conforming interface or an architecture diagram cannot establish observed effectiveness, prefix stability, or physical qualification.
+
+Continue with [Signals](../signals/), [Context](../context/), [OODA](../ooda/), and [Hardware protocols](../../hardware/protocols/).

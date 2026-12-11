@@ -1,7 +1,8 @@
 <figure class="doc-figure">
-  <div class="doc-figure__viewport{{ if .Get "wide" }} doc-figure__viewport--wide{{ end }}"{{ if .Get "wide" }} tabindex="0" role="region" aria-label="Scrollable diagram: {{ .Get "alt" }}"{{ end }}>
-    {{ $src := .Get "src" | default (printf "diagrams/%s.svg" (.Get "name")) }}
-    <img src="{{ $src | relURL }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async" />
+  <div class="doc-figure__viewport{{ if .Get "wide" }} doc-figure__viewport--wide{{ end }}"{{ if .Get "wide" }} tabindex="0" role="region" aria-label="{{ i18n "scroll_diagram" }}: {{ .Get "alt" }}"{{ end }}>
+    {{ $src := "" }}
+    {{ with .Get "name" }}{{ $src = partial "dm/figure-src" (dict "name" . "page" $.Page) }}{{ else }}{{ $src = $.Get "src" | relURL }}{{ end }}
+    <a href="{{ $src }}" aria-label="{{ i18n "open_diagram" }}: {{ .Get "alt" }}"><img src="{{ $src }}" alt="{{ .Get "alt" }}" loading="lazy" decoding="async" /></a>
   </div>
   <figcaption>{{ .Get "caption" }}</figcaption>
 </figure>

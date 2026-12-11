@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="886" viewBox="0 0 1360 886" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+<marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#25505c"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7b2d26"/></marker>
+</defs>
+<rect width="1360" height="886" fill="#ffffff"/>
+<text x="40" y="52" font-size="25" font-weight="700" fill="#1f2933" text-anchor="start" font-family="'Source Serif 4','Source Serif Pro',Georgia,'Songti SC','Noto Serif CJK SC',serif">信号链路：按用途分流，按任务组织证据</text>
+<text x="40" y="78" font-size="12.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">实线表示准入与回合处理，虚线表示跨回合反馈；具体流转按事件用途与调用场景组织</text>
+<text x="340" y="125" font-size="15" font-weight="600" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">普通事件交付 · 条件决策</text>
+<rect x="32" y="176" width="208" height="126" rx="6" ry="6" fill="#f4f5f7" stroke="#52606d" stroke-width="1.1" opacity="1.0"/>
+<text x="136.0" y="222.38" font-size="20" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">共用准入</text>
+<text x="136.0" y="248.355" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">EventBus</text>
+<text x="136.0" y="268.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">归一化 · 可配置隐私校验</text>
+<rect x="340" y="150" width="222" height="112" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="451.0" y="188.82" font-size="18" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">事件交付</text>
+<text x="451.0" y="214.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">记忆 · 订阅者 · 批量消费</text>
+<text x="451.0" y="233.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">按用途判断是否激活</text>
+<rect x="610" y="150" width="222" height="112" rx="6" ry="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.1" opacity="1.0"/>
+<text x="721.0" y="188.82" font-size="18" font-weight="600" fill="#1f2933" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">证据与上下文</text>
+<text x="721.0" y="214.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">过滤 · 压缩 · 分层保留</text>
+<text x="721.0" y="233.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">目标检索 · 最小充分组装</text>
+<rect x="880" y="150" width="222" height="112" rx="6" ry="6" fill="#eef4ee" stroke="#2f5d3a" stroke-width="1.6" opacity="1.0"/>
+<text x="991.0" y="188.82" font-size="18" font-weight="600" fill="#2f5d3a" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">OODA 决策循环</text>
+<text x="991.0" y="214.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Observe · Orient</text>
+<text x="991.0" y="233.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Decide · Act</text>
+<rect x="1150" y="150" width="178" height="112" rx="6" ry="6" fill="#f8f1ee" stroke="#7b2d26" stroke-width="1.1" opacity="1.0"/>
+<text x="1239.0" y="188.82" font-size="18" font-weight="600" fill="#7b2d26" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">受控行动</text>
+<text x="1239.0" y="214.075" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">工具 · 技能</text>
+<text x="1239.0" y="233.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">执行端复检</text>
+<path d="M240,239 L286,239 L286,206 L336,206" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="336.0,206.0 328.0,210.0 328.0,202.0" fill="#52606d"/>
+<path d="M562,206 L606,206" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="606.0,206.0 598.0,210.0 598.0,202.0" fill="#52606d"/>
+<path d="M832,206 L876,206" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="876.0,206.0 868.0,210.0 868.0,202.0" fill="#52606d"/>
+<path d="M1102,206 L1146,206" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="1146.0,206.0 1138.0,210.0 1138.0,202.0" fill="#52606d"/>
+<text x="340" y="286" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">去重在记忆边界；展示 / 唤醒由 SignalNoiseGate 控制</text>
+<text x="610" y="316" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">证据不足时渐进披露；稳定前缀与易变上下文分离</text>
+<path d="M286,239 L286,379 L336,379" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="336.0,379.0 328.0,383.0 328.0,375.0" fill="#52606d"/>
+<rect x="340" y="346" width="222" height="66" rx="6" ry="6" fill="#f8f1ee" stroke="#c89a91" stroke-width="1.1" opacity="1.0"/>
+<text x="451.0" y="384.04" font-size="18" font-weight="600" fill="#7b2d26" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">REFLEX · 安全响应</text>
+<path d="M562,379 L606,379" fill="none" stroke="#7b2d26" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="606.0,379.0 598.0,383.0 598.0,375.0" fill="#7b2d26"/>
+<text x="634" y="375" font-size="17" font-weight="600" fill="#7b2d26" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">无需 LLM，处理停机与降级</text>
+<text x="634" y="402" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">硬件 DELIBERATIVE 仅在启用后评估重入；写入仍受治理</text>
+<path d="M286,379 L286,493 L336,493" fill="none" stroke="#52606d" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="336.0,493.0 328.0,497.0 328.0,489.0" fill="#52606d"/>
+<rect x="340" y="450" width="222" height="86" rx="6" ry="6" fill="#eef3f4" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="451.0" y="485.68" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">私有 RECORD</text>
+<text x="451.0" y="510.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">admit_record · scope 准入</text>
+<rect x="610" y="450" width="222" height="86" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="721.0" y="485.68" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">RecordAdmission</text>
+<text x="721.0" y="510.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">仅回执 · 元数据</text>
+<path d="M562,493 L606,493" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="606.0,493.0 598.0,497.0 598.0,489.0" fill="#25505c"/>
+<text x="866" y="475" font-size="16" font-weight="600" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">不广播 · 不入全局记忆 · 不触发 LLM</text>
+<text x="866" y="505" font-size="14" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">profile / workspace / session 绑定调用方</text>
+<text x="340" y="562" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">普通硬件 RECORD 可留存、展示；它不进入决策路径。私有 RECORD 另受范围准入约束。</text>
+<text x="32" y="349" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">平台语义在适配层解析</text>
+<text x="32" y="377" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">原始采样留在设备侧</text>
+<text x="32" y="405" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">拒绝以回执 / 日志反馈</text>
+<rect x="32" y="610" width="1296" height="210" rx="6" ry="6" fill="#eef3f4" stroke="#9db3b9" stroke-width="1.2" stroke-dasharray="7 5" opacity="1.0"/>
+<text x="52" y="642" font-size="18" font-weight="700" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">学习路径 · 已记录证据的关联、评估与回写</text>
+<rect x="52" y="674" width="284" height="98" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="194.0" y="715.6800000000001" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">执行证据</text>
+<text x="194.0" y="740.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">轨迹 · episode · 媒体</text>
+<path d="M336,723 L370,723" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="370.0,723.0 362.0,727.0 362.0,719.0" fill="#25505c"/>
+<rect x="374" y="674" width="284" height="98" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="516.0" y="705.8199999999999" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">关联与融合</text>
+<text x="516.0" y="731.0749999999999" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">触发 → 响应 → 结果</text>
+<text x="516.0" y="750.795" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">关键帧 · 置信度</text>
+<path d="M658,723 L692,723" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="692.0,723.0 684.0,727.0 684.0,719.0" fill="#25505c"/>
+<rect x="696" y="674" width="284" height="98" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="838.0" y="715.6800000000001" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">Teacher 评估</text>
+<text x="838.0" y="740.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">完整轨迹 · 适应判定</text>
+<path d="M980,723 L1014,723" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="1014.0,723.0 1006.0,727.0 1006.0,719.0" fill="#25505c"/>
+<rect x="1018" y="674" width="284" height="98" rx="6" ry="6" fill="#ffffff" stroke="#9db3b9" stroke-width="1.1" opacity="1.0"/>
+<text x="1160.0" y="715.6800000000001" font-size="18" font-weight="600" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">受治理回写</text>
+<text x="1160.0" y="740.935" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">知识 · 选择偏好 · 能力</text>
+<path d="M1239,262 L1342,262 L1342,594 L42,594 L42,723 L48,723" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="48.0,723.0 40.0,727.0 40.0,719.0" fill="#25505c"/>
+<text x="1035" y="585" font-size="13" font-weight="400" fill="#25505c" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">已记录的执行结果</text>
+<path d="M1302,723 L1316,723 L1316,844 L16,844 L16,100 L990,100 L990,146" fill="none" stroke="#25505c" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="990.0,146.0 986.0,138.0 994.0,138.0" fill="#25505c"/>
+<text x="680" y="838" font-size="13" font-weight="400" fill="#25505c" text-anchor="middle" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">知识与选择偏好供后续回合使用；能力变更受生命周期治理</text>
+<text x="52" y="802" font-size="13" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">各学习任务采用相应证据路径；融合按任务运行，执行权限独立校验。</text>
+<text x="32" y="874" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" font-family="'Helvetica Neue',Helvetica,Arial,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">时间锚定：交互 → Keyframe.signals_since_prev；因果关联：CausalChain + 帧引用，推断边保留置信度。</text>
+</svg>

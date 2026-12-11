@@ -1,7 +1,7 @@
 title: LeapFlow
 baseURL: https://wangxingjun778.github.io/leapflow-web/
 defaultContentLanguage: en
-hasCJKLanguage: false
+hasCJKLanguage: true
 defaultContentLanguageInSubdir: false
 build:
   writeStats: true
