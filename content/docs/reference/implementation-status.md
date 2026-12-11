@@ -38,7 +38,7 @@ Inside the TUI, `/tool` and `/plugin` show the live capability catalog. Check th
 | App connectors and MCP | Available | Connector setup and applicable action approval |
 | LeapBoard | Available | Enabled by default; visible device pages depend on declarations |
 | Capability evolution | Opt-in | Disabled by default; proposals require live resolution, validation, and approval |
-| Autonomous copilot | Opt-in | Explicit configuration and a reviewed action scope |
+| Workflow copilot | Preview | Internal prediction design; display overlay remains pending. See [Workflow Copilot Design](../../architecture/workflow-copilot/) |
 | Hardware discovery and node skills | Available | Declarations and reachable node for inspection; writes additionally need applicable verification, commissioning, and consent |
 | Camera previews | Available | Capture permissions and compatible bindings; preview encoding uses the `vision` extra |
 | Calibration | Available | Suitable observations; numerical solves use the `leapcalib` extra |

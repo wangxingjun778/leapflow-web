@@ -22,8 +22,6 @@
 {{ $announcement_text := index $announcement "text" }}
 {{ $announcement_link := index $announcement "link" | default dict }}
 
-{{ $logo := resources.Get "media/logo.svg" }}
-
 {{/* Height token: "full" (~92vh) or "tall" (~70vh). */}}
 {{ $height := index $design "height" | default "full" }}
 
@@ -37,7 +35,6 @@
       {{ with index $announcement_link "text" }}<span class="cover-hero__chip-more">{{ . }} →</span>{{ end }}
     </a>
     {{ end }}
-    {{ with $logo }}<img class="cover-hero__logo" src="{{ .RelPermalink }}" alt="LeapFlow" width="72" height="72" />{{ end }}
     {{ with $title }}<h1 class="cover-hero__title">{{ . | safeHTML }}</h1>{{ end }}
     {{ with $text }}<p class="cover-hero__text">{{ . }}</p>{{ end }}
     {{ if or $primary $secondary }}

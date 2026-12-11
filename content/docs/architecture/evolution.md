@@ -95,4 +95,4 @@ Plugin trust follows `DRAFT → CANDIDATE → VERIFIED → PRODUCTION` through c
 
 Plugin trust, skill maturity, hardware-channel trust, and operational instance state have different purposes. None substitutes for current physical conditions or an operation's consent requirements. Plugin management mutations follow high-risk approval policy; eligible `PRODUCTION` reloads have a specific exemption.
 
-See [Lifecycle and Trust](../../extending/lifecycle/) for lifecycle details and the [Learn & Evolve report](../../../blog/learn-evolve/) for methodology, evaluation design, and limitations.
+See [Lifecycle and Trust](../../extending/lifecycle/) for lifecycle details and the [Learn & Evolve report](../../../blog/learn-evolve/) for methodology, evaluation design, and limitations. The [World Models and Harness Evolution reference](../harness-evolution/) develops resolution-before-acquisition, the plugin/Harness boundary, the LeapSpace–LeapFlow–LeapBoard causal plane, and evaluation non-claims in detail.

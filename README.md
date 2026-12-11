@@ -9,7 +9,7 @@ Public documentation for [LeapFlow](https://github.com/modelscope/leapflow), bui
 | `content/_index.md` | Landing page |
 | `content/docs/` | Quick start, user guide, architecture, hardware, extending, reference, recipes |
 | `content/community/` | Where to report issues and what a good contribution looks like |
-| `layouts/shortcodes/diagram.html` | Figure wrapper for `static/diagrams/*.svg` |
+| `layouts/shortcodes/diagram.html` | Figure wrapper for named SVG diagrams or explicit static image paths |
 | `scripts/check_site.py` | Post-build link and disclosure-regression checks (stdlib only) |
 | `.github/workflows/` | Build on PR, deploy to GitHub Pages on push to `main` |
 

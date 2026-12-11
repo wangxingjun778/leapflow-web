@@ -43,3 +43,9 @@ Task controls and recording controls have separate purposes. Use the [TUI Guide]
 The current task loop acts on execution-time evidence. Retrospective evaluation examines a retained attempt afterward. Capability evolution addresses a validated unmet need through a separate governed workflow. These wider feedback windows do not prescribe an extra execution loop for every turn.
 
 See [Learning and Evolution](../evolution/) for the relationship between attempts, retained knowledge, and reviewed changes.
+
+## Design background
+
+- [The Adaptive Learning Loop](../ooda-framework/) explains nested acquisition, execution, and evolution loops and context-learning attention.
+- [Adaptive-Depth Execution](../adaptive-depth/) details bounded frames, cache stability, persistent orientation, and staged re-entry.
+- [Workflow Copilot Design](../workflow-copilot/) describes the preview prediction cascade and its pending display layer.

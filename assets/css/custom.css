@@ -50,7 +50,6 @@
 .cover-hero__inner { position: relative; z-index: 1; max-width: 52rem; padding: 7rem 1.5rem 4rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
 .cover-hero__chip { display: inline-flex; align-items: center; gap: .75rem; padding: .45rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); font-size: .85rem; color: #e5e7eb; backdrop-filter: blur(6px); }
 .cover-hero__chip-more { color: #5eead4; }
-.cover-hero__logo { width: 4.5rem; height: 4.5rem; }
 .cover-hero__title { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 600; margin: 0; }
 .cover-hero__text { font-size: 1.2rem; line-height: 1.6; color: #d1d5db; max-width: 42rem; margin: 0; }
 .cover-hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: .5rem; }
